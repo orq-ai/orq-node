@@ -2591,7 +2591,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m8p54sh58mc9abtxhwqq51d5"
+              default: "reasoning_01m8p5j2d7w298s1gmmbf0q4ym"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -31943,7 +31943,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M8P54SG7ZN22P7C7DTCTEQ1Q"
+                                default: "01M8P5J2CHR3B7D0Q9E53KSGSX"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -41395,7 +41395,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8P54SJDV2B2RWN04M2VFYJE"
+                                          default: "01M8P5J2E4588DVKD4MBFTCEDJ"
                                         name:
                                           type: "string"
                                         description:
@@ -43022,7 +43022,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8P54SJTHAQBNWP0PDK2TNX6"
+                                          default: "01M8P5J2EGTGYTMN9GATMJ7P4K"
                                         name:
                                           type: "string"
                                         description:
@@ -52088,7 +52088,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8P54SKWCJTA6XPQ48C7H2Z7"
+                              default: "tool_01M8P5J2FAC26GDGQ5T1MV7CNP"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52189,7 +52189,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8P54SM089255C47M481QSPP"
+                              default: "tool_01M8P5J2FAY177H7SVKKDH99SZ"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52292,7 +52292,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8P54SM04DKJDXKE9GA6VRQQ"
+                              default: "tool_01M8P5J2FBJ3BT58WCF496B8WC"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52436,7 +52436,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8P54SM12FJ7NZ6RS7DEZ12H"
+                              default: "tool_01M8P5J2FBGJ74KCKBRTD62HBZ"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52924,7 +52924,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM4Z79T2CYW1B6VC0KD"
+                        default: "tool_01M8P5J2FDBQR1ZQTFW5YQJD7G"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53025,7 +53025,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM4F9PRW04HG5P1XMMM"
+                        default: "tool_01M8P5J2FET07XY7RP3S5MB9Y8"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53128,7 +53128,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM53KQSTSTGQHCRD97E"
+                        default: "tool_01M8P5J2FEG7HHWRN4D99MY6TN"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53272,7 +53272,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM5KS55X42NH24STB60"
+                        default: "tool_01M8P5J2FE98Q99XA9MW70X2Q5"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53777,7 +53777,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM7V8JF2C5MGE13QNA1"
+                        default: "tool_01M8P5J2FFVXEA2CAVFAJF9KSX"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53878,7 +53878,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM75H3ZX5QWKTQFB07Q"
+                        default: "tool_01M8P5J2FGDR64DZK1AKD275W2"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53981,7 +53981,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM8VQ93N8DEPPVVW4BN"
+                        default: "tool_01M8P5J2FG31G1WFYD7MZ4VXW4"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54125,7 +54125,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SM8DPTCBNH0HE0FYD37"
+                        default: "tool_01M8P5J2FGMBPEE59FR1D3DB82"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54294,7 +54294,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SMCVK2D3BDA1NQAFGT7"
+                        default: "tool_01M8P5J2FKKBKNG02ZE1MJPY8C"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54395,7 +54395,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SMCJ09R23QEJ14Q3PRP"
+                        default: "tool_01M8P5J2FK7C2E88W8RFFWSRDB"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54498,7 +54498,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SMDDGX1ASA15B5JQA61"
+                        default: "tool_01M8P5J2FKBAB9YAPD28CXZJ21"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54642,7 +54642,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8P54SMDV9HBAF197TE1ZKAV"
+                        default: "tool_01M8P5J2FMXQSMZWQ3XCNMS4SG"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
