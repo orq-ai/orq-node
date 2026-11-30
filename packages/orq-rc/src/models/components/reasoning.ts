@@ -52,6 +52,7 @@ export type Reasoning = {
    * Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
    */
   effort?: ReasoningEffort1 | undefined;
+  mode?: string | undefined;
   /**
    * The format of the reasoning summary returned by the model.
    */
@@ -82,6 +83,7 @@ export const Reasoning$inboundSchema: z.ZodType<
   z.object({
     context: ReasoningContext$inboundSchema.optional(),
     effort: ReasoningEffort1$inboundSchema.optional(),
+    mode: z.string().optional(),
     summary: z.nullable(ReasoningSummary$inboundSchema).optional(),
   })
 );

@@ -15,6 +15,8 @@ let value: ResponseQueuedStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",

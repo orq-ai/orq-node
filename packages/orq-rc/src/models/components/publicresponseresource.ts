@@ -71,13 +71,25 @@ export const Truncation = {
 export type Truncation = ClosedEnum<typeof Truncation>;
 
 export type PublicResponseResource = {
+  /**
+   * Access program metadata returned by OpenAI.
+   */
+  accessPrograms?: any | undefined;
   background: boolean;
+  /**
+   * Billing metadata returned by OpenAI.
+   */
+  billing?: any | undefined;
   completedAt: number | null;
   conversation?: ConversationParam | undefined;
   createdAt: number;
   error: ResponseError | null;
   frequencyPenalty: number;
   id: string;
+  /**
+   * Image metadata returned by OpenAI.
+   */
+  image?: any | undefined;
   incompleteDetails: IncompleteDetails | null;
   /**
    * Always null. Retained for compatibility with older SDKs; input content is not returned.
@@ -96,6 +108,10 @@ export type PublicResponseResource = {
    */
   metadata: { [k: string]: string };
   model: string;
+  /**
+   * Moderation results returned by OpenAI.
+   */
+  moderation?: any | undefined;
   /**
    * Always "response"
    */
@@ -126,6 +142,10 @@ export type PublicResponseResource = {
    * Tool choice setting: "auto", "none", "required", or a specific function
    */
   toolChoice?: any | undefined;
+  /**
+   * Tool usage metadata returned by OpenAI.
+   */
+  toolUsage?: any | undefined;
   /**
    * Array of tool configurations used in this response
    */
@@ -164,13 +184,16 @@ export const PublicResponseResource$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    access_programs: z.any().optional(),
     background: z.boolean(),
+    billing: z.any().optional(),
     completed_at: z.nullable(z.number().int()),
     conversation: ConversationParam$inboundSchema.optional(),
     created_at: z.number().int(),
     error: z.nullable(ResponseError$inboundSchema),
     frequency_penalty: z.number(),
     id: z.string(),
+    image: z.any().optional(),
     incomplete_details: z.nullable(IncompleteDetails$inboundSchema),
     input: z.nullable(z.array(z.any())),
     input_transformations: z.nullable(
@@ -182,6 +205,7 @@ export const PublicResponseResource$inboundSchema: z.ZodType<
     memory: MemoryParam$inboundSchema.optional(),
     metadata: z.record(z.string()),
     model: z.string(),
+    moderation: z.any().optional(),
     object: z.string(),
     output: z.nullable(z.array(ResponseOutputItem$inboundSchema)),
     parallel_tool_calls: z.boolean(),
@@ -200,6 +224,7 @@ export const PublicResponseResource$inboundSchema: z.ZodType<
     temperature: z.number(),
     text: z.any().optional(),
     tool_choice: z.any().optional(),
+    tool_usage: z.any().optional(),
     tools: z.nullable(z.array(z.any())),
     top_k: z.number().int().optional(),
     top_logprobs: z.number().int(),
@@ -210,6 +235,7 @@ export const PublicResponseResource$inboundSchema: z.ZodType<
     variables: z.record(z.any()).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "access_programs": "accessPrograms",
       "completed_at": "completedAt",
       "created_at": "createdAt",
       "frequency_penalty": "frequencyPenalty",
@@ -227,6 +253,7 @@ export const PublicResponseResource$inboundSchema: z.ZodType<
       "safety_identifier": "safetyIdentifier",
       "service_tier": "serviceTier",
       "tool_choice": "toolChoice",
+      "tool_usage": "toolUsage",
       "top_k": "topK",
       "top_logprobs": "topLogprobs",
       "top_p": "topP",

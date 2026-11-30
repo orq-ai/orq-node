@@ -180,7 +180,7 @@ export type KnowledgeAgenticRagConfig = {
 };
 
 /**
- * The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy.
+ * The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy.
  */
 export type RetrievalSettings = {
   /**
@@ -244,7 +244,7 @@ export type Knowledge1 = {
   updated: string;
   type: KnowledgeType;
   /**
-   * The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy.
+   * The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy.
    */
   retrievalSettings?: RetrievalSettings | undefined;
   /**

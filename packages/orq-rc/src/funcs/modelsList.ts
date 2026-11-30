@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * List models
  *
  * @remarks
- * Lists all models available through the AI Router. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
+ * Lists all models available through the AI Router. Only models shared with the caller's **Project** are returned. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
  */
 export function modelsList(
   client: OrqCore,

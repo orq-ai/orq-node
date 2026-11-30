@@ -9,7 +9,7 @@ import * as components from "../components/index.js";
 
 export type UserCreateRequest = {
   /**
-   * Destination team UUID for every created or added workspace user.
+   * Destination team UUID. Find assigned ids in the `team_ids` array from List workspace users, or open the team under Settings > Organization > Teams & Members; the page URL carries the id.
    */
   teamId: string;
   createUsersRequest: components.CreateUsersRequest;

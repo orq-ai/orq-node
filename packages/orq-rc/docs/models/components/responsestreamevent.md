@@ -12,6 +12,8 @@ const value: components.ResponseErrorStreamEvent = {
   error: {
     code: "<value>",
     message: "<value>",
+    param: "<value>",
+    type: "<value>",
   },
   sequenceNumber: 122768,
   type: "error",
@@ -86,6 +88,8 @@ const value: components.ResponseCompletedStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",
@@ -192,6 +196,8 @@ const value: components.ResponseCreatedStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",
@@ -294,6 +300,8 @@ const value: components.ResponseFailedStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",
@@ -475,6 +483,8 @@ const value: components.ResponseInProgressStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",
@@ -553,6 +563,8 @@ const value: components.ResponseIncompleteStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",
@@ -800,6 +812,8 @@ const value: components.ResponseQueuedStreamEvent = {
     error: {
       code: "<value>",
       message: "<value>",
+      param: "<value>",
+      type: "<value>",
     },
     frequencyPenalty: 3814.87,
     id: "<id>",

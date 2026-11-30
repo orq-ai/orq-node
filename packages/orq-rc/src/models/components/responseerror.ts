@@ -10,6 +10,8 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 export type ResponseError = {
   code: string;
   message: string;
+  param: string | null;
+  type: string;
 };
 
 /** @internal */
@@ -21,6 +23,8 @@ export const ResponseError$inboundSchema: z.ZodType<
   z.object({
     code: z.string(),
     message: z.string(),
+    param: z.nullable(z.string()),
+    type: z.string(),
   })
 );
 

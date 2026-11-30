@@ -1295,7 +1295,7 @@ run();
 
 ## list
 
-Lists all models available through the AI Router. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
+Lists all models available through the AI Router. Only models shared with the caller's **Project** are returned. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp.
 
 ### Example Usage
 

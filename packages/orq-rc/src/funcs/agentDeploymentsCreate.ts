@@ -95,10 +95,7 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const pathResult = encodePath(
-    "/v2/agents/{agent_key}/deployments",
-    pathParams,
-  );
+  const pathResult = encodePath("/v3/deployments/{agent_key}", pathParams);
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }

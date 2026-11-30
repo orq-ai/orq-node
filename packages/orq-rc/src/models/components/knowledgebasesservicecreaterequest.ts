@@ -97,7 +97,7 @@ export type KnowledgeBasesServiceCreateRequestAgenticRagConfig = {
 };
 
 /**
- * The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy.
+ * The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy.
  */
 export type KnowledgeBasesServiceCreateRequestRetrievalSettings = {
   /**
@@ -137,7 +137,7 @@ export type KnowledgeBasesServiceCreateRequest1 = {
    */
   embeddingModel: string;
   /**
-   * The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy.
+   * The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy.
    */
   retrievalSettings?:
     | KnowledgeBasesServiceCreateRequestRetrievalSettings

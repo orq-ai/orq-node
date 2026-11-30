@@ -32,7 +32,7 @@ export class Classify extends ClientSDK {
    * @remarks
    * **Deprecated.** Use `POST /v3/router/decisions` and `orq.router.decisions.create()` for new integrations. This endpoint remains available for backward compatibility with the same request and response contract.
    *
-   * **Beta.** Evaluate content against named questions and receive structured answers, probabilities, and usage costs. Send the content as `state` and define each entry in `questions` as:
+   * Evaluate content against named questions and receive structured answers, probabilities, and usage costs. Send the content as `state` and define each entry in `questions` as:
    *
    * - `noul`: estimate the probability that a statement is true.
    * - `choice`: select an option from a set.

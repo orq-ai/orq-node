@@ -8,10 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 export type CreateUsersRequest = {
   emails?: Array<string> | undefined;
   /**
-   * One effective workspace role is required. The first entry is retained for
-   *
-   * @remarks
-   *  wire compatibility with the legacy invitation payload.
+   * Exactly one workspace role id. Find assigned ids in the `roles` array from List workspace users, or open the role under Settings > Organization > Teams & Members; the page URL carries the id.
    */
   roles?: Array<string> | undefined;
 };

@@ -50,6 +50,7 @@ export type ReasoningParam = {
    * Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
    */
   effort?: Effort | undefined;
+  mode?: string | undefined;
   /**
    * The format of the reasoning summary returned by the model.
    */
@@ -72,6 +73,7 @@ export const Summary$outboundSchema: z.ZodNativeEnum<typeof Summary> =
 export type ReasoningParam$Outbound = {
   context?: string | undefined;
   effort?: string | undefined;
+  mode?: string | undefined;
   summary?: string | undefined;
 };
 
@@ -84,6 +86,7 @@ export const ReasoningParam$outboundSchema: z.ZodType<
   z.object({
     context: Context$outboundSchema.optional(),
     effort: Effort$outboundSchema.optional(),
+    mode: z.string().optional(),
     summary: Summary$outboundSchema.optional(),
   })
 );

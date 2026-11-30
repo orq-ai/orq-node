@@ -13,8 +13,10 @@ const value: operations.CreateRouterResponseResponseBody = {
   error: {
     code: "<value>",
     message: "<value>",
+    param: "<value>",
+    type: "<value>",
   },
-  frequencyPenalty: 2674.08,
+  frequencyPenalty: 5380.93,
   id: "<id>",
   incompleteDetails: {
     reason: "<value>",
@@ -22,21 +24,15 @@ const value: operations.CreateRouterResponseResponseBody = {
   input: [
     "<value 1>",
     "<value 2>",
+    "<value 3>",
   ],
   instructions: "<value>",
-  maxOutputTokens: 873699,
-  maxToolCalls: 800452,
-  metadata: {
-    "key": "<value>",
-  },
-  model: "Aventador",
+  maxOutputTokens: 791669,
+  maxToolCalls: 370768,
+  metadata: {},
+  model: "CX-9",
   object: "<value>",
-  output: [
-    {
-      "call_id": "<id>",
-      "type": "function_call_output",
-    },
-  ],
+  output: [],
   parallelToolCalls: false,
   presencePenalty: 592.22,
   previousResponseId: "<id>",

@@ -102,7 +102,7 @@ async function $do(
     }),
   };
   const pathResult = encodePath(
-    "/v2/agents/{agent_key}/deployments/{deployment_id}/runs/{run_id}",
+    "/v3/deployments/{agent_key}/{deployment_id}/runs/{run_id}",
     pathParams,
   );
   if (!pathResult.ok) {

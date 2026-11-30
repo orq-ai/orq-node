@@ -11,6 +11,8 @@ let value: ResponseErrorStreamEvent = {
   error: {
     code: "<value>",
     message: "<value>",
+    param: "<value>",
+    type: "<value>",
   },
   sequenceNumber: 122768,
   type: "error",

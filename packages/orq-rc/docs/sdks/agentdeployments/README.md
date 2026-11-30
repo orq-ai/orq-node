@@ -19,7 +19,7 @@ ListAgentDeployments
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="ListAgentDeployments" method="get" path="/v2/agents/{agent_key}/deployments" -->
+<!-- UsageSnippet language="typescript" operationID="ListAgentDeployments" method="get" path="/v3/deployments/{agent_key}" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -93,7 +93,7 @@ CreateAgentDeployment
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="CreateAgentDeployment" method="post" path="/v2/agents/{agent_key}/deployments" -->
+<!-- UsageSnippet language="typescript" operationID="CreateAgentDeployment" method="post" path="/v3/deployments/{agent_key}" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -169,7 +169,7 @@ GetAgentDeployment
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="GetAgentDeployment" method="get" path="/v2/agents/{agent_key}/deployments/{deployment_id}" -->
+<!-- UsageSnippet language="typescript" operationID="GetAgentDeployment" method="get" path="/v3/deployments/{agent_key}/{deployment_id}" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -245,7 +245,7 @@ DeleteAgentDeployment
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="DeleteAgentDeployment" method="delete" path="/v2/agents/{agent_key}/deployments/{deployment_id}" -->
+<!-- UsageSnippet language="typescript" operationID="DeleteAgentDeployment" method="delete" path="/v3/deployments/{agent_key}/{deployment_id}" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -321,7 +321,7 @@ UpdateAgentDeployment
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="UpdateAgentDeployment" method="patch" path="/v2/agents/{agent_key}/deployments/{deployment_id}" -->
+<!-- UsageSnippet language="typescript" operationID="UpdateAgentDeployment" method="patch" path="/v3/deployments/{agent_key}/{deployment_id}" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -399,7 +399,7 @@ ListAgentDeploymentRuns
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="ListAgentDeploymentRuns" method="get" path="/v2/agents/{agent_key}/deployments/{deployment_id}/runs" -->
+<!-- UsageSnippet language="typescript" operationID="ListAgentDeploymentRuns" method="get" path="/v3/deployments/{agent_key}/{deployment_id}/runs" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -475,7 +475,7 @@ GetAgentDeploymentRun
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="GetAgentDeploymentRun" method="get" path="/v2/agents/{agent_key}/deployments/{deployment_id}/runs/{run_id}" -->
+<!-- UsageSnippet language="typescript" operationID="GetAgentDeploymentRun" method="get" path="/v3/deployments/{agent_key}/{deployment_id}/runs/{run_id}" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -553,7 +553,7 @@ RunAgentDeployment
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="RunAgentDeployment" method="post" path="/v2/agents/{agent_key}/deployments/{deployment_id}:run" -->
+<!-- UsageSnippet language="typescript" operationID="RunAgentDeployment" method="post" path="/v3/deployments/{agent_key}/{deployment_id}:run" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 

@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Trigger schedule execution
  *
  * @remarks
- * Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Queues the deployment's payload for immediate background execution. The schedule's regular cadence is unaffected. Inactive schedules return 400.
+ * Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Queues the deployment's payload for immediate background execution. The schedule's regular cadence is unaffected. Inactive schedules return 400.
  *
  * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
  */

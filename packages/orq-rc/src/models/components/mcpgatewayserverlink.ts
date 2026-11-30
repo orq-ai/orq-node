@@ -48,7 +48,7 @@ export type McpGatewayServerLink = {
   /**
    * Narrows which of the server's tools this gateway exposes.
    */
-  toolExposure: McpToolExposure;
+  toolExposure?: McpToolExposure | undefined;
   /**
    * Which of the server's skills this gateway serves. Unset serves none.
    */
@@ -70,7 +70,7 @@ export const McpGatewayServerLink$inboundSchema: z.ZodType<
     mcp_server_id: z.string(),
     alias: z.string(),
     enabled: z.boolean().optional(),
-    tool_exposure: McpToolExposure$inboundSchema,
+    tool_exposure: McpToolExposure$inboundSchema.optional(),
     skill_exposure: McpSkillExposure$inboundSchema.optional(),
     resource_exposure: McpResourceExposure$inboundSchema.optional(),
     prompt_exposure: McpPromptExposure$inboundSchema.optional(),
@@ -89,7 +89,7 @@ export type McpGatewayServerLink$Outbound = {
   mcp_server_id: string;
   alias: string;
   enabled?: boolean | undefined;
-  tool_exposure: McpToolExposure$Outbound;
+  tool_exposure?: McpToolExposure$Outbound | undefined;
   skill_exposure?: McpSkillExposure$Outbound | undefined;
   resource_exposure?: McpResourceExposure$Outbound | undefined;
   prompt_exposure?: McpPromptExposure$Outbound | undefined;
@@ -105,7 +105,7 @@ export const McpGatewayServerLink$outboundSchema: z.ZodType<
     mcpServerId: z.string(),
     alias: z.string(),
     enabled: z.boolean().optional(),
-    toolExposure: McpToolExposure$outboundSchema,
+    toolExposure: McpToolExposure$outboundSchema.optional(),
     skillExposure: McpSkillExposure$outboundSchema.optional(),
     resourceExposure: McpResourceExposure$outboundSchema.optional(),
     promptExposure: McpPromptExposure$outboundSchema.optional(),
