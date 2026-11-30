@@ -26,6 +26,10 @@ export type CreateSmartRouterRequest = {
   models: Array<string>;
   profile: SmartRouterProfile;
   sessionAffinity?: SmartRouterSessionAffinity | undefined;
+  /**
+   * Pool model that serves the request when the routing decision is unavailable. Must be one of `models`. Omit to use the first model.
+   */
+  defaultModel?: string | undefined;
 };
 
 /** @internal */
@@ -34,6 +38,7 @@ export type CreateSmartRouterRequest$Outbound = {
   models: Array<string>;
   profile: string;
   session_affinity?: SmartRouterSessionAffinity$Outbound | undefined;
+  default_model?: string | undefined;
 };
 
 /** @internal */
@@ -47,9 +52,11 @@ export const CreateSmartRouterRequest$outboundSchema: z.ZodType<
     models: z.array(z.string()),
     profile: SmartRouterProfile$outboundSchema,
     sessionAffinity: SmartRouterSessionAffinity$outboundSchema.optional(),
+    defaultModel: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionAffinity: "session_affinity",
+      defaultModel: "default_model",
     });
   })
 );

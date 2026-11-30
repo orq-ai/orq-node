@@ -5,11 +5,11 @@
 ```typescript
 import { CreateRouterResponseToolsResponsesType } from "@orq-ai/node/models/operations";
 
-let value: CreateRouterResponseToolsResponsesType = "tool_search";
+let value: CreateRouterResponseToolsResponsesType = "function";
 ```
 
 ## Values
 
 ```typescript
-"tool_search"
+"function"
 ```

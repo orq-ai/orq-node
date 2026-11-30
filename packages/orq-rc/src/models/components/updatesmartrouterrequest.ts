@@ -22,6 +22,10 @@ export type UpdateSmartRouterRequest = {
   models?: Array<string> | undefined;
   profile?: SmartRouterProfile | undefined;
   sessionAffinity?: SmartRouterSessionAffinity | undefined;
+  /**
+   * New default model. Must be one of the Smart Router models. Omit to keep the current default while it stays in the pool, otherwise the first model is used.
+   */
+  defaultModel?: string | undefined;
 };
 
 /** @internal */
@@ -29,6 +33,7 @@ export type UpdateSmartRouterRequest$Outbound = {
   models?: Array<string> | undefined;
   profile?: string | undefined;
   session_affinity?: SmartRouterSessionAffinity$Outbound | undefined;
+  default_model?: string | undefined;
 };
 
 /** @internal */
@@ -41,9 +46,11 @@ export const UpdateSmartRouterRequest$outboundSchema: z.ZodType<
     models: z.array(z.string()).optional(),
     profile: SmartRouterProfile$outboundSchema.optional(),
     sessionAffinity: SmartRouterSessionAffinity$outboundSchema.optional(),
+    defaultModel: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionAffinity: "session_affinity",
+      defaultModel: "default_model",
     });
   })
 );

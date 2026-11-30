@@ -1,6 +1,6 @@
 # CreateNotifierRequest
 
-Create notifier request. `project_id`, `display_name`, and `type` are always required. The destination field required by `type` is captured in `oneOf`.
+Create notifier request. `display_name` and `type` are always required. The destination field required by `type` is captured in `oneOf`.
 
 
 ## Supported Types

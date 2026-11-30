@@ -1,0 +1,24 @@
+# ToolUse
+
+A tool call from an earlier assistant turn, echoed back to the model.
+
+## Example Usage
+
+```typescript
+import { ToolUse } from "@orq-ai/node/models/operations";
+
+let value: ToolUse = {
+  id: "<id>",
+  name: "<value>",
+  type: "tool_use",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                  | Type                                                                                                                                                                                   | Required                                                                                                                                                                               | Description                                                                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                                                                                                                                                   | *string*                                                                                                                                                                               | :heavy_check_mark:                                                                                                                                                                     | Tool call ID.                                                                                                                                                                          |
+| `input`                                                                                                                                                                                | Record<string, *any*>                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                     | Arguments for the tool call.                                                                                                                                                           |
+| `name`                                                                                                                                                                                 | *string*                                                                                                                                                                               | :heavy_check_mark:                                                                                                                                                                     | Tool name.                                                                                                                                                                             |
+| `type`                                                                                                                                                                                 | [operations.CreateAnthropicMessage2AnthropicRequestRequestBodyMessagesContent4Type](../../models/operations/createanthropicmessage2anthropicrequestrequestbodymessagescontent4type.md) | :heavy_check_mark:                                                                                                                                                                     | Block type.                                                                                                                                                                            |

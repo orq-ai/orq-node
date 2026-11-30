@@ -796,7 +796,7 @@ export const Execution = {
  */
 export type Execution = ClosedEnum<typeof Execution>;
 
-export const Effort = {
+export const InputEffort = {
   None: "none",
   Minimal: "minimal",
   Low: "low",
@@ -805,13 +805,13 @@ export const Effort = {
   Xhigh: "xhigh",
   Max: "max",
 } as const;
-export type Effort = ClosedEnum<typeof Effort>;
+export type InputEffort = ClosedEnum<typeof InputEffort>;
 
 /**
  * Reasoning settings applied by a configuration_update item.
  */
 export type Reasoning = {
-  effort?: Effort | undefined;
+  effort?: InputEffort | undefined;
 };
 
 /**
@@ -1056,7 +1056,7 @@ export type CreateRouterResponseInput =
 /**
  * Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias.
  */
-export const ServiceTier = {
+export const CreateRouterResponseServiceTier = {
   Auto: "auto",
   Default: "default",
   Flex: "flex",
@@ -1068,7 +1068,9 @@ export const ServiceTier = {
 /**
  * Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias.
  */
-export type ServiceTier = ClosedEnum<typeof ServiceTier>;
+export type CreateRouterResponseServiceTier = ClosedEnum<
+  typeof CreateRouterResponseServiceTier
+>;
 
 /**
  * Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing.
@@ -1464,7 +1466,7 @@ export type Custom = {
  *
  * Defaults to `5m`. Only supported by Anthropic Claude models.
  */
-export const CreateRouterResponseToolsTtl = {
+export const CreateRouterResponseToolsResponsesTtl = {
   Fivem: "5m",
   Oneh: "1h",
 } as const;
@@ -1478,24 +1480,23 @@ export const CreateRouterResponseToolsTtl = {
  *
  * Defaults to `5m`. Only supported by Anthropic Claude models.
  */
-export type CreateRouterResponseToolsTtl = ClosedEnum<
-  typeof CreateRouterResponseToolsTtl
+export type CreateRouterResponseToolsResponsesTtl = ClosedEnum<
+  typeof CreateRouterResponseToolsResponsesTtl
 >;
 
 /**
  * Create a cache control breakpoint at this content block. Accepts only the value "ephemeral".
  */
-export const CreateRouterResponseToolsResponsesRequestType = {
+export const CreateRouterResponseToolsResponsesRequestRequestBodyType = {
   Ephemeral: "ephemeral",
 } as const;
 /**
  * Create a cache control breakpoint at this content block. Accepts only the value "ephemeral".
  */
-export type CreateRouterResponseToolsResponsesRequestType = ClosedEnum<
-  typeof CreateRouterResponseToolsResponsesRequestType
->;
+export type CreateRouterResponseToolsResponsesRequestRequestBodyType =
+  ClosedEnum<typeof CreateRouterResponseToolsResponsesRequestRequestBodyType>;
 
-export type CreateRouterResponseToolsCacheControl = {
+export type CreateRouterResponseToolsResponsesCacheControl = {
   /**
    * The time-to-live for the cache control breakpoint. This may be one of the following values:
    *
@@ -1506,11 +1507,11 @@ export type CreateRouterResponseToolsCacheControl = {
    *
    * Defaults to `5m`. Only supported by Anthropic Claude models.
    */
-  ttl?: CreateRouterResponseToolsTtl | undefined;
+  ttl?: CreateRouterResponseToolsResponsesTtl | undefined;
   /**
    * Create a cache control breakpoint at this content block. Accepts only the value "ephemeral".
    */
-  type: CreateRouterResponseToolsResponsesRequestType;
+  type: CreateRouterResponseToolsResponsesRequestRequestBodyType;
 };
 
 /**
@@ -1521,7 +1522,7 @@ export type CreateRouterResponseToolsFunction = {
    * Whether the tool response can be returned asynchronously.
    */
   async?: boolean | undefined;
-  cacheControl?: CreateRouterResponseToolsCacheControl | undefined;
+  cacheControl?: CreateRouterResponseToolsResponsesCacheControl | undefined;
   /**
    * Load this function on demand using tool_search on supported OpenAI models or orq:tool_search on the gateway.
    */
@@ -1575,11 +1576,11 @@ export const ToolsExecution = {
  */
 export type ToolsExecution = ClosedEnum<typeof ToolsExecution>;
 
-export const CreateRouterResponseToolsResponsesType = {
+export const CreateRouterResponseToolsResponsesRequestType = {
   ToolSearch: "tool_search",
 } as const;
-export type CreateRouterResponseToolsResponsesType = ClosedEnum<
-  typeof CreateRouterResponseToolsResponsesType
+export type CreateRouterResponseToolsResponsesRequestType = ClosedEnum<
+  typeof CreateRouterResponseToolsResponsesRequestType
 >;
 
 /**
@@ -1598,7 +1599,7 @@ export type OpenAIToolSearch = {
    * JSON Schema for the client-executed search arguments.
    */
   parameters?: { [k: string]: any } | undefined;
-  type: CreateRouterResponseToolsResponsesType;
+  type: CreateRouterResponseToolsResponsesRequestType;
 };
 
 /**
@@ -1611,7 +1612,7 @@ export type OpenAIToolSearch = {
  *
  * Defaults to `5m`. Only supported by Anthropic Claude models.
  */
-export const ToolsTtl = {
+export const CreateRouterResponseToolsTtl = {
   Fivem: "5m",
   Oneh: "1h",
 } as const;
@@ -1625,20 +1626,24 @@ export const ToolsTtl = {
  *
  * Defaults to `5m`. Only supported by Anthropic Claude models.
  */
-export type ToolsTtl = ClosedEnum<typeof ToolsTtl>;
+export type CreateRouterResponseToolsTtl = ClosedEnum<
+  typeof CreateRouterResponseToolsTtl
+>;
 
 /**
  * Create a cache control breakpoint at this content block. Accepts only the value "ephemeral".
  */
-export const ToolsType = {
+export const CreateRouterResponseToolsType = {
   Ephemeral: "ephemeral",
 } as const;
 /**
  * Create a cache control breakpoint at this content block. Accepts only the value "ephemeral".
  */
-export type ToolsType = ClosedEnum<typeof ToolsType>;
+export type CreateRouterResponseToolsType = ClosedEnum<
+  typeof CreateRouterResponseToolsType
+>;
 
-export type ToolsCacheControl = {
+export type CreateRouterResponseToolsCacheControl = {
   /**
    * The time-to-live for the cache control breakpoint. This may be one of the following values:
    *
@@ -1649,18 +1654,18 @@ export type ToolsCacheControl = {
    *
    * Defaults to `5m`. Only supported by Anthropic Claude models.
    */
-  ttl?: ToolsTtl | undefined;
+  ttl?: CreateRouterResponseToolsTtl | undefined;
   /**
    * Create a cache control breakpoint at this content block. Accepts only the value "ephemeral".
    */
-  type: ToolsType;
+  type: CreateRouterResponseToolsType;
 };
 
-export const CreateRouterResponseToolsType = {
+export const CreateRouterResponseToolsResponsesType = {
   Function: "function",
 } as const;
-export type CreateRouterResponseToolsType = ClosedEnum<
-  typeof CreateRouterResponseToolsType
+export type CreateRouterResponseToolsResponsesType = ClosedEnum<
+  typeof CreateRouterResponseToolsResponsesType
 >;
 
 /**
@@ -1671,7 +1676,7 @@ export type ToolsFunction = {
    * Whether the tool response can be returned asynchronously.
    */
   async?: boolean | undefined;
-  cacheControl?: ToolsCacheControl | undefined;
+  cacheControl?: CreateRouterResponseToolsCacheControl | undefined;
   /**
    * Load this function on demand using tool_search on supported OpenAI models or orq:tool_search on the gateway.
    */
@@ -1692,7 +1697,7 @@ export type ToolsFunction = {
    * Whether to enforce strict parameter validation.
    */
   strict?: boolean | undefined;
-  type: CreateRouterResponseToolsType;
+  type: CreateRouterResponseToolsResponsesType;
 };
 
 /**
@@ -1810,7 +1815,7 @@ export type CreateRouterResponseRequestBody = {
   /**
    * Processing mode for the request. Ultrafast is available for GPT-6 Astra on US/global processing. Fast uses premium low-latency processing; priority remains a backward-compatible alias.
    */
-  serviceTier?: ServiceTier | undefined;
+  serviceTier?: CreateRouterResponseServiceTier | undefined;
   /**
    * Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing.
    */
@@ -1891,7 +1896,7 @@ export type CreateRouterResponseResponsesResponseBody = {
   data?: components.ResponseStreamEvent | undefined;
 };
 
-export const CreateRouterResponseServiceTier = {
+export const CreateRouterResponseResponsesServiceTier = {
   Auto: "auto",
   Default: "default",
   Flex: "flex",
@@ -1900,8 +1905,8 @@ export const CreateRouterResponseServiceTier = {
   Scale: "scale",
   Priority: "priority",
 } as const;
-export type CreateRouterResponseServiceTier = ClosedEnum<
-  typeof CreateRouterResponseServiceTier
+export type CreateRouterResponseResponsesServiceTier = ClosedEnum<
+  typeof CreateRouterResponseResponsesServiceTier
 >;
 
 export const CreateRouterResponseStatus = {
@@ -1971,7 +1976,7 @@ export type CreateRouterResponseResponseBody = {
   promptCacheRetention: string | null;
   reasoning: components.Reasoning | null;
   safetyIdentifier: string | null;
-  serviceTier: CreateRouterResponseServiceTier;
+  serviceTier: CreateRouterResponseResponsesServiceTier;
   status: CreateRouterResponseStatus;
   store: boolean;
   telemetry?: components.ResponseTelemetry | undefined;
@@ -2998,8 +3003,8 @@ export const Execution$outboundSchema: z.ZodNativeEnum<typeof Execution> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Execution));
 
 /** @internal */
-export const Effort$outboundSchema: z.ZodNativeEnum<typeof Effort> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Effort));
+export const InputEffort$outboundSchema: z.ZodNativeEnum<typeof InputEffort> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(InputEffort));
 
 /** @internal */
 export type Reasoning$Outbound = {
@@ -3013,7 +3018,7 @@ export const Reasoning$outboundSchema: z.ZodType<
   Reasoning
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    effort: Effort$outboundSchema.optional(),
+    effort: InputEffort$outboundSchema.optional(),
   })
 );
 
@@ -3292,8 +3297,11 @@ export function createRouterResponseInputToJSON(
 }
 
 /** @internal */
-export const ServiceTier$outboundSchema: z.ZodNativeEnum<typeof ServiceTier> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ServiceTier));
+export const CreateRouterResponseServiceTier$outboundSchema: z.ZodNativeEnum<
+  typeof CreateRouterResponseServiceTier
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateRouterResponseServiceTier)
+);
 
 /** @internal */
 export const Speed$outboundSchema: z.ZodNativeEnum<typeof Speed> =
@@ -3912,43 +3920,47 @@ export function customToJSON(custom: Custom): string {
 }
 
 /** @internal */
-export const CreateRouterResponseToolsTtl$outboundSchema: z.ZodNativeEnum<
-  typeof CreateRouterResponseToolsTtl
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(CreateRouterResponseToolsTtl)
-);
-
-/** @internal */
-export const CreateRouterResponseToolsResponsesRequestType$outboundSchema:
-  z.ZodNativeEnum<typeof CreateRouterResponseToolsResponsesRequestType> =
+export const CreateRouterResponseToolsResponsesTtl$outboundSchema:
+  z.ZodNativeEnum<typeof CreateRouterResponseToolsResponsesTtl> =
     /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateRouterResponseToolsResponsesRequestType)
+      z.nativeEnum(CreateRouterResponseToolsResponsesTtl)
     );
 
 /** @internal */
-export type CreateRouterResponseToolsCacheControl$Outbound = {
+export const CreateRouterResponseToolsResponsesRequestRequestBodyType$outboundSchema:
+  z.ZodNativeEnum<
+    typeof CreateRouterResponseToolsResponsesRequestRequestBodyType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(CreateRouterResponseToolsResponsesRequestRequestBodyType)
+  );
+
+/** @internal */
+export type CreateRouterResponseToolsResponsesCacheControl$Outbound = {
   ttl: string;
   type: string;
 };
 
 /** @internal */
-export const CreateRouterResponseToolsCacheControl$outboundSchema: z.ZodType<
-  CreateRouterResponseToolsCacheControl$Outbound,
-  z.ZodTypeDef,
-  CreateRouterResponseToolsCacheControl
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ttl: CreateRouterResponseToolsTtl$outboundSchema.default("5m"),
-    type: CreateRouterResponseToolsResponsesRequestType$outboundSchema,
-  })
-);
+export const CreateRouterResponseToolsResponsesCacheControl$outboundSchema:
+  z.ZodType<
+    CreateRouterResponseToolsResponsesCacheControl$Outbound,
+    z.ZodTypeDef,
+    CreateRouterResponseToolsResponsesCacheControl
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ttl: CreateRouterResponseToolsResponsesTtl$outboundSchema.default("5m"),
+      type:
+        CreateRouterResponseToolsResponsesRequestRequestBodyType$outboundSchema,
+    })
+  );
 
-export function createRouterResponseToolsCacheControlToJSON(
-  createRouterResponseToolsCacheControl: CreateRouterResponseToolsCacheControl,
+export function createRouterResponseToolsResponsesCacheControlToJSON(
+  createRouterResponseToolsResponsesCacheControl:
+    CreateRouterResponseToolsResponsesCacheControl,
 ): string {
   return JSON.stringify(
-    CreateRouterResponseToolsCacheControl$outboundSchema.parse(
-      createRouterResponseToolsCacheControl,
+    CreateRouterResponseToolsResponsesCacheControl$outboundSchema.parse(
+      createRouterResponseToolsResponsesCacheControl,
     ),
   );
 }
@@ -3956,7 +3968,9 @@ export function createRouterResponseToolsCacheControlToJSON(
 /** @internal */
 export type CreateRouterResponseToolsFunction$Outbound = {
   async?: boolean | undefined;
-  cache_control?: CreateRouterResponseToolsCacheControl$Outbound | undefined;
+  cache_control?:
+    | CreateRouterResponseToolsResponsesCacheControl$Outbound
+    | undefined;
   defer_loading?: boolean | undefined;
   description?: string | undefined;
   name: string;
@@ -3974,7 +3988,7 @@ export const CreateRouterResponseToolsFunction$outboundSchema: z.ZodType<
   z.object({
     async: z.boolean().optional(),
     cacheControl: z.lazy(() =>
-      CreateRouterResponseToolsCacheControl$outboundSchema
+      CreateRouterResponseToolsResponsesCacheControl$outboundSchema
     ).optional(),
     deferLoading: z.boolean().optional(),
     description: z.string().optional(),
@@ -4069,10 +4083,10 @@ export const ToolsExecution$outboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolsExecution));
 
 /** @internal */
-export const CreateRouterResponseToolsResponsesType$outboundSchema:
-  z.ZodNativeEnum<typeof CreateRouterResponseToolsResponsesType> =
+export const CreateRouterResponseToolsResponsesRequestType$outboundSchema:
+  z.ZodNativeEnum<typeof CreateRouterResponseToolsResponsesRequestType> =
     /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateRouterResponseToolsResponsesType)
+      z.nativeEnum(CreateRouterResponseToolsResponsesRequestType)
     );
 
 /** @internal */
@@ -4093,7 +4107,7 @@ export const OpenAIToolSearch$outboundSchema: z.ZodType<
     description: z.string().optional(),
     execution: ToolsExecution$outboundSchema.optional(),
     parameters: z.record(z.any()).optional(),
-    type: CreateRouterResponseToolsResponsesType$outboundSchema,
+    type: CreateRouterResponseToolsResponsesRequestType$outboundSchema,
   })
 );
 
@@ -4106,38 +4120,11 @@ export function openAIToolSearchToJSON(
 }
 
 /** @internal */
-export const ToolsTtl$outboundSchema: z.ZodNativeEnum<typeof ToolsTtl> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolsTtl));
-
-/** @internal */
-export const ToolsType$outboundSchema: z.ZodNativeEnum<typeof ToolsType> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolsType));
-
-/** @internal */
-export type ToolsCacheControl$Outbound = {
-  ttl: string;
-  type: string;
-};
-
-/** @internal */
-export const ToolsCacheControl$outboundSchema: z.ZodType<
-  ToolsCacheControl$Outbound,
-  z.ZodTypeDef,
-  ToolsCacheControl
+export const CreateRouterResponseToolsTtl$outboundSchema: z.ZodNativeEnum<
+  typeof CreateRouterResponseToolsTtl
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ttl: ToolsTtl$outboundSchema.default("5m"),
-    type: ToolsType$outboundSchema,
-  })
+  z.nativeEnum(CreateRouterResponseToolsTtl)
 );
-
-export function toolsCacheControlToJSON(
-  toolsCacheControl: ToolsCacheControl,
-): string {
-  return JSON.stringify(
-    ToolsCacheControl$outboundSchema.parse(toolsCacheControl),
-  );
-}
 
 /** @internal */
 export const CreateRouterResponseToolsType$outboundSchema: z.ZodNativeEnum<
@@ -4147,9 +4134,44 @@ export const CreateRouterResponseToolsType$outboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
+export type CreateRouterResponseToolsCacheControl$Outbound = {
+  ttl: string;
+  type: string;
+};
+
+/** @internal */
+export const CreateRouterResponseToolsCacheControl$outboundSchema: z.ZodType<
+  CreateRouterResponseToolsCacheControl$Outbound,
+  z.ZodTypeDef,
+  CreateRouterResponseToolsCacheControl
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ttl: CreateRouterResponseToolsTtl$outboundSchema.default("5m"),
+    type: CreateRouterResponseToolsType$outboundSchema,
+  })
+);
+
+export function createRouterResponseToolsCacheControlToJSON(
+  createRouterResponseToolsCacheControl: CreateRouterResponseToolsCacheControl,
+): string {
+  return JSON.stringify(
+    CreateRouterResponseToolsCacheControl$outboundSchema.parse(
+      createRouterResponseToolsCacheControl,
+    ),
+  );
+}
+
+/** @internal */
+export const CreateRouterResponseToolsResponsesType$outboundSchema:
+  z.ZodNativeEnum<typeof CreateRouterResponseToolsResponsesType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateRouterResponseToolsResponsesType)
+    );
+
+/** @internal */
 export type ToolsFunction$Outbound = {
   async?: boolean | undefined;
-  cache_control?: ToolsCacheControl$Outbound | undefined;
+  cache_control?: CreateRouterResponseToolsCacheControl$Outbound | undefined;
   defer_loading?: boolean | undefined;
   description?: string | undefined;
   name: string;
@@ -4166,13 +4188,15 @@ export const ToolsFunction$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     async: z.boolean().optional(),
-    cacheControl: z.lazy(() => ToolsCacheControl$outboundSchema).optional(),
+    cacheControl: z.lazy(() =>
+      CreateRouterResponseToolsCacheControl$outboundSchema
+    ).optional(),
     deferLoading: z.boolean().optional(),
     description: z.string().optional(),
     name: z.string(),
     parameters: z.record(z.any()).optional(),
     strict: z.boolean().optional(),
-    type: CreateRouterResponseToolsType$outboundSchema,
+    type: CreateRouterResponseToolsResponsesType$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       cacheControl: "cache_control",
@@ -4345,7 +4369,7 @@ export const CreateRouterResponseRequestBody$outboundSchema: z.ZodType<
     retry: components.ResponseRetryConfig$outboundSchema.optional(),
     safetyIdentifier: z.string().optional(),
     security: components.SecurityConfig$outboundSchema.optional(),
-    serviceTier: ServiceTier$outboundSchema.optional(),
+    serviceTier: CreateRouterResponseServiceTier$outboundSchema.optional(),
     speed: Speed$outboundSchema.optional(),
     stopSequences: z.array(z.string()).optional(),
     store: z.boolean().optional(),
@@ -4452,11 +4476,11 @@ export function createRouterResponseResponsesResponseBodyFromJSON(
 }
 
 /** @internal */
-export const CreateRouterResponseServiceTier$inboundSchema: z.ZodNativeEnum<
-  typeof CreateRouterResponseServiceTier
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(CreateRouterResponseServiceTier)
-);
+export const CreateRouterResponseResponsesServiceTier$inboundSchema:
+  z.ZodNativeEnum<typeof CreateRouterResponseResponsesServiceTier> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateRouterResponseResponsesServiceTier)
+    );
 
 /** @internal */
 export const CreateRouterResponseStatus$inboundSchema: z.ZodNativeEnum<
@@ -4506,7 +4530,7 @@ export const CreateRouterResponseResponseBody$inboundSchema: z.ZodType<
     prompt_cache_retention: z.nullable(z.string()),
     reasoning: z.nullable(components.Reasoning$inboundSchema),
     safety_identifier: z.nullable(z.string()),
-    service_tier: CreateRouterResponseServiceTier$inboundSchema,
+    service_tier: CreateRouterResponseResponsesServiceTier$inboundSchema,
     status: CreateRouterResponseStatus$inboundSchema,
     store: z.boolean(),
     telemetry: components.ResponseTelemetry$inboundSchema.optional(),

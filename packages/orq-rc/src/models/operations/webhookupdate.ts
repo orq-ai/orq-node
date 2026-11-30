@@ -8,7 +8,17 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export type WebhookUpdateRequestBody = {};
+/**
+ * Fields to update: `url`, `content_type`, `display_name`, `secret`, `enabled`, and `events`. Omitted fields are unchanged. `events` replaces the stored subscription list. Unknown fields are ignored.
+ */
+export type WebhookUpdateRequestBody = {
+  url?: string | undefined;
+  contentType?: string | undefined;
+  displayName?: string | undefined;
+  secret?: string | undefined;
+  enabled?: boolean | undefined;
+  events?: Array<string> | undefined;
+};
 
 export type WebhookUpdateRequest = {
   id: string;
@@ -21,14 +31,35 @@ export type WebhookUpdateRequest = {
 export type WebhookUpdateResponseBody = {};
 
 /** @internal */
-export type WebhookUpdateRequestBody$Outbound = {};
+export type WebhookUpdateRequestBody$Outbound = {
+  url?: string | undefined;
+  content_type?: string | undefined;
+  display_name?: string | undefined;
+  secret?: string | undefined;
+  enabled?: boolean | undefined;
+  events?: Array<string> | undefined;
+};
 
 /** @internal */
 export const WebhookUpdateRequestBody$outboundSchema: z.ZodType<
   WebhookUpdateRequestBody$Outbound,
   z.ZodTypeDef,
   WebhookUpdateRequestBody
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    url: z.string().optional(),
+    contentType: z.string().optional(),
+    displayName: z.string().optional(),
+    secret: z.string().optional(),
+    enabled: z.boolean().optional(),
+    events: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contentType: "content_type",
+      displayName: "display_name",
+    });
+  })
+);
 
 export function webhookUpdateRequestBodyToJSON(
   webhookUpdateRequestBody: WebhookUpdateRequestBody,

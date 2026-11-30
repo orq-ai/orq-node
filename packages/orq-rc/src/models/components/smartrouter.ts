@@ -47,6 +47,10 @@ export type SmartRouter = {
    */
   updatedAt: Date;
   sessionAffinity?: SmartRouterSessionAffinity | undefined;
+  /**
+   * Pool model that serves the request when the routing decision is unavailable. Uses `provider/model` format.
+   */
+  defaultModel?: string | undefined;
 };
 
 /** @internal */
@@ -69,6 +73,7 @@ export const SmartRouter$inboundSchema: z.ZodType<
       new Date(v)
     ),
     session_affinity: SmartRouterSessionAffinity$inboundSchema.optional(),
+    default_model: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "smart_router_id": "smartRouterId",
@@ -76,6 +81,7 @@ export const SmartRouter$inboundSchema: z.ZodType<
       "created_at": "createdAt",
       "updated_at": "updatedAt",
       "session_affinity": "sessionAffinity",
+      "default_model": "defaultModel",
     });
   })
 );

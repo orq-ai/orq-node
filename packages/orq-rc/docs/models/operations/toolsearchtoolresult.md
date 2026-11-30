@@ -1,0 +1,22 @@
+# ToolSearchToolResult
+
+Results of a server-side tool search.
+
+## Example Usage
+
+```typescript
+import { ToolSearchToolResult } from "@orq-ai/node/models/operations";
+
+let value: ToolSearchToolResult = {
+  toolUseId: "<id>",
+  type: "tool_search_tool_result",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                      | Type                                                                                                                                                                                                       | Required                                                                                                                                                                                                   | Description                                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content`                                                                                                                                                                                                  | Record<string, *any*>                                                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                                                         | Matched tools, or an error object when the search failed.                                                                                                                                                  |
+| `toolUseId`                                                                                                                                                                                                | *string*                                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                                         | ID of the server tool call this result answers.                                                                                                                                                            |
+| `type`                                                                                                                                                                                                     | [operations.CreateAnthropicMessageContentAnthropicResponse200ApplicationJSONResponseBodyType](../../models/operations/createanthropicmessagecontentanthropicresponse200applicationjsonresponsebodytype.md) | :heavy_check_mark:                                                                                                                                                                                         | Block type.                                                                                                                                                                                                |

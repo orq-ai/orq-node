@@ -8,6 +8,7 @@ import { Agents } from "./agents.lazy.js";
 import { Alerts } from "./alerts.lazy.js";
 import { AnnotationQueues } from "./annotationqueues.lazy.js";
 import { Annotations } from "./annotations.lazy.js";
+import { Anthropic } from "./anthropic.lazy.js";
 import { ApiKeys } from "./apikeys.lazy.js";
 import { AuditLogDestinations } from "./auditlogdestinations.lazy.js";
 import { Batches } from "./batches.lazy.js";
@@ -328,6 +329,11 @@ export class Orq extends ClientSDK {
   private _schedules?: Schedules;
   get schedules(): Schedules {
     return (this._schedules ??= new Schedules(this._options));
+  }
+
+  private _anthropic?: Anthropic;
+  get anthropic(): Anthropic {
+    return (this._anthropic ??= new Anthropic(this._options));
   }
 
   private _batches?: Batches;

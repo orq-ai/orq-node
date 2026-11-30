@@ -5,11 +5,29 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+/**
+ * Set to workload_federation with outbound_connection_id to authenticate with an outbound connection instead of the stored API key, which is then removed.
+ */
+export const ModelUpdateOpenAILikeAuthMode = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Set to workload_federation with outbound_connection_id to authenticate with an outbound connection instead of the stored API key, which is then removed.
+ */
+export type ModelUpdateOpenAILikeAuthMode = ClosedEnum<
+  typeof ModelUpdateOpenAILikeAuthMode
+>;
+
 export type ModelUpdateOpenAILikeRequestBody = {
+  /**
+   * Set to workload_federation with outbound_connection_id to authenticate with an outbound connection instead of the stored API key, which is then removed.
+   */
+  authMode?: ModelUpdateOpenAILikeAuthMode | undefined;
   baseUrl?: string | undefined;
   benchmarkModel?: string | undefined;
   cacheReadCost?: number | undefined;
@@ -23,6 +41,10 @@ export type ModelUpdateOpenAILikeRequestBody = {
   maxTokens?: number | undefined;
   modelId?: string | undefined;
   modelType: string;
+  /**
+   * ID of the outbound workload federation connection that issues the bearer token. Requires auth_mode workload_federation.
+   */
+  outboundConnectionId?: string | undefined;
   outputCost?: number | undefined;
   region: string;
   supportsImageEdit?: boolean | undefined;
@@ -85,7 +107,15 @@ export type ModelUpdateOpenAILikeResponseBody = {
 };
 
 /** @internal */
+export const ModelUpdateOpenAILikeAuthMode$outboundSchema: z.ZodNativeEnum<
+  typeof ModelUpdateOpenAILikeAuthMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ModelUpdateOpenAILikeAuthMode)
+);
+
+/** @internal */
 export type ModelUpdateOpenAILikeRequestBody$Outbound = {
+  auth_mode?: string | undefined;
   base_url?: string | undefined;
   benchmark_model?: string | undefined;
   cache_read_cost?: number | undefined;
@@ -99,6 +129,7 @@ export type ModelUpdateOpenAILikeRequestBody$Outbound = {
   max_tokens?: number | undefined;
   model_id?: string | undefined;
   model_type: string;
+  outbound_connection_id?: string | undefined;
   output_cost?: number | undefined;
   region: string;
   supports_image_edit?: boolean | undefined;
@@ -115,6 +146,7 @@ export const ModelUpdateOpenAILikeRequestBody$outboundSchema: z.ZodType<
   ModelUpdateOpenAILikeRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    authMode: ModelUpdateOpenAILikeAuthMode$outboundSchema.optional(),
     baseUrl: z.string().optional(),
     benchmarkModel: z.string().optional(),
     cacheReadCost: z.number().optional(),
@@ -129,6 +161,7 @@ export const ModelUpdateOpenAILikeRequestBody$outboundSchema: z.ZodType<
     maxTokens: z.number().int().optional(),
     modelId: z.string().optional(),
     modelType: z.string(),
+    outboundConnectionId: z.string().optional(),
     outputCost: z.number().optional(),
     region: z.string(),
     supportsImageEdit: z.boolean().optional(),
@@ -138,6 +171,7 @@ export const ModelUpdateOpenAILikeRequestBody$outboundSchema: z.ZodType<
     temperature: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
+      authMode: "auth_mode",
       baseUrl: "base_url",
       benchmarkModel: "benchmark_model",
       cacheReadCost: "cache_read_cost",
@@ -149,6 +183,7 @@ export const ModelUpdateOpenAILikeRequestBody$outboundSchema: z.ZodType<
       maxTokens: "max_tokens",
       modelId: "model_id",
       modelType: "model_type",
+      outboundConnectionId: "outbound_connection_id",
       outputCost: "output_cost",
       supportsImageEdit: "supports_image_edit",
       supportsStrictTool: "supports_strict_tool",

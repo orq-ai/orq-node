@@ -32,6 +32,10 @@ export type AutoRouterConfig = {
    */
   benchmarkModel?: string | undefined;
   /**
+   * Pool model used when the routing decision is unavailable.
+   */
+  defaultModel?: string | undefined;
+  /**
    * Model used when the router classifies a request as simple.
    */
   economicalModel?: string | undefined;
@@ -68,6 +72,7 @@ export const AutoRouterConfig$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     benchmark_model: z.string().optional(),
+    default_model: z.string().optional(),
     economical_model: z.string().optional(),
     id: z.string().optional(),
     models: z.nullable(z.array(z.string())).optional(),
@@ -80,6 +85,7 @@ export const AutoRouterConfig$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "benchmark_model": "benchmarkModel",
+      "default_model": "defaultModel",
       "economical_model": "economicalModel",
       "session_affinity": "sessionAffinity",
       "strong_model": "strongModel",
@@ -89,6 +95,7 @@ export const AutoRouterConfig$inboundSchema: z.ZodType<
 /** @internal */
 export type AutoRouterConfig$Outbound = {
   benchmark_model?: string | undefined;
+  default_model?: string | undefined;
   economical_model?: string | undefined;
   id?: string | undefined;
   models?: Array<string> | null | undefined;
@@ -108,6 +115,7 @@ export const AutoRouterConfig$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     benchmarkModel: z.string().optional(),
+    defaultModel: z.string().optional(),
     economicalModel: z.string().optional(),
     id: z.string().optional(),
     models: z.nullable(z.array(z.string())).optional(),
@@ -120,6 +128,7 @@ export const AutoRouterConfig$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       benchmarkModel: "benchmark_model",
+      defaultModel: "default_model",
       economicalModel: "economical_model",
       sessionAffinity: "session_affinity",
       strongModel: "strong_model",

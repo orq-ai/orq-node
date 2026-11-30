@@ -639,7 +639,6 @@ const orq = new Orq({
 
 async function run() {
   const result = await orq.models.createOpenaiLike({
-    apiKey: "<value>",
     baseUrl: "https://guilty-cap.org/",
     displayName: "Richard.Beatty45",
     modelId: "<id>",
@@ -669,7 +668,6 @@ const orq = new OrqCore({
 
 async function run() {
   const res = await modelsCreateOpenaiLike(orq, {
-    apiKey: "<value>",
     baseUrl: "https://guilty-cap.org/",
     displayName: "Richard.Beatty45",
     modelId: "<id>",

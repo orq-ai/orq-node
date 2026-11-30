@@ -1,17 +1,17 @@
 # Ttl
 
-Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions.
+Cache lifetime. Defaults to 5m.
 
 ## Example Usage
 
 ```typescript
 import { Ttl } from "@orq-ai/node/models/components";
 
-let value: Ttl = "30m";
+let value: Ttl = "5m";
 ```
 
 ## Values
 
 ```typescript
-"30m"
+"5m" | "1h"
 ```

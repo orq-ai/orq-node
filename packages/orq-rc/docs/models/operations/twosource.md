@@ -1,0 +1,20 @@
+# TwoSource
+
+## Example Usage
+
+```typescript
+import { TwoSource } from "@orq-ai/node/models/operations";
+
+let value: TwoSource = {
+  type: "base64",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                  | Type                                                                                                                                                   | Required                                                                                                                                               | Description                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `data`                                                                                                                                                 | *string*                                                                                                                                               | :heavy_minus_sign:                                                                                                                                     | Base64-encoded image bytes, when type is base64.                                                                                                       |
+| `mediaType`                                                                                                                                            | *string*                                                                                                                                               | :heavy_minus_sign:                                                                                                                                     | Image MIME type, for example image/png.                                                                                                                |
+| `type`                                                                                                                                                 | [operations.CreateAnthropicMessage2AnthropicRequestRequestBodyType](../../models/operations/createanthropicmessage2anthropicrequestrequestbodytype.md) | :heavy_check_mark:                                                                                                                                     | Source kind: base64 or url.                                                                                                                            |
+| `url`                                                                                                                                                  | *string*                                                                                                                                               | :heavy_minus_sign:                                                                                                                                     | Image URL, when type is url.                                                                                                                           |

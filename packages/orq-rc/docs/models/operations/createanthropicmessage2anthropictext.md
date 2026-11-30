@@ -1,0 +1,23 @@
+# CreateAnthropicMessage2AnthropicText
+
+Text content.
+
+## Example Usage
+
+```typescript
+import { CreateAnthropicMessage2AnthropicText } from "@orq-ai/node/models/operations";
+
+let value: CreateAnthropicMessage2AnthropicText = {
+  text: "<value>",
+  type: "text",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                  | Type                                                                                                                                                                                   | Required                                                                                                                                                                               | Description                                                                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cacheControl`                                                                                                                                                                         | [operations.CreateAnthropicMessage2AnthropicRequestRequestBodyMessagesCacheControl](../../models/operations/createanthropicmessage2anthropicrequestrequestbodymessagescachecontrol.md) | :heavy_minus_sign:                                                                                                                                                                     | Prompt-cache marker. Placed on the last block whose prefix should be cached.                                                                                                           |
+| `citations`                                                                                                                                                                            | Record<string, *any*>                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                     | Source citations attached to the block.                                                                                                                                                |
+| `text`                                                                                                                                                                                 | *string*                                                                                                                                                                               | :heavy_check_mark:                                                                                                                                                                     | Text to send.                                                                                                                                                                          |
+| `type`                                                                                                                                                                                 | *"text"*                                                                                                                                                                               | :heavy_check_mark:                                                                                                                                                                     | Block type.                                                                                                                                                                            |

@@ -25,6 +25,10 @@ export type ModelConfigurationResponse = {
   isTunedModel?: boolean | undefined;
   location?: string | undefined;
   modelId?: string | undefined;
+  /**
+   * Outbound workload federation connection that issues the bearer token when auth_mode is workload_federation.
+   */
+  outboundConnectionId?: string | undefined;
   projectId?: string | undefined;
   provider: string;
   region?: string | undefined;
@@ -53,6 +57,7 @@ export const ModelConfigurationResponse$inboundSchema: z.ZodType<
     is_tuned_model: z.boolean().optional(),
     location: z.string().optional(),
     model_id: z.string().optional(),
+    outbound_connection_id: z.string().optional(),
     project_id: z.string().optional(),
     provider: z.string(),
     region: z.string().optional(),
@@ -72,6 +77,7 @@ export const ModelConfigurationResponse$inboundSchema: z.ZodType<
       "is_openai_compatible": "isOpenaiCompatible",
       "is_tuned_model": "isTunedModel",
       "model_id": "modelId",
+      "outbound_connection_id": "outboundConnectionId",
       "project_id": "projectId",
       "should_use_beta_features": "shouldUseBetaFeatures",
       "workspace_id": "workspaceId",

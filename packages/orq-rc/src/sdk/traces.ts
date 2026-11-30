@@ -3,6 +3,7 @@
  */
 
 import { tracesAggregate } from "../funcs/tracesAggregate.js";
+import { tracesEvaluateSpan } from "../funcs/tracesEvaluateSpan.js";
 import { tracesGet } from "../funcs/tracesGet.js";
 import { tracesGetConversation } from "../funcs/tracesGetConversation.js";
 import { tracesGetSpan } from "../funcs/tracesGetSpan.js";
@@ -198,6 +199,23 @@ export class Traces extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.GetTraceSpanResponse> {
     return unwrapAsync(tracesGetSpan(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Evaluate a trace span
+   *
+   * @remarks
+   * Evaluate a recorded span. For a trace root span, select the final eligible assistant execution; for a supported execution span, evaluate that span directly. Set link_to_source to place the evaluation beside the resolved source span.
+   */
+  async evaluateSpan(
+    request: operations.TracesEvaluateSpanRequest,
+    options?: RequestOptions,
+  ): Promise<components.EvaluateTraceResponse> {
+    return unwrapAsync(tracesEvaluateSpan(
       this,
       request,
       options,

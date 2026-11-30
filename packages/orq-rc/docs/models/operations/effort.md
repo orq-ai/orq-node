@@ -1,15 +1,17 @@
 # Effort
 
+Reasoning effort.
+
 ## Example Usage
 
 ```typescript
 import { Effort } from "@orq-ai/node/models/operations";
 
-let value: Effort = "minimal";
+let value: Effort = "medium";
 ```
 
 ## Values
 
 ```typescript
-"none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max"
+"low" | "medium" | "high" | "xhigh" | "max"
 ```

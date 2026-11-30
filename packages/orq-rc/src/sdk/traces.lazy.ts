@@ -197,6 +197,23 @@ const tracesGetSpan =
       )).then((module) => module.tracesGetSpan(...args).$inspect()),
     )) as typeof import("../funcs/tracesGetSpan.js").tracesGetSpan;
 
+let tracesEvaluateSpan$module:
+  | Promise<typeof import("../funcs/tracesEvaluateSpan.js")>
+  | undefined;
+const tracesEvaluateSpan =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/tracesEvaluateSpan.js").tracesEvaluateSpan
+    >
+  ) =>
+    new APIPromise(
+      (tracesEvaluateSpan$module ??= import("../funcs/tracesEvaluateSpan.js")
+        .catch((error: unknown) => {
+          tracesEvaluateSpan$module = undefined;
+          throw error;
+        })).then((module) => module.tracesEvaluateSpan(...args).$inspect()),
+    )) as typeof import("../funcs/tracesEvaluateSpan.js").tracesEvaluateSpan;
+
 export class Traces extends ClientSDK {
   /**
    * Aggregate traces
@@ -377,6 +394,23 @@ export class Traces extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.GetTraceSpanResponse> {
     return unwrapAsync(tracesGetSpan(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Evaluate a trace span
+   *
+   * @remarks
+   * Evaluate a recorded span. For a trace root span, select the final eligible assistant execution; for a supported execution span, evaluate that span directly. Set link_to_source to place the evaluation beside the resolved source span.
+   */
+  async evaluateSpan(
+    request: operations.TracesEvaluateSpanRequest,
+    options?: RequestOptions,
+  ): Promise<components.EvaluateTraceResponse> {
+    return unwrapAsync(tracesEvaluateSpan(
       this,
       request,
       options,

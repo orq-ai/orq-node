@@ -297,7 +297,7 @@ export type CreateImageRequestBody = {
    */
   background?: Background | null | undefined;
   /**
-   * The model to use for image generation. One of `openai/dall-e-2`, `openai/dall-e-3`, or `openai/gpt-image-1`.
+   * The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models) for the available image models.
    */
   model: string;
   /**

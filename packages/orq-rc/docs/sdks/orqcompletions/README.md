@@ -62,6 +62,51 @@ async function run() {
       "customer_name": "John Smith",
       "product_name": "Premium Plan",
     },
+    orq: {
+      retry: {
+        count: 3,
+        onCodes: [
+          429,
+          500,
+          502,
+        ],
+      },
+      fallbacks: [
+        {
+          model: "openai/gpt-5",
+        },
+        {
+          model: "anthropic/claude-4-opus",
+        },
+      ],
+      identity: {
+        id: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        displayName: "Jane Doe",
+        email: "jane.doe@example.com",
+      },
+      thread: {
+        id: "thread_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        tags: [
+          "customer-support",
+        ],
+      },
+      inputs: {
+        "customer_name": "John Smith",
+        "issue_type": "billing",
+      },
+      cache: {
+        type: "exact_match",
+      },
+      knowledgeBases: [
+        {
+          topK: 5,
+          knowledgeId: "knowledge_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        },
+      ],
+      timeout: {
+        callTimeout: 30000,
+      },
+    },
   });
 
   console.log(result);
@@ -125,6 +170,51 @@ async function run() {
     variables: {
       "customer_name": "John Smith",
       "product_name": "Premium Plan",
+    },
+    orq: {
+      retry: {
+        count: 3,
+        onCodes: [
+          429,
+          500,
+          502,
+        ],
+      },
+      fallbacks: [
+        {
+          model: "openai/gpt-5",
+        },
+        {
+          model: "anthropic/claude-4-opus",
+        },
+      ],
+      identity: {
+        id: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        displayName: "Jane Doe",
+        email: "jane.doe@example.com",
+      },
+      thread: {
+        id: "thread_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        tags: [
+          "customer-support",
+        ],
+      },
+      inputs: {
+        "customer_name": "John Smith",
+        "issue_type": "billing",
+      },
+      cache: {
+        type: "exact_match",
+      },
+      knowledgeBases: [
+        {
+          topK: 5,
+          knowledgeId: "knowledge_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        },
+      ],
+      timeout: {
+        callTimeout: 30000,
+      },
     },
   });
   if (res.ok) {

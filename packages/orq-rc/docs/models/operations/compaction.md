@@ -1,0 +1,22 @@
+# Compaction
+
+A summary that replaces earlier conversation turns.
+
+## Example Usage
+
+```typescript
+import { Compaction } from "@orq-ai/node/models/operations";
+
+let value: Compaction = {
+  content: "<value>",
+  type: "compaction",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                        | Type                                                                                                                                                                                                         | Required                                                                                                                                                                                                     | Description                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `content`                                                                                                                                                                                                    | *string*                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                           | Summary text, null when the summary is encrypted.                                                                                                                                                            |
+| `encryptedContent`                                                                                                                                                                                           | *string*                                                                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                                                                           | Encrypted summary, when the provider returns one instead of text.                                                                                                                                            |
+| `type`                                                                                                                                                                                                       | [operations.CreateAnthropicMessageContentAnthropicResponse200ApplicationJSONResponseBody8Type](../../models/operations/createanthropicmessagecontentanthropicresponse200applicationjsonresponsebody8type.md) | :heavy_check_mark:                                                                                                                                                                                           | Block type.                                                                                                                                                                                                  |

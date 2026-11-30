@@ -1,0 +1,22 @@
+# CountAnthropicMessageTokens2Thinking
+
+Reasoning from an earlier assistant turn, with its signature.
+
+## Example Usage
+
+```typescript
+import { CountAnthropicMessageTokens2Thinking } from "@orq-ai/node/models/operations";
+
+let value: CountAnthropicMessageTokens2Thinking = {
+  thinking: "<value>",
+  type: "thinking",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                            | Type                                                                                                                                                                                             | Required                                                                                                                                                                                         | Description                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `signature`                                                                                                                                                                                      | *string*                                                                                                                                                                                         | :heavy_minus_sign:                                                                                                                                                                               | Signature that lets the model verify the reasoning was its own.                                                                                                                                  |
+| `thinking`                                                                                                                                                                                       | *string*                                                                                                                                                                                         | :heavy_check_mark:                                                                                                                                                                               | Reasoning text.                                                                                                                                                                                  |
+| `type`                                                                                                                                                                                           | [operations.CountAnthropicMessageTokens2AnthropicRequestRequestBodyMessagesContent6Type](../../models/operations/countanthropicmessagetokens2anthropicrequestrequestbodymessagescontent6type.md) | :heavy_check_mark:                                                                                                                                                                               | Block type.                                                                                                                                                                                      |

@@ -23,13 +23,15 @@ export type ClassifyPromptCacheOptionsMode = ClosedEnum<
 /**
  * Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions.
  */
-export const Ttl = {
+export const ClassifyPromptCacheOptionsTtl = {
   Thirtym: "30m",
 } as const;
 /**
  * Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions.
  */
-export type Ttl = ClosedEnum<typeof Ttl>;
+export type ClassifyPromptCacheOptionsTtl = ClosedEnum<
+  typeof ClassifyPromptCacheOptionsTtl
+>;
 
 export type ClassifyPromptCacheOptions = {
   /**
@@ -39,7 +41,7 @@ export type ClassifyPromptCacheOptions = {
   /**
    * Minimum cache lifetime. Only 30m is supported by native OpenAI Decisions.
    */
-  ttl?: Ttl | undefined;
+  ttl?: ClassifyPromptCacheOptionsTtl | undefined;
 };
 
 /** @internal */
@@ -50,8 +52,11 @@ export const ClassifyPromptCacheOptionsMode$outboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const Ttl$outboundSchema: z.ZodNativeEnum<typeof Ttl> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Ttl));
+export const ClassifyPromptCacheOptionsTtl$outboundSchema: z.ZodNativeEnum<
+  typeof ClassifyPromptCacheOptionsTtl
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ClassifyPromptCacheOptionsTtl)
+);
 
 /** @internal */
 export type ClassifyPromptCacheOptions$Outbound = {
@@ -67,7 +72,7 @@ export const ClassifyPromptCacheOptions$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     mode: ClassifyPromptCacheOptionsMode$outboundSchema.optional(),
-    ttl: Ttl$outboundSchema.optional(),
+    ttl: ClassifyPromptCacheOptionsTtl$outboundSchema.optional(),
   })
 );
 

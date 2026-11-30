@@ -1398,8 +1398,6 @@ export type CreateChatCompletionRouterChatCompletionsTimeout = {
 
 /**
  * Leverage Orq's intelligent routing capabilities to enhance your AI application with enterprise-grade reliability and observability. Orq provides automatic request management including retries on failures, model fallbacks for high availability, identity-level analytics tracking, conversation threading, and dynamic prompt templating with variable substitution.
- *
- * @deprecated class: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export type Orq = {
   /**
@@ -1646,8 +1644,6 @@ export type CreateChatCompletionRequestBody = {
   promptCacheKey?: string | undefined;
   /**
    * Leverage Orq's intelligent routing capabilities to enhance your AI application with enterprise-grade reliability and observability. Orq provides automatic request management including retries on failures, model fallbacks for high availability, identity-level analytics tracking, conversation threading, and dynamic prompt templating with variable substitution.
-   *
-   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   orq?: Orq | undefined;
   stream?: boolean | undefined;

@@ -8,6 +8,7 @@ import { Agents } from "./agents.js";
 import { Alerts } from "./alerts.js";
 import { AnnotationQueues } from "./annotationqueues.js";
 import { Annotations } from "./annotations.js";
+import { Anthropic } from "./anthropic.js";
 import { ApiKeys } from "./apikeys.js";
 import { AuditLogDestinations } from "./auditlogdestinations.js";
 import { Batches } from "./batches.js";
@@ -328,6 +329,11 @@ export class Orq extends ClientSDK {
   private _schedules?: Schedules;
   get schedules(): Schedules {
     return (this._schedules ??= new Schedules(this._options));
+  }
+
+  private _anthropic?: Anthropic;
+  get anthropic(): Anthropic {
+    return (this._anthropic ??= new Anthropic(this._options));
   }
 
   private _batches?: Batches;

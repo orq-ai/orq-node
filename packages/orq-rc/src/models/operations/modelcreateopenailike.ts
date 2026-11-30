@@ -5,12 +5,34 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+/**
+ * How orq authenticates to the endpoint. api_key, the default, sends api_key as a bearer token. workload_federation sends a token from the outbound connection named by outbound_connection_id, which is required with it, and stores no secret.
+ */
+export const ModelCreateOpenAILikeAuthMode = {
+  ApiKey: "api_key",
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * How orq authenticates to the endpoint. api_key, the default, sends api_key as a bearer token. workload_federation sends a token from the outbound connection named by outbound_connection_id, which is required with it, and stores no secret.
+ */
+export type ModelCreateOpenAILikeAuthMode = ClosedEnum<
+  typeof ModelCreateOpenAILikeAuthMode
+>;
+
 export type ModelCreateOpenAILikeRequestBody = {
-  apiKey: string;
+  /**
+   * API key sent as a bearer token to the endpoint. Required when auth_mode is api_key, and must not be set when auth_mode is workload_federation.
+   */
+  apiKey?: string | undefined;
+  /**
+   * How orq authenticates to the endpoint. api_key, the default, sends api_key as a bearer token. workload_federation sends a token from the outbound connection named by outbound_connection_id, which is required with it, and stores no secret.
+   */
+  authMode?: ModelCreateOpenAILikeAuthMode | undefined;
   baseUrl: string;
   benchmarkModel?: string | undefined;
   cacheReadCost?: number | undefined;
@@ -27,6 +49,10 @@ export type ModelCreateOpenAILikeRequestBody = {
    */
   modelId: string;
   modelType: string;
+  /**
+   * ID of the outbound workload federation connection that issues the bearer token. Used only when auth_mode is workload_federation.
+   */
+  outboundConnectionId?: string | undefined;
   outputCost?: number | undefined;
   region: string;
   supportsImageEdit?: boolean | undefined;
@@ -81,8 +107,16 @@ export type ModelCreateOpenAILikeResponseBody = {
 };
 
 /** @internal */
+export const ModelCreateOpenAILikeAuthMode$outboundSchema: z.ZodNativeEnum<
+  typeof ModelCreateOpenAILikeAuthMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ModelCreateOpenAILikeAuthMode)
+);
+
+/** @internal */
 export type ModelCreateOpenAILikeRequestBody$Outbound = {
-  api_key: string;
+  api_key?: string | undefined;
+  auth_mode?: string | undefined;
   base_url: string;
   benchmark_model?: string | undefined;
   cache_read_cost?: number | undefined;
@@ -96,6 +130,7 @@ export type ModelCreateOpenAILikeRequestBody$Outbound = {
   max_tokens?: number | undefined;
   model_id: string;
   model_type: string;
+  outbound_connection_id?: string | undefined;
   output_cost?: number | undefined;
   region: string;
   supports_image_edit?: boolean | undefined;
@@ -112,7 +147,8 @@ export const ModelCreateOpenAILikeRequestBody$outboundSchema: z.ZodType<
   ModelCreateOpenAILikeRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    apiKey: z.string(),
+    apiKey: z.string().optional(),
+    authMode: ModelCreateOpenAILikeAuthMode$outboundSchema.optional(),
     baseUrl: z.string(),
     benchmarkModel: z.string().optional(),
     cacheReadCost: z.number().optional(),
@@ -127,6 +163,7 @@ export const ModelCreateOpenAILikeRequestBody$outboundSchema: z.ZodType<
     maxTokens: z.number().int().optional(),
     modelId: z.string(),
     modelType: z.string(),
+    outboundConnectionId: z.string().optional(),
     outputCost: z.number().optional(),
     region: z.string(),
     supportsImageEdit: z.boolean().optional(),
@@ -137,6 +174,7 @@ export const ModelCreateOpenAILikeRequestBody$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       apiKey: "api_key",
+      authMode: "auth_mode",
       baseUrl: "base_url",
       benchmarkModel: "benchmark_model",
       cacheReadCost: "cache_read_cost",
@@ -148,6 +186,7 @@ export const ModelCreateOpenAILikeRequestBody$outboundSchema: z.ZodType<
       maxTokens: "max_tokens",
       modelId: "model_id",
       modelType: "model_type",
+      outboundConnectionId: "outbound_connection_id",
       outputCost: "output_cost",
       supportsImageEdit: "supports_image_edit",
       supportsStrictTool: "supports_strict_tool",
