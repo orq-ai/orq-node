@@ -2592,7 +2592,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m8pck023hzxtfx9zd4wy8q5a"
+              default: "reasoning_01m8q51xqbpzd2dmh90mgpctvw"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -7409,7 +7409,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -7428,6 +7428,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -7849,7 +7855,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -7868,6 +7874,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -8004,7 +8016,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -8023,6 +8035,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -8144,7 +8162,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -8163,6 +8181,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -8417,7 +8441,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -8436,6 +8460,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -8557,7 +8587,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -8576,6 +8606,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -8713,7 +8749,7 @@ components:
                     - "decision"
                 pass_criteria:
                   type: "object"
-                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                   additionalProperties:
                     type: "object"
                     properties:
@@ -8732,6 +8768,12 @@ components:
                           - "integer"
                           - "null"
                         minimum: 0
+                      min_probability:
+                        type:
+                          - "number"
+                          - "null"
+                        minimum: 0
+                        maximum: 1
               required:
                 - "type"
                 - "pass_criteria"
@@ -31994,7 +32036,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M8PCK0157K4XFNEJVMQ2TV0X"
+                                default: "01M8Q51XPVBK0H810N5JW1DE9Z"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -41450,7 +41492,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8PCK039M5JNA5Q179DY7T4S"
+                                          default: "01M8Q51XR1NRY0QJ96VPCF9NSA"
                                         name:
                                           type: "string"
                                         description:
@@ -43078,7 +43120,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8PCK03RSVZVNMXJQW500D35"
+                                          default: "01M8Q51XRA4CF4GGQ9274QD80F"
                                         name:
                                           type: "string"
                                         description:
@@ -52145,7 +52187,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8PCK04V4E9T0XJGM5SE2P9C"
+                              default: "tool_01M8Q51XRXHEYFYP23Q5HJM7XS"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52246,7 +52288,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8PCK04W7VR605JQ1KVTWVMV"
+                              default: "tool_01M8Q51XRX2MJAQCNCAZ2CA5JY"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52349,7 +52391,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8PCK04W9G1A6G9W399TE8KD"
+                              default: "tool_01M8Q51XRYM0S8DGPBGCAGV165"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52493,7 +52535,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8PCK04XS7V82962PXZJS11M"
+                              default: "tool_01M8Q51XRYPPBQF229NT5NYVM0"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52985,7 +53027,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK05048YQ9EJ8ZMX74P3G"
+                        default: "tool_01M8Q51XS0Z4REX2XQPB7TV1QR"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53086,7 +53128,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK050BS90YRSSVD5FS888"
+                        default: "tool_01M8Q51XS0PESF0ADKWV24JAH2"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53189,7 +53231,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK05199NFZM0V4FQXH9J7"
+                        default: "tool_01M8Q51XS08PAK1DR1WE6SSX8G"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53333,7 +53375,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK051TMG0H8X0TATF9BK8"
+                        default: "tool_01M8Q51XS0S20MJBTCEVZMV499"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53838,7 +53880,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK0533ESW45EEV6ER97N6"
+                        default: "tool_01M8Q51XS1YTJ09DBAMX52ZD8S"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53939,7 +53981,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK053H50ZY998AWN6GDSM"
+                        default: "tool_01M8Q51XS1CD2MKQ9DDFTTFG9B"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54042,7 +54084,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK053M0RDFM2NABNACDRB"
+                        default: "tool_01M8Q51XS2BW537DN1QMS9FV3W"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54186,7 +54228,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK054PWD0518EMDVEGV3D"
+                        default: "tool_01M8Q51XS2KK2JMA4BZQKZGWK9"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54355,7 +54397,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK058CCSNV5NYTJQ2ZMQ8"
+                        default: "tool_01M8Q51XS4YV3CZMFNTBFH4K26"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54456,7 +54498,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK05873QA2CK8PBMMDVJP"
+                        default: "tool_01M8Q51XS4VX3ATEJ6T1VY608E"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54559,7 +54601,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK0592F6Q6N9XDRETBRDJ"
+                        default: "tool_01M8Q51XS4PK28BRAYMHQ40NQ9"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54703,7 +54745,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8PCK059VW1BWWGCMWZKGSMF"
+                        default: "tool_01M8Q51XS4P2E83J36DXME9A7C"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -64038,7 +64080,7 @@ paths:
                                     - "decision"
                                 pass_criteria:
                                   type: "object"
-                                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                   additionalProperties:
                                     type: "object"
                                     properties:
@@ -64057,6 +64099,12 @@ paths:
                                           - "integer"
                                           - "null"
                                         minimum: 0
+                                      min_probability:
+                                        type:
+                                          - "number"
+                                          - "null"
+                                        minimum: 0
+                                        maximum: 1
                               required:
                                 - "type"
                                 - "pass_criteria"
@@ -64206,7 +64254,7 @@ paths:
                                     - "decision"
                                 pass_criteria:
                                   type: "object"
-                                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                  description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                   additionalProperties:
                                     type: "object"
                                     properties:
@@ -64225,6 +64273,12 @@ paths:
                                           - "integer"
                                           - "null"
                                         minimum: 0
+                                      min_probability:
+                                        type:
+                                          - "number"
+                                          - "null"
+                                        minimum: 0
+                                        maximum: 1
                               required:
                                 - "type"
                                 - "pass_criteria"
@@ -64468,7 +64522,7 @@ paths:
                                 - "decision"
                             pass_criteria:
                               type: "object"
-                              description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                              description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                               additionalProperties:
                                 type: "object"
                                 properties:
@@ -64487,6 +64541,12 @@ paths:
                                       - "integer"
                                       - "null"
                                     minimum: 0
+                                  min_probability:
+                                    type:
+                                      - "number"
+                                      - "null"
+                                    minimum: 0
+                                    maximum: 1
                           required:
                             - "type"
                             - "pass_criteria"
@@ -64709,7 +64769,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -64728,6 +64788,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -65151,7 +65217,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -65170,6 +65236,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -65616,7 +65688,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -65635,6 +65707,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -65802,7 +65880,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -65821,6 +65899,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -65963,7 +66047,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -65982,6 +66066,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -66143,7 +66233,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -66162,6 +66252,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -66305,7 +66401,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -66324,6 +66420,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -66470,7 +66572,7 @@ paths:
                                   - "decision"
                               pass_criteria:
                                 type: "object"
-                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                                description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                                 additionalProperties:
                                   type: "object"
                                   properties:
@@ -66489,6 +66591,12 @@ paths:
                                         - "integer"
                                         - "null"
                                       minimum: 0
+                                    min_probability:
+                                      type:
+                                        - "number"
+                                        - "null"
+                                      minimum: 0
+                                      maximum: 1
                             required:
                               - "type"
                               - "pass_criteria"
@@ -66851,7 +66959,7 @@ paths:
                             - "decision"
                         pass_criteria:
                           type: "object"
-                          description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition."
+                          description: "Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition. A question passes when the summed probability of its passing answers is at least `min_probability` (0 to 1, default 0.5). When the model returns no probabilities, choice and score questions use the chosen answer and ignore `min_probability`."
                           additionalProperties:
                             type: "object"
                             properties:
@@ -66870,6 +66978,12 @@ paths:
                                   - "integer"
                                   - "null"
                                 minimum: 0
+                              min_probability:
+                                type:
+                                  - "number"
+                                  - "null"
+                                minimum: 0
+                                maximum: 1
                       required:
                         - "type"
                         - "pass_criteria"
