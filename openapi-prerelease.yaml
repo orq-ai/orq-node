@@ -2591,7 +2591,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m8n6y6ata4vsnjypmmrfn31f"
+              default: "reasoning_01m8p54sh58mc9abtxhwqq51d5"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -4928,7 +4928,7 @@ components:
                   required:
                     - "model"
                   description: "The Agentic RAG configuration for the knowledge base. If `null` is provided, Agentic RAG will be disabled."
-              description: "The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."
+              description: "The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."
             path:
               type: "string"
               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element identifies the project, followed by nested folders (auto-created as needed). Example: `Default/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -5074,7 +5074,7 @@ components:
                   required:
                     - "model"
                   description: "The Agentic RAG configuration for the knowledge base. If `null` is provided, Agentic RAG will be disabled."
-              description: "The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."
+              description: "The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."
             model:
               type: "string"
               description: "The embeddings model used for the knowledge base."
@@ -5362,7 +5362,7 @@ components:
                   required:
                     - "model"
                   description: "The Agentic RAG configuration for the knowledge base. If `null` is provided, Agentic RAG will be disabled."
-              description: "The retrieval settings for the knowledge base. If not provider, Hybrid Search will be used as a default query strategy."
+              description: "The retrieval settings for the knowledge base. If not provided, Hybrid Search will be used as a default query strategy."
             type:
               type: "string"
               enum:
@@ -17137,7 +17137,6 @@ components:
       required:
         - "mcp_server_id"
         - "alias"
-        - "tool_exposure"
       type: "object"
       properties:
         mcp_server_id:
@@ -20401,7 +20400,7 @@ components:
           type: "array"
           items:
             type: "string"
-          description: "One effective workspace role is required. The first entry is retained for\n wire compatibility with the legacy invitation payload."
+          description: "Exactly one workspace role id. Find assigned ids in the `roles` array from List workspace users, or open the role under Settings > Organization > Teams & Members; the page URL carries the id."
     CreateUsersResponse:
       type: "object"
       properties:
@@ -25355,10 +25354,10 @@ components:
         metadata:
           additionalProperties:
             type: "string"
-          description: "Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400."
+          description: "Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant."
           type: "object"
         model:
-          description: "The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` to invoke an agent, or `agent/<key>@<deployment_key>` (or `@<deployment_id>`) to invoke a deployment with its pinned version, payload, limits and run history. Legacy version tags remain supported."
+          description: "The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API."
           type: "string"
         parallel_tool_calls:
           description: "Whether to allow parallel tool calls."
@@ -31944,7 +31943,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M8N6Y69VVR6KWR2AE2ZSPNMY"
+                                default: "01M8P54SG7ZN22P7C7DTCTEQ1Q"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -41396,7 +41395,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8N6Y6C32M1FHCB0Y834PEMW"
+                                          default: "01M8P54SJDV2B2RWN04M2VFYJE"
                                         name:
                                           type: "string"
                                         description:
@@ -43023,7 +43022,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8N6Y6CJS2PM64DZST1MBSRX"
+                                          default: "01M8P54SJTHAQBNWP0PDK2TNX6"
                                         name:
                                           type: "string"
                                         description:
@@ -52089,7 +52088,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8N6Y6DXYRH2BRBAFAF7JB19"
+                              default: "tool_01M8P54SKWCJTA6XPQ48C7H2Z7"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52190,7 +52189,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8N6Y6DYYE4VV5JRFTWQV6AV"
+                              default: "tool_01M8P54SM089255C47M481QSPP"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52293,7 +52292,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8N6Y6DYRV69H7BA1T29JQFD"
+                              default: "tool_01M8P54SM04DKJDXKE9GA6VRQQ"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52437,7 +52436,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8N6Y6DZPPVAD9AV808JV0V9"
+                              default: "tool_01M8P54SM12FJ7NZ6RS7DEZ12H"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52925,7 +52924,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E26Z0RMTEYAPW443KM"
+                        default: "tool_01M8P54SM4Z79T2CYW1B6VC0KD"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53026,7 +53025,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E2E03S00DBTQ2EK5DD"
+                        default: "tool_01M8P54SM4F9PRW04HG5P1XMMM"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53129,7 +53128,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E3JVCWJQBWMFVQ2549"
+                        default: "tool_01M8P54SM53KQSTSTGQHCRD97E"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53273,7 +53272,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E31PFFHPBPED1F0BB8"
+                        default: "tool_01M8P54SM5KS55X42NH24STB60"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53778,7 +53777,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E5892AP984RG8QY0ZM"
+                        default: "tool_01M8P54SM7V8JF2C5MGE13QNA1"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53879,7 +53878,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E5DKXH47Y2W2D49J08"
+                        default: "tool_01M8P54SM75H3ZX5QWKTQFB07Q"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53982,7 +53981,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E5X7B7ZM8Q6VFRK58D"
+                        default: "tool_01M8P54SM8VQ93N8DEPPVVW4BN"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54126,7 +54125,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6E62G5F2RHDTAYQGVPM"
+                        default: "tool_01M8P54SM8DPTCBNH0HE0FYD37"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54295,7 +54294,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6EASFRC07BE1MKGYX7W"
+                        default: "tool_01M8P54SMCVK2D3BDA1NQAFGT7"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54396,7 +54395,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6EAJMZHTX66670TMVFX"
+                        default: "tool_01M8P54SMCJ09R23QEJ14Q3PRP"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54499,7 +54498,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6EAYE9WWMD0W55NTJXR"
+                        default: "tool_01M8P54SMDDGX1ASA15B5JQA61"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54643,7 +54642,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8N6Y6EBGBS3M87FBWHT2STX"
+                        default: "tool_01M8P54SMDV9HBAF197TE1ZKAV"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -66925,6 +66924,10 @@ paths:
       x-cli-help-section: "Optimization"
       x-cli-ignore: true
       x-speakeasy-ignore: true
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Duplicate an evaluator"
+          source: "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/duplicate' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data-raw '{\n    \"key\": \"answer_quality_copy\"\n  }'\n"
       security:
         - ApiKey: []
   /v2/evaluators/{id}/versions:
@@ -66978,6 +66981,16 @@ paths:
       x-cli-group: "evals"
       x-cli-name: "listVersions"
       x-cli-help-section: "Optimization"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - List evaluator versions"
+          source: "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/versions?limit=20' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "typescript"
+          label: "Node.js - List evaluator versions"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst versions = await orq.evals.listVersions({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  limit: 20,\n});\n\nconsole.log(versions.data);\n"
+        - lang: "python"
+          label: "Python - List evaluator versions"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nversions = client.evals.list_versions(\n    id=\"01KT1FCSA8N3YD1K8YBPVTAV9E\",\n    limit=20,\n)\n\nprint(versions.data)\n"
       security:
         - ApiKey: []
   /v2/evaluators/{id}/versions/{version_id}:
@@ -67023,6 +67036,16 @@ paths:
       x-cli-name: "getVersion"
       x-cli-help-section: "Optimization"
       x-cli-hidden: true
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Get an evaluator version"
+          source: "curl 'https://my.orq.ai/v2/evaluators/01KT1FCSA8N3YD1K8YBPVTAV9E/versions/01KT1FCSA8N3YD1K8YBPVTAV9F' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "typescript"
+          label: "Node.js - Get an evaluator version"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst version = await orq.evals.getVersion({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  versionId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n});\n\nconsole.log(version);\n"
+        - lang: "python"
+          label: "Python - Get an evaluator version"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nversion = client.evals.get_version(\n    id=\"01KT1FCSA8N3YD1K8YBPVTAV9E\",\n    version_id=\"01KT1FCSA8N3YD1K8YBPVTAV9F\",\n)\n\nprint(version)\n"
       security:
         - ApiKey: []
   /v3/evaluators/{id}/invoke:
@@ -67102,6 +67125,16 @@ paths:
       x-cli-group: "pii"
       x-cli-name: "capabilities"
       x-cli-help-section: "AI Gateway"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Get PII capabilities"
+          source: "curl 'https://my.orq.ai/v2/pii/capabilities' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "typescript"
+          label: "Node.js - Get PII capabilities"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst capabilities = await orq.pii.capabilities();\n\nconsole.log(capabilities.allEntities);\n"
+        - lang: "python"
+          label: "Python - Get PII capabilities"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\ncapabilities = client.pii.capabilities()\n\nprint(capabilities.all_entities)\n"
       security:
         - ApiKey: []
   /v2/pii/detect:
@@ -67206,6 +67239,16 @@ paths:
       x-cli-group: "pii"
       x-cli-name: "restore"
       x-cli-help-section: "AI Gateway"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Restore redacted text"
+          source: "curl --request POST 'https://my.orq.ai/v2/pii/restore' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"redacted_text\": \"Contact [PERSON_1].\",\n    \"mappings\": { \"[PERSON_1]\": \"Jane Doe\" }\n  }'\n"
+        - lang: "typescript"
+          label: "Node.js - Restore redacted text"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst restored = await orq.pii.restore({\n  redactedText: 'Contact [PERSON_1].',\n  mappings: { '[PERSON_1]': 'Jane Doe' },\n});\n\nconsole.log(restored.originalText);\n"
+        - lang: "python"
+          label: "Python - Restore redacted text"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nrestored = client.pii.restore(\n    redacted_text=\"Contact [PERSON_1].\",\n    mappings={\"[PERSON_1]\": \"Jane Doe\"},\n)\n\nprint(restored.original_text)\n"
       security:
         - ApiKey: []
   /v2/api-keys:
@@ -67687,6 +67730,16 @@ paths:
       x-cli-group: "traces"
       x-cli-name: "create"
       x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Annotate a span"
+          source: "curl --request POST 'https://my.orq.ai/v2/traces/01KT1FCSA8N3YD1K8YBPVTAV9E/spans/01KT1FCSA8N3YD1K8YBPVTAV9F/annotation' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"annotations\": [\n      { \"key\": \"rating\", \"value\": \"good\" }\n    ]\n  }'\n"
+        - lang: "typescript"
+          label: "Node.js - Annotate a span"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotations.create({\n  traceId: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  spanId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n  requestBody: {\n    annotations: [{ key: 'rating', value: 'good' }],\n  },\n});\n"
+        - lang: "python"
+          label: "Python - Annotate a span"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclient.annotations.create(\n    trace_id=\"01KT1FCSA8N3YD1K8YBPVTAV9E\",\n    span_id=\"01KT1FCSA8N3YD1K8YBPVTAV9F\",\n    annotations=[{\"key\": \"rating\", \"value\": \"good\"}],\n)\n"
       security:
         - ApiKey: []
     delete:
@@ -67745,6 +67798,16 @@ paths:
       x-cli-group: "traces"
       x-cli-name: "delete"
       x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Remove an annotation from a span"
+          source: "curl --request DELETE 'https://my.orq.ai/v2/traces/01KT1FCSA8N3YD1K8YBPVTAV9E/spans/01KT1FCSA8N3YD1K8YBPVTAV9F/annotation' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"keys\": [\"rating\"]\n  }'\n"
+        - lang: "typescript"
+          label: "Node.js - Remove an annotation from a span"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotations.delete({\n  traceId: '01KT1FCSA8N3YD1K8YBPVTAV9E',\n  spanId: '01KT1FCSA8N3YD1K8YBPVTAV9F',\n  requestBody: {\n    keys: ['rating'],\n  },\n});\n"
+        - lang: "python"
+          label: "Python - Remove an annotation from a span"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclient.annotations.delete(\n    trace_id=\"01KT1FCSA8N3YD1K8YBPVTAV9E\",\n    span_id=\"01KT1FCSA8N3YD1K8YBPVTAV9F\",\n    keys=[\"rating\"],\n)\n"
       security:
         - ApiKey: []
   /v2/feedback:
@@ -73283,9 +73346,10 @@ paths:
       x-speakeasy-name-override: "disable"
       security:
         - ApiKey: []
-  /v2/agents/{agent_key}/deployments:
+  /v3/deployments/{agent_key}:
     get:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "ListAgentDeployments"
       operationId: "ListAgentDeployments"
       parameters:
@@ -73336,7 +73400,8 @@ paths:
       security:
         - ApiKey: []
     post:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "CreateAgentDeployment"
       operationId: "CreateAgentDeployment"
       parameters:
@@ -73375,9 +73440,10 @@ paths:
           source: "await orq.agentDeployments.create({ agentKey: \"my-agent\", displayName: \"Daily summary\", trigger: { schedule: { expression: \"0 0 9 * * *\", timezone: \"Europe/Amsterdam\" } } });\n"
       security:
         - ApiKey: []
-  /v2/agents/{agent_key}/deployments/{deployment_id}:
+  /v3/deployments/{agent_key}/{deployment_id}:
     get:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "GetAgentDeployment"
       operationId: "GetAgentDeployment"
       parameters:
@@ -73416,7 +73482,8 @@ paths:
       security:
         - ApiKey: []
     delete:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "DeleteAgentDeployment"
       operationId: "DeleteAgentDeployment"
       parameters:
@@ -73455,7 +73522,8 @@ paths:
       security:
         - ApiKey: []
     patch:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "UpdateAgentDeployment"
       operationId: "UpdateAgentDeployment"
       parameters:
@@ -73499,9 +73567,10 @@ paths:
           source: "await orq.agentDeployments.update({ agentKey: \"my-agent\", deploymentId: \"01JD6KJ7B5K4YCS6QYGQBK6CTT\", status: \"AGENT_DEPLOYMENT_STATUS_PAUSED\" });\n"
       security:
         - ApiKey: []
-  /v2/agents/{agent_key}/deployments/{deployment_id}/runs:
+  /v3/deployments/{agent_key}/{deployment_id}/runs:
     get:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "ListAgentDeploymentRuns"
       operationId: "ListAgentDeploymentRuns"
       parameters:
@@ -73552,9 +73621,10 @@ paths:
           source: "await orq.agentDeployments.listRuns({ agentKey: \"my-agent\", deploymentId: \"01JD6KJ7B5K4YCS6QYGQBK6CTT\" });\n"
       security:
         - ApiKey: []
-  /v2/agents/{agent_key}/deployments/{deployment_id}/runs/{run_id}:
+  /v3/deployments/{agent_key}/{deployment_id}/runs/{run_id}:
     get:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "GetAgentDeploymentRun"
       operationId: "GetAgentDeploymentRun"
       parameters:
@@ -73597,9 +73667,10 @@ paths:
           source: "await orq.agentDeployments.retrieveRun({ agentKey: \"my-agent\", deploymentId: \"01JD6KJ7B5K4YCS6QYGQBK6CTT\", runId: \"01JD6KTFRMDPJJCYZ75DSYE0P5\" });\n"
       security:
         - ApiKey: []
-  /v2/agents/{agent_key}/deployments/{deployment_id}:run:
+  /v3/deployments/{agent_key}/{deployment_id}:run:
     post:
-      tags: []
+      tags:
+        - "Agent Deployments"
       summary: "RunAgentDeployment"
       operationId: "RunAgentDeployment"
       parameters:
@@ -75274,7 +75345,7 @@ paths:
       tags:
         - "Budgets"
       summary: "Create a new budget"
-      description: "Creates a new budget in the workspace. Exactly one scope variant must be set (workspace / project / identity / api_key / provider / model / factory_scope / category). A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
+      description: "Creates a new budget in the workspace. Set either one scope variant (workspace / project / identity / api_key / provider / model / factory_scope / category), or `match` for a dynamic budget, but not both. A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
       operationId: "BudgetCreate"
       requestBody:
         content:
@@ -80760,7 +80831,7 @@ paths:
       parameters:
         - name: "id"
           in: "path"
-          description: "Destination team UUID for every created or added workspace user."
+          description: "Destination team UUID. Find assigned ids in the `team_ids` array from List workspace users, or open the team under Settings > Organization > Teams & Members; the page URL carries the id."
           required: true
           schema:
             type: "string"
@@ -82493,7 +82564,7 @@ paths:
   /v3/agents/{agent_key}/schedules:
     get:
       deprecated: true
-      description: "Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Lists all schedules attached to the specified agent, most recent first."
+      description: "Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Lists all schedules attached to the specified agent, most recent first."
       operationId: "list-agent-schedules"
       parameters:
         - description: "The unique routing key of the agent the schedule belongs to."
@@ -82546,7 +82617,7 @@ paths:
         - ApiKey: []
     post:
       deprecated: true
-      description: "Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Creates a schedule that runs the agent on a cron cadence. Only `cron` is accepted, as a 6-field expression firing at most once per hour: hourly `0 0 * * * *`, daily `0 0 9 * * *`, or weekly `0 0 9 * * 1`."
+      description: "Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Creates a schedule that runs the agent on a cron cadence. Only `cron` is accepted, as a 6-field expression firing at most once per hour: hourly `0 0 * * * *`, daily `0 0 9 * * *`, or weekly `0 0 9 * * 1`."
       operationId: "create-agent-schedule"
       parameters:
         - description: "The unique routing key of the agent the schedule belongs to."
@@ -82727,7 +82798,7 @@ paths:
   /v3/agents/{agent_key}/schedules/{schedule_id}:
     delete:
       deprecated: true
-      description: "Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Permanently removes the schedule. It will not run again."
+      description: "Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Permanently removes the schedule. It will not run again."
       operationId: "delete-agent-schedule"
       parameters:
         - description: "The unique routing key of the agent the schedule belongs to."
@@ -82773,7 +82844,7 @@ paths:
         - ApiKey: []
     get:
       deprecated: true
-      description: "Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Retrieves a single schedule by ID."
+      description: "Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Retrieves a single schedule by ID."
       operationId: "retrieve-agent-schedule"
       parameters:
         - description: "The unique routing key of the agent the schedule belongs to."
@@ -82887,7 +82958,7 @@ paths:
         - ApiKey: []
     patch:
       deprecated: true
-      description: "Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Partially updates a schedule. Any omitted field is left unchanged. Changing `expression` or `type` (or reactivating from inactive) reschedules the next run and bumps `generation`; payload-only and `agent_tag`-only changes leave the firing cadence in place."
+      description: "Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Partially updates a schedule. Any omitted field is left unchanged. Changing `expression` or `type` (or reactivating from inactive) reschedules the next run and bumps `generation`; payload-only and `agent_tag`-only changes leave the firing cadence in place."
       operationId: "update-agent-schedule"
       parameters:
         - description: "The unique routing key of the agent the schedule belongs to."
@@ -83062,7 +83133,7 @@ paths:
   /v3/agents/{agent_key}/schedules/{schedule_id}/execution:
     post:
       deprecated: true
-      description: "Deprecated. Use `/v2/agents/{agent_key}/deployments` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Queues the deployment's payload for immediate background execution. The schedule's regular cadence is unaffected. Inactive schedules return 400."
+      description: "Deprecated. Use `/v3/deployments/{agent_key}` and the `agentDeployments` API group. This alias preserves the legacy schedule contract. Queues the deployment's payload for immediate background execution. The schedule's regular cadence is unaffected. Inactive schedules return 400."
       operationId: "trigger-agent-schedule"
       parameters:
         - description: "The unique routing key of the agent the schedule belongs to."
@@ -85752,7 +85823,7 @@ paths:
   /v3/router/classify:
     post:
       deprecated: true
-      description: "**Deprecated.** Use `POST /v3/router/decisions` and `orq.router.decisions.create()` for new integrations. This endpoint remains available for backward compatibility with the same request and response contract.\n\n**Beta.** Evaluate content against named questions and receive structured answers, probabilities, and usage costs. Send the content as `state` and define each entry in `questions` as:\n\n- `noul`: estimate the probability that a statement is true.\n- `choice`: select an option from a set.\n- `score`: rate the content on an ordered scale.\n- `box`: locate one target in an image and return its bounding box. Beta, TypeSafe `jev-preview` only.\n\nInstructions and criteria accept strings or structured JSON. TypeSafe models also accept inline images through `assets` (beta).\n\nUse a model that supports native Decisions. Configure ordered `fallbacks`, optional `retry`, `timeout.call_timeout` in milliseconds, and an exact-match `cache`. Each retry and fallback gets a fresh timeout; when `retry` is omitted, the gateway retries twice before moving to the next fallback. The response identifies the model that answered.\n\nRequires the `classify` API-key permission. PII plugins and guardrails are not applied. See the [Decisions guide](/ai-gateway/features/decisions) for supported models, probability interpretation, and refusals."
+      description: "**Deprecated.** Use `POST /v3/router/decisions` and `orq.router.decisions.create()` for new integrations. This endpoint remains available for backward compatibility with the same request and response contract.\n\nEvaluate content against named questions and receive structured answers, probabilities, and usage costs. Send the content as `state` and define each entry in `questions` as:\n\n- `noul`: estimate the probability that a statement is true.\n- `choice`: select an option from a set.\n- `score`: rate the content on an ordered scale.\n- `box`: locate one target in an image and return its bounding box. Beta, TypeSafe `jev-preview` only.\n\nInstructions and criteria accept strings or structured JSON. TypeSafe models also accept inline images through `assets` (beta).\n\nUse a model that supports native Decisions. Configure ordered `fallbacks`, optional `retry`, `timeout.call_timeout` in milliseconds, and an exact-match `cache`. Each retry and fallback gets a fresh timeout; when `retry` is omitted, the gateway retries twice before moving to the next fallback. The response identifies the model that answered.\n\nRequires the `classify` API-key permission. PII plugins and guardrails are not applied. See the [Decisions guide](/ai-gateway/features/decisions) for supported models, probability interpretation, and refusals."
       operationId: "CreateClassify"
       requestBody:
         content:
@@ -87158,7 +87229,7 @@ paths:
         - ApiKey: []
   /v3/router/models:
     get:
-      description: "Lists all models available through the AI Router. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp."
+      description: "Lists all models available through the AI Router. Only models shared with the caller's **Project** are returned. Returns each model in OpenAI-compatible shape with its provider, ID, and creation timestamp."
       operationId: "list-models"
       responses:
         "200":
@@ -87848,10 +87919,10 @@ paths:
                 metadata:
                   additionalProperties:
                     type: "string"
-                  description: "Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400."
+                  description: "Developer-defined key-value pairs attached to the response (OpenAI spec: `Map<string, string>`). Non-string values are rejected with a 400; on a `deployment/<key>` request they also select the variant."
                   type: "object"
                 model:
-                  description: "The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` to invoke an agent, or `agent/<key>@<deployment_key>` (or `@<deployment_id>`) to invoke a deployment with its pinned version, payload, limits and run history. Legacy version tags remain supported."
+                  description: "The model to use in provider/model format (e.g. openai/gpt-4o). Use `agent/<key>` for an agent, and `deployment/<key>` to invoke a Deployment on this API."
                   type: "string"
                 parallel_tool_calls:
                   description: "Whether to allow parallel tool calls."
@@ -89528,6 +89599,8 @@ tags:
     description: "Create and run experiments: dataset rows against task columns, evaluators, and annotations."
   - description: "List models available through the AI Router."
     name: "Models"
+  - name: "Agent Deployments"
+    description: "Publish an agent version with a trigger, reusable input, execution limits, and a run history."
   - name: "Agents"
     description: "External A2A agents registered for invocation through the ORQ AI Gateway."
   - name: "Alerts"
