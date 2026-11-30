@@ -48,6 +48,7 @@ export type SpanSummary = {
    */
   finishReasons?: Array<string> | undefined;
   ruleAttributes?: RuleAttributes | undefined;
+  agentName?: string | undefined;
 };
 
 /** @internal */
@@ -100,6 +101,7 @@ export const SpanSummary$inboundSchema: z.ZodType<
     guardrail_enabled: z.boolean().optional(),
     finish_reasons: z.array(z.string()).optional(),
     rule_attributes: z.lazy(() => RuleAttributes$inboundSchema).optional(),
+    agent_name: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "trace_id": "traceId",
@@ -115,6 +117,7 @@ export const SpanSummary$inboundSchema: z.ZodType<
       "guardrail_enabled": "guardrailEnabled",
       "finish_reasons": "finishReasons",
       "rule_attributes": "ruleAttributes",
+      "agent_name": "agentName",
     });
   })
 );
