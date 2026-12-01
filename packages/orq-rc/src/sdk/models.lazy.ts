@@ -283,6 +283,24 @@ const modelsList =
       )).then((module) => module.modelsList(...args).$inspect()),
     )) as typeof import("../funcs/modelsList.js").modelsList;
 
+let modelsRetrieve$module:
+  | Promise<typeof import("../funcs/modelsRetrieve.js")>
+  | undefined;
+const modelsRetrieve =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/modelsRetrieve.js").modelsRetrieve
+    >
+  ) =>
+    new APIPromise(
+      (modelsRetrieve$module ??= import("../funcs/modelsRetrieve.js").catch(
+        (error: unknown) => {
+          modelsRetrieve$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.modelsRetrieve(...args).$inspect()),
+    )) as typeof import("../funcs/modelsRetrieve.js").modelsRetrieve;
+
 export class Models extends ClientSDK {
   /**
    * Create custom model
@@ -548,6 +566,23 @@ export class Models extends ClientSDK {
   ): Promise<operations.ListModelsResponseBody> {
     return unwrapAsync(modelsList(
       this,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve model
+   *
+   * @remarks
+   * Retrieves a single model available through the AI Router by its ID.
+   */
+  async retrieve(
+    request: operations.RetrieveModelRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RetrieveModelResponseBody> {
+    return unwrapAsync(modelsRetrieve(
+      this,
+      request,
       options,
     ));
   }

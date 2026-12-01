@@ -4,6 +4,7 @@
 
 import { responsesCompact } from "../funcs/responsesCompact.js";
 import { CreateAcceptEnum, responsesCreate } from "../funcs/responsesCreate.js";
+import { responsesDelete } from "../funcs/responsesDelete.js";
 import { responsesGet } from "../funcs/responsesGet.js";
 import { responsesListInputItems } from "../funcs/responsesListInputItems.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -41,6 +42,23 @@ export class Responses extends ClientSDK {
     options?: RequestOptions & { acceptHeaderOverride?: CreateAcceptEnum },
   ): Promise<operations.CreateRouterResponseResponse> {
     return unwrapAsync(responsesCreate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete response
+   *
+   * @remarks
+   * Deletes a stored response by its ID.
+   */
+  async delete(
+    request: operations.DeleteResponseRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteResponseResponseBody> {
+    return unwrapAsync(responsesDelete(
       this,
       request,
       options,

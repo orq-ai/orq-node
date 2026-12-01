@@ -13,6 +13,7 @@ import { modelsEnable } from "../funcs/modelsEnable.js";
 import { modelsImportLitellm } from "../funcs/modelsImportLitellm.js";
 import { modelsList } from "../funcs/modelsList.js";
 import { modelsListLitellm } from "../funcs/modelsListLitellm.js";
+import { modelsRetrieve } from "../funcs/modelsRetrieve.js";
 import { modelsUpdate } from "../funcs/modelsUpdate.js";
 import { modelsUpdateAwsBedrock } from "../funcs/modelsUpdateAwsBedrock.js";
 import { modelsUpdateOpenaiLike } from "../funcs/modelsUpdateOpenaiLike.js";
@@ -288,6 +289,23 @@ export class Models extends ClientSDK {
   ): Promise<operations.ListModelsResponseBody> {
     return unwrapAsync(modelsList(
       this,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve model
+   *
+   * @remarks
+   * Retrieves a single model available through the AI Router by its ID.
+   */
+  async retrieve(
+    request: operations.RetrieveModelRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RetrieveModelResponseBody> {
+    return unwrapAsync(modelsRetrieve(
+      this,
+      request,
       options,
     ));
   }

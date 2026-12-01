@@ -48,6 +48,24 @@ const responsesCreate =
       )).then((module) => module.responsesCreate(...args).$inspect()),
     )) as typeof import("../funcs/responsesCreate.js").responsesCreate;
 
+let responsesDelete$module:
+  | Promise<typeof import("../funcs/responsesDelete.js")>
+  | undefined;
+const responsesDelete =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/responsesDelete.js").responsesDelete
+    >
+  ) =>
+    new APIPromise(
+      (responsesDelete$module ??= import("../funcs/responsesDelete.js").catch(
+        (error: unknown) => {
+          responsesDelete$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.responsesDelete(...args).$inspect()),
+    )) as typeof import("../funcs/responsesDelete.js").responsesDelete;
+
 let responsesGet$module:
   | Promise<typeof import("../funcs/responsesGet.js")>
   | undefined;
@@ -111,6 +129,23 @@ export class Responses extends ClientSDK {
     options?: RequestOptions & { acceptHeaderOverride?: CreateAcceptEnum },
   ): Promise<operations.CreateRouterResponseResponse> {
     return unwrapAsync(responsesCreate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete response
+   *
+   * @remarks
+   * Deletes a stored response by its ID.
+   */
+  async delete(
+    request: operations.DeleteResponseRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteResponseResponseBody> {
+    return unwrapAsync(responsesDelete(
       this,
       request,
       options,
