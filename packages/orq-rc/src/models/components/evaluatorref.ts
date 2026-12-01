@@ -7,15 +7,15 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
-export const ExecuteOn = {
+export const EvaluatorRefExecuteOn = {
   Input: "input",
   Output: "output",
   Both: "both",
 } as const;
-export type ExecuteOn = ClosedEnum<typeof ExecuteOn>;
+export type EvaluatorRefExecuteOn = ClosedEnum<typeof EvaluatorRefExecuteOn>;
 
 export type EvaluatorRef = {
-  executeOn: ExecuteOn;
+  executeOn: EvaluatorRefExecuteOn;
   id: string;
   isGuardrail?: boolean | undefined;
   options?: { [k: string]: any } | undefined;
@@ -24,8 +24,9 @@ export type EvaluatorRef = {
 };
 
 /** @internal */
-export const ExecuteOn$outboundSchema: z.ZodNativeEnum<typeof ExecuteOn> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExecuteOn));
+export const EvaluatorRefExecuteOn$outboundSchema: z.ZodNativeEnum<
+  typeof EvaluatorRefExecuteOn
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EvaluatorRefExecuteOn));
 
 /** @internal */
 export type EvaluatorRef$Outbound = {
@@ -44,7 +45,7 @@ export const EvaluatorRef$outboundSchema: z.ZodType<
   EvaluatorRef
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    executeOn: ExecuteOn$outboundSchema,
+    executeOn: EvaluatorRefExecuteOn$outboundSchema,
     id: z.string(),
     isGuardrail: z.boolean().optional(),
     options: z.record(z.any()).optional(),

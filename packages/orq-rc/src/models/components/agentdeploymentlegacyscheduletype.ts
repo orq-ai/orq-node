@@ -7,6 +7,8 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const AgentDeploymentLegacyScheduleType = {
+  AgentDeploymentLegacyScheduleTypeUnspecified:
+    "AGENT_DEPLOYMENT_LEGACY_SCHEDULE_TYPE_UNSPECIFIED",
   AgentDeploymentLegacyScheduleTypeOnce:
     "AGENT_DEPLOYMENT_LEGACY_SCHEDULE_TYPE_ONCE",
   AgentDeploymentLegacyScheduleTypeInterval:

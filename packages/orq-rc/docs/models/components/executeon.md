@@ -1,5 +1,7 @@
 # ExecuteOn
 
+When the guardrail runs: `input`, `output`, or `both`.
+
 ## Example Usage
 
 ```typescript

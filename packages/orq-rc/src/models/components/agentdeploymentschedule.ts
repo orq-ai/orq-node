@@ -16,7 +16,7 @@ import {
 export type AgentDeploymentSchedule = {
   expression?: string | undefined;
   timezone?: string | undefined;
-  endsAt?: Date | undefined;
+  endsAt?: Date | null | undefined;
   generation?: string | undefined;
   legacyType?: AgentDeploymentLegacyScheduleType | undefined;
 };
@@ -30,8 +30,9 @@ export const AgentDeploymentSchedule$inboundSchema: z.ZodType<
   z.object({
     expression: z.string().optional(),
     timezone: z.string().optional(),
-    ends_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-      .optional(),
+    ends_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
     generation: z.string().optional(),
     legacy_type: AgentDeploymentLegacyScheduleType$inboundSchema.optional(),
   }).transform((v) => {
@@ -45,7 +46,7 @@ export const AgentDeploymentSchedule$inboundSchema: z.ZodType<
 export type AgentDeploymentSchedule$Outbound = {
   expression?: string | undefined;
   timezone?: string | undefined;
-  ends_at?: string | undefined;
+  ends_at?: string | null | undefined;
   generation?: string | undefined;
   legacy_type?: string | undefined;
 };
@@ -59,7 +60,7 @@ export const AgentDeploymentSchedule$outboundSchema: z.ZodType<
   z.object({
     expression: z.string().optional(),
     timezone: z.string().optional(),
-    endsAt: z.date().transform(v => v.toISOString()).optional(),
+    endsAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
     generation: z.string().optional(),
     legacyType: AgentDeploymentLegacyScheduleType$outboundSchema.optional(),
   }).transform((v) => {

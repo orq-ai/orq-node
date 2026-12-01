@@ -7,6 +7,8 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const AgentDeploymentRunReason = {
+  AgentDeploymentRunReasonUnspecified:
+    "AGENT_DEPLOYMENT_RUN_REASON_UNSPECIFIED",
   AgentDeploymentRunReasonDeploymentPaused:
     "AGENT_DEPLOYMENT_RUN_REASON_DEPLOYMENT_PAUSED",
   AgentDeploymentRunReasonDeploymentArchived:
@@ -33,6 +35,8 @@ export const AgentDeploymentRunReason = {
     "AGENT_DEPLOYMENT_RUN_REASON_DUPLICATE_TRIGGER",
   AgentDeploymentRunReasonScheduleCompleted:
     "AGENT_DEPLOYMENT_RUN_REASON_SCHEDULE_COMPLETED",
+  AgentDeploymentRunReasonCostLimitReached:
+    "AGENT_DEPLOYMENT_RUN_REASON_COST_LIMIT_REACHED",
 } as const;
 export type AgentDeploymentRunReason = ClosedEnum<
   typeof AgentDeploymentRunReason

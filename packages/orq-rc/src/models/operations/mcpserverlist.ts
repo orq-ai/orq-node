@@ -24,7 +24,11 @@ export type McpServerListRequest = {
    */
   search?: string | undefined;
   /**
-   * Spans every project the caller belongs to instead of the active one.
+   * Spans every project the caller belongs to instead of a single active
+   *
+   * @remarks
+   *  project. An API key uses its `project_scope`, not a header; a key created
+   *  without one reaches every project.
    */
   allAccessibleProjects?: boolean | undefined;
 };

@@ -31,11 +31,14 @@ export type AgentDeploymentRun = {
   agentVersion?: string | undefined;
   triggerContext?: AgentDeploymentTriggerContext | undefined;
   status?: AgentDeploymentRunStatus | undefined;
-  error?: AgentDeploymentError | undefined;
+  /**
+   * Null unless the run failed or was skipped.
+   */
+  error?: AgentDeploymentError | null | undefined;
   responseId?: string | undefined;
   traceId?: string | undefined;
-  startedAt?: Date | undefined;
-  endedAt?: Date | undefined;
+  startedAt?: Date | null | undefined;
+  endedAt?: Date | null | undefined;
   created?: Date | undefined;
 };
 
@@ -53,14 +56,15 @@ export const AgentDeploymentRun$inboundSchema: z.ZodType<
     agent_version: z.string().optional(),
     trigger_context: AgentDeploymentTriggerContext$inboundSchema.optional(),
     status: AgentDeploymentRunStatus$inboundSchema.optional(),
-    error: AgentDeploymentError$inboundSchema.optional(),
+    error: z.nullable(AgentDeploymentError$inboundSchema).optional(),
     response_id: z.string().optional(),
     trace_id: z.string().optional(),
-    started_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
+    started_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
-    ended_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-      .optional(),
+    ended_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
     created: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
   }).transform((v) => {

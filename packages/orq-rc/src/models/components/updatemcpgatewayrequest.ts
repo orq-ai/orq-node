@@ -71,7 +71,10 @@ export type UpdateMcpGatewayRequest = {
    */
   clearServerLinks?: boolean | undefined;
   /**
-   * Plugins run on every tool call this gateway serves.
+   * Plugins run on every tool call this gateway serves. An omitted field leaves
+   *
+   * @remarks
+   *  the list unchanged; an explicit empty array removes every plugin.
    */
   plugins?: Array<McpGatewayPlugin> | undefined;
   /**
@@ -95,7 +98,11 @@ export type UpdateMcpGatewayRequest = {
    */
   websiteUrl?: string | undefined;
   /**
-   * Guardrails run on the arguments and result of every tool call this gateway serves.
+   * Guardrails run on the arguments and result of every tool call this gateway
+   *
+   * @remarks
+   *  serves. An omitted field leaves the list unchanged; an explicit empty array
+   *  removes every guardrail.
    */
   guardrails?: Array<GuardrailRuleGuardrail> | undefined;
   /**

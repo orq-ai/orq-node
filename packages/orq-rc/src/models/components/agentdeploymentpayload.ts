@@ -17,9 +17,9 @@ export type AgentDeploymentPayload = {
    * Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values.
    */
   input?: any | undefined;
-  variables?: Variables | undefined;
+  variables?: Variables | null | undefined;
   memoryEntityId?: string | undefined;
-  metadata?: AgentDeploymentPayloadMetadata | undefined;
+  metadata?: AgentDeploymentPayloadMetadata | null | undefined;
 };
 
 /** @internal */
@@ -94,10 +94,11 @@ export const AgentDeploymentPayload$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     input: z.any().optional(),
-    variables: z.lazy(() => Variables$inboundSchema).optional(),
+    variables: z.nullable(z.lazy(() => Variables$inboundSchema)).optional(),
     memory_entity_id: z.string().optional(),
-    metadata: z.lazy(() => AgentDeploymentPayloadMetadata$inboundSchema)
-      .optional(),
+    metadata: z.nullable(
+      z.lazy(() => AgentDeploymentPayloadMetadata$inboundSchema),
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "memory_entity_id": "memoryEntityId",
@@ -107,9 +108,9 @@ export const AgentDeploymentPayload$inboundSchema: z.ZodType<
 /** @internal */
 export type AgentDeploymentPayload$Outbound = {
   input?: any | undefined;
-  variables?: Variables$Outbound | undefined;
+  variables?: Variables$Outbound | null | undefined;
   memory_entity_id?: string | undefined;
-  metadata?: AgentDeploymentPayloadMetadata$Outbound | undefined;
+  metadata?: AgentDeploymentPayloadMetadata$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -120,10 +121,11 @@ export const AgentDeploymentPayload$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     input: z.any().optional(),
-    variables: z.lazy(() => Variables$outboundSchema).optional(),
+    variables: z.nullable(z.lazy(() => Variables$outboundSchema)).optional(),
     memoryEntityId: z.string().optional(),
-    metadata: z.lazy(() => AgentDeploymentPayloadMetadata$outboundSchema)
-      .optional(),
+    metadata: z.nullable(
+      z.lazy(() => AgentDeploymentPayloadMetadata$outboundSchema),
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       memoryEntityId: "memory_entity_id",

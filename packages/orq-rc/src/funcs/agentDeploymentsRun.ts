@@ -174,7 +174,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.RunAgentDeploymentResponse$inboundSchema),
+    M.json(202, components.RunAgentDeploymentResponse$inboundSchema),
     M.jsonErr(401, errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

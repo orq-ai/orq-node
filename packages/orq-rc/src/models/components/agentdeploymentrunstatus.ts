@@ -7,6 +7,8 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const AgentDeploymentRunStatus = {
+  AgentDeploymentRunStatusUnspecified:
+    "AGENT_DEPLOYMENT_RUN_STATUS_UNSPECIFIED",
   AgentDeploymentRunStatusQueued: "AGENT_DEPLOYMENT_RUN_STATUS_QUEUED",
   AgentDeploymentRunStatusRunning: "AGENT_DEPLOYMENT_RUN_STATUS_RUNNING",
   AgentDeploymentRunStatusCompleted: "AGENT_DEPLOYMENT_RUN_STATUS_COMPLETED",

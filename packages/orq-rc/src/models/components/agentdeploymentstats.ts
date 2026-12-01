@@ -17,11 +17,11 @@ import {
 } from "./agentdeploymentrunsummary.js";
 
 export type AgentDeploymentStats = {
-  lastRunAt?: Date | undefined;
+  lastRunAt?: Date | null | undefined;
   lastRunStatus?: AgentDeploymentRunStatus | undefined;
   runCount?: string | undefined;
   periodCost?: number | undefined;
-  nextRunAt?: Date | undefined;
+  nextRunAt?: Date | null | undefined;
   upcomingRunsAt?: Array<Date> | undefined;
   /**
    * Output only: the latest settled runs, oldest first, capped at 30.
@@ -36,14 +36,14 @@ export const AgentDeploymentStats$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    last_run_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
+    last_run_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
     last_run_status: AgentDeploymentRunStatus$inboundSchema.optional(),
     run_count: z.string().optional(),
     period_cost: z.number().optional(),
-    next_run_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
+    next_run_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
     upcoming_runs_at: z.array(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),

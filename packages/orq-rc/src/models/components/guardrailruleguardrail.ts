@@ -5,18 +5,42 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+
+/**
+ * When the guardrail runs: `input`, `output`, or `both`.
+ */
+export const ExecuteOn = {
+  Input: "input",
+  Output: "output",
+  Both: "both",
+} as const;
+/**
+ * When the guardrail runs: `input`, `output`, or `both`.
+ */
+export type ExecuteOn = ClosedEnum<typeof ExecuteOn>;
 
 export type Options = {};
 
 export type GuardrailRuleGuardrail = {
   id: string;
-  executeOn: string;
+  /**
+   * When the guardrail runs: `input`, `output`, or `both`.
+   */
+  executeOn: ExecuteOn;
   sampleRate?: number | undefined;
   isGuardrail?: boolean | undefined;
   options?: Options | undefined;
 };
+
+/** @internal */
+export const ExecuteOn$inboundSchema: z.ZodNativeEnum<typeof ExecuteOn> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExecuteOn));
+/** @internal */
+export const ExecuteOn$outboundSchema: z.ZodNativeEnum<typeof ExecuteOn> =
+  ExecuteOn$inboundSchema;
 
 /** @internal */
 export const Options$inboundSchema: z.ZodType<Options, z.ZodTypeDef, unknown> =
@@ -52,7 +76,7 @@ export const GuardrailRuleGuardrail$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
-    execute_on: z.string(),
+    execute_on: ExecuteOn$inboundSchema,
     sample_rate: z.number().optional(),
     is_guardrail: z.boolean().optional(),
     options: z.lazy(() => Options$inboundSchema).optional(),
@@ -81,7 +105,7 @@ export const GuardrailRuleGuardrail$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
-    executeOn: z.string(),
+    executeOn: ExecuteOn$outboundSchema,
     sampleRate: z.number().optional(),
     isGuardrail: z.boolean().optional(),
     options: z.lazy(() => Options$outboundSchema).optional(),

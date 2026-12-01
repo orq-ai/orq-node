@@ -17,7 +17,10 @@ import {
 
 export type AgentDeploymentPausedReason = {
   type?: AgentDeploymentPauseType | undefined;
-  error?: AgentDeploymentError | undefined;
+  /**
+   * Null unless the deployment was paused by a failure.
+   */
+  error?: AgentDeploymentError | null | undefined;
   at?: Date | undefined;
 };
 
@@ -29,7 +32,7 @@ export const AgentDeploymentPausedReason$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: AgentDeploymentPauseType$inboundSchema.optional(),
-    error: AgentDeploymentError$inboundSchema.optional(),
+    error: z.nullable(AgentDeploymentError$inboundSchema).optional(),
     at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
   })

@@ -14,7 +14,7 @@ import {
 
 export type AgentDeploymentTriggerContext = {
   type?: AgentDeploymentTriggerType | undefined;
-  scheduledAt?: Date | undefined;
+  scheduledAt?: Date | null | undefined;
   actorId?: string | undefined;
   triggerRef?: string | undefined;
 };
@@ -27,8 +27,8 @@ export const AgentDeploymentTriggerContext$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: AgentDeploymentTriggerType$inboundSchema.optional(),
-    scheduled_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
+    scheduled_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
     actor_id: z.string().optional(),
     trigger_ref: z.string().optional(),

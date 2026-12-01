@@ -48,13 +48,22 @@ export type AgentDeployment = {
   displayName?: string | undefined;
   description?: string | undefined;
   status?: AgentDeploymentStatus | undefined;
-  pausedReason?: AgentDeploymentPausedReason | undefined;
+  /**
+   * Null unless the deployment is paused.
+   */
+  pausedReason?: AgentDeploymentPausedReason | null | undefined;
   trigger?: AgentDeploymentTrigger | undefined;
   payload?: AgentDeploymentPayload | undefined;
-  budget?: AgentDeploymentBudget | undefined;
-  limits?: AgentDeploymentLimits | undefined;
+  /**
+   * Null when the deployment has no budget.
+   */
+  budget?: AgentDeploymentBudget | null | undefined;
+  /**
+   * Null on deployments migrated from legacy schedules until they are updated.
+   */
+  limits?: AgentDeploymentLimits | null | undefined;
   stats?: AgentDeploymentStats | undefined;
-  metadata?: AgentDeploymentMetadata | undefined;
+  metadata?: AgentDeploymentMetadata | null | undefined;
   createdById?: string | undefined;
   updatedById?: string | undefined;
   created?: Date | undefined;
@@ -98,13 +107,15 @@ export const AgentDeployment$inboundSchema: z.ZodType<
     display_name: z.string().optional(),
     description: z.string().optional(),
     status: AgentDeploymentStatus$inboundSchema.optional(),
-    paused_reason: AgentDeploymentPausedReason$inboundSchema.optional(),
+    paused_reason: z.nullable(AgentDeploymentPausedReason$inboundSchema)
+      .optional(),
     trigger: AgentDeploymentTrigger$inboundSchema.optional(),
     payload: AgentDeploymentPayload$inboundSchema.optional(),
-    budget: AgentDeploymentBudget$inboundSchema.optional(),
-    limits: AgentDeploymentLimits$inboundSchema.optional(),
+    budget: z.nullable(AgentDeploymentBudget$inboundSchema).optional(),
+    limits: z.nullable(AgentDeploymentLimits$inboundSchema).optional(),
     stats: AgentDeploymentStats$inboundSchema.optional(),
-    metadata: z.lazy(() => AgentDeploymentMetadata$inboundSchema).optional(),
+    metadata: z.nullable(z.lazy(() => AgentDeploymentMetadata$inboundSchema))
+      .optional(),
     created_by_id: z.string().optional(),
     updated_by_id: z.string().optional(),
     created: z.string().datetime({ offset: true }).transform(v => new Date(v))

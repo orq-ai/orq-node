@@ -20,7 +20,7 @@ let value: UpdateGuardrailRuleResponse = {
     guardrails: [
       {
         id: "<id>",
-        executeOn: "<value>",
+        executeOn: "output",
       },
     ],
     plugins: [
