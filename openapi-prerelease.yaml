@@ -2591,7 +2591,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m8vbfk8rgqw4vwz8h648e9bb"
+              default: "reasoning_01m8vgnwm3n7t198e3yj2wp6qk"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -32065,7 +32065,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M8VBFK7VF1DQ6FPFVB1D1Q1D"
+                                default: "01M8VGNWK6XAPYW1JRRW0AB6ZV"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -41287,6 +41287,22 @@ paths:
                                         minimum: 1
                                         maximum: 600
                                         description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                                      auth:
+                                        type: "object"
+                                        properties:
+                                          type:
+                                            type: "string"
+                                            enum:
+                                              - "workload_federation"
+                                            description: "Authenticate with a token from an outbound workload federation connection."
+                                          outbound_connection_id:
+                                            type: "string"
+                                            minLength: 1
+                                            description: "The ID of the outbound federation connection that issues the bearer token."
+                                        required:
+                                          - "type"
+                                          - "outbound_connection_id"
+                                        description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                                     required:
                                       - "url"
                                       - "method"
@@ -41587,7 +41603,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8VBFK9Z33PH8ETMPB1ZEDZY"
+                                          default: "01M8VGNWNFTP0TB3MT0CRX42TP"
                                         name:
                                           type: "string"
                                         description:
@@ -42924,6 +42940,22 @@ paths:
                                         minimum: 1
                                         maximum: 600
                                         description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                                      auth:
+                                        type: "object"
+                                        properties:
+                                          type:
+                                            type: "string"
+                                            enum:
+                                              - "workload_federation"
+                                            description: "Authenticate with a token from an outbound workload federation connection."
+                                          outbound_connection_id:
+                                            type: "string"
+                                            minLength: 1
+                                            description: "The ID of the outbound federation connection that issues the bearer token."
+                                        required:
+                                          - "type"
+                                          - "outbound_connection_id"
+                                        description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                                     required:
                                       - "url"
                                       - "method"
@@ -43224,7 +43256,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M8VBFKAB19R8DJDVZ9H94N0J"
+                                          default: "01M8VGNWNVPH97471PKY7ES01V"
                                         name:
                                           type: "string"
                                         description:
@@ -52310,7 +52342,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8VBFKBC2XE9HNVY99E6CSWR"
+                              default: "tool_01M8VGNWPTF43Q8RXR0V47K7DG"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52411,7 +52443,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8VBFKBDVT2ZBMC4NKC9YS27"
+                              default: "tool_01M8VGNWPT67C1YJWSSHHNGQR5"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52514,7 +52546,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8VBFKBDM64DJR97F925X1HE"
+                              default: "tool_01M8VGNWPVHMQ8Y8TCFCFP25FW"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -52607,6 +52639,22 @@ paths:
                                       minimum: 1
                                       maximum: 600
                                       description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                                    auth:
+                                      type: "object"
+                                      properties:
+                                        type:
+                                          type: "string"
+                                          enum:
+                                            - "workload_federation"
+                                          description: "Authenticate with a token from an outbound workload federation connection."
+                                        outbound_connection_id:
+                                          type: "string"
+                                          minLength: 1
+                                          description: "The ID of the outbound federation connection that issues the bearer token."
+                                      required:
+                                        - "type"
+                                        - "outbound_connection_id"
+                                      description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                                   required:
                                     - "url"
                                     - "method"
@@ -52658,7 +52706,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M8VBFKBEYFEZHE0NA5XW197M"
+                              default: "tool_01M8VGNWPVK6KD0EM0R79Q569N"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53016,6 +53064,22 @@ paths:
                               minimum: 1
                               maximum: 600
                               description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                            auth:
+                              type: "object"
+                              properties:
+                                type:
+                                  type: "string"
+                                  enum:
+                                    - "workload_federation"
+                                  description: "Authenticate with a token from an outbound workload federation connection."
+                                outbound_connection_id:
+                                  type: "string"
+                                  minLength: 1
+                                  description: "The ID of the outbound federation connection that issues the bearer token."
+                              required:
+                                - "type"
+                                - "outbound_connection_id"
+                              description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                           required:
                             - "url"
                             - "method"
@@ -53146,7 +53210,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBMRNNTJN32ENFM7XP8"
+                        default: "tool_01M8VGNWQ121YX4PKZA9W8JH0F"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53247,7 +53311,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBMQFXVGFHBWEMWD28G"
+                        default: "tool_01M8VGNWQ2ZT8JBAKM3N5W2YKR"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53350,7 +53414,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBN5QMP9GCJZFJAMMBH"
+                        default: "tool_01M8VGNWQ27B1VPVQ2KC2V7T7C"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53443,6 +53507,22 @@ paths:
                                 minimum: 1
                                 maximum: 600
                                 description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                              auth:
+                                type: "object"
+                                properties:
+                                  type:
+                                    type: "string"
+                                    enum:
+                                      - "workload_federation"
+                                    description: "Authenticate with a token from an outbound workload federation connection."
+                                  outbound_connection_id:
+                                    type: "string"
+                                    minLength: 1
+                                    description: "The ID of the outbound federation connection that issues the bearer token."
+                                required:
+                                  - "type"
+                                  - "outbound_connection_id"
+                                description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                             required:
                               - "url"
                               - "method"
@@ -53494,7 +53574,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBNB01K7THQAHGBTY30"
+                        default: "tool_01M8VGNWQ3K9DXTBZ46XTR11W0"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -53861,6 +53941,22 @@ paths:
                               minimum: 1
                               maximum: 600
                               description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                            auth:
+                              type: "object"
+                              properties:
+                                type:
+                                  type: "string"
+                                  enum:
+                                    - "workload_federation"
+                                  description: "Authenticate with a token from an outbound workload federation connection."
+                                outbound_connection_id:
+                                  type: "string"
+                                  minLength: 1
+                                  description: "The ID of the outbound federation connection that issues the bearer token."
+                              required:
+                                - "type"
+                                - "outbound_connection_id"
+                              description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                           required:
                             - "url"
                             - "method"
@@ -53999,7 +54095,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBQSWVY0E6G1M2SPBXM"
+                        default: "tool_01M8VGNWQ4NHR7JSNPYE5AQGY8"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54100,7 +54196,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBQJ4KENWWED06F1SPJ"
+                        default: "tool_01M8VGNWQ4CWKJJ6NQCP6WP1D2"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54203,7 +54299,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBR1ZNZ0MWVKRZEN6T3"
+                        default: "tool_01M8VGNWQ5KKNQAK09C98X9K8S"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54296,6 +54392,22 @@ paths:
                                 minimum: 1
                                 maximum: 600
                                 description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                              auth:
+                                type: "object"
+                                properties:
+                                  type:
+                                    type: "string"
+                                    enum:
+                                      - "workload_federation"
+                                    description: "Authenticate with a token from an outbound workload federation connection."
+                                  outbound_connection_id:
+                                    type: "string"
+                                    minLength: 1
+                                    description: "The ID of the outbound federation connection that issues the bearer token."
+                                required:
+                                  - "type"
+                                  - "outbound_connection_id"
+                                description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                             required:
                               - "url"
                               - "method"
@@ -54347,7 +54459,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBR9D06Y8YN642PKC4J"
+                        default: "tool_01M8VGNWQ60T7VF2VVG69J6529"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54516,7 +54628,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBWK2E56N3X3P9M0FJ9"
+                        default: "tool_01M8VGNWQ9MTJBRQH1DE4XYHMM"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54617,7 +54729,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBWKGKE3X189N7EW090"
+                        default: "tool_01M8VGNWQA9QV6CYCA0970M6V1"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54720,7 +54832,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBWDBPJBJS8XX27S71W"
+                        default: "tool_01M8VGNWQA64WBW8FXBHZ96BWT"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -54813,6 +54925,22 @@ paths:
                                 minimum: 1
                                 maximum: 600
                                 description: "The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools."
+                              auth:
+                                type: "object"
+                                properties:
+                                  type:
+                                    type: "string"
+                                    enum:
+                                      - "workload_federation"
+                                    description: "Authenticate with a token from an outbound workload federation connection."
+                                  outbound_connection_id:
+                                    type: "string"
+                                    minLength: 1
+                                    description: "The ID of the outbound federation connection that issues the bearer token."
+                                required:
+                                  - "type"
+                                  - "outbound_connection_id"
+                                description: "How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`."
                             required:
                               - "url"
                               - "method"
@@ -54864,7 +54992,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M8VBFKBX7EZ05FERZCR05H5V"
+                        default: "tool_01M8VGNWQBP8Z67659SVFK7KPJ"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
