@@ -2,7 +2,7 @@
 
 {
   "name": "@orq-ai/node",
-  "version": "4.19.10",
+  "version": "4.19.11",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",
