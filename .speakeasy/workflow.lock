@@ -9,8 +9,8 @@ sources:
             - "2.0"
     orq-ai-prerelease-node:
         sourceNamespace: orq-ai-prerelease-node
-        sourceRevisionDigest: sha256:6720660fa882bb46aaa2bbb1a9b5eeb9d4cd7518b6d0533191a0a992e5861547
-        sourceBlobDigest: sha256:6479aa2adfa20080b5afa351f210c620c15ad7dfc64fbaf09b6068f3b49842ad
+        sourceRevisionDigest: sha256:abaecb2912c9c900586477913b6dce226cde6c8c349c466d00cdc99f9565eb51
+        sourceBlobDigest: sha256:8920dd72c9f29e606e0efeb180f8beb79b75fdcd668e741a7f589e61a1490e1e
         tags:
             - latest
             - "2.0"
@@ -25,10 +25,10 @@ targets:
     orq-ai-prerelease-node:
         source: orq-ai-prerelease-node
         sourceNamespace: orq-ai-prerelease-node
-        sourceRevisionDigest: sha256:6720660fa882bb46aaa2bbb1a9b5eeb9d4cd7518b6d0533191a0a992e5861547
-        sourceBlobDigest: sha256:6479aa2adfa20080b5afa351f210c620c15ad7dfc64fbaf09b6068f3b49842ad
+        sourceRevisionDigest: sha256:abaecb2912c9c900586477913b6dce226cde6c8c349c466d00cdc99f9565eb51
+        sourceBlobDigest: sha256:8920dd72c9f29e606e0efeb180f8beb79b75fdcd668e741a7f589e61a1490e1e
         codeSamplesNamespace: orq-ai-prerelease-node-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:e9264c36dbbfc158907a6b2367097cb0c2d6e9e3ced4fedd970792b94b95c23c
+        codeSamplesRevisionDigest: sha256:31fc86228a9c58f25d3645306dd86d725cf71b0f8d3e43b2886168cdecc4e3db
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
