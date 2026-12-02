@@ -184,6 +184,34 @@ export type GetAllToolsHeaders2 = {
 export type DataHeaders = GetAllToolsHeaders2 | string;
 
 /**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export const GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export type GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type =
+  ClosedEnum<
+    typeof GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type
+  >;
+
+/**
+ * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+ */
+export type DataAuth = {
+  /**
+   * Authenticate with a token from an outbound workload federation connection.
+   */
+  type: GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type;
+  /**
+   * The ID of the outbound federation connection that issues the bearer token.
+   */
+  outboundConnectionId: string;
+};
+
+/**
  * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
  */
 export type DataBlueprint = {
@@ -207,6 +235,10 @@ export type DataBlueprint = {
    * The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools.
    */
   timeout?: number | undefined;
+  /**
+   * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+   */
+  auth?: DataAuth | undefined;
 };
 
 /**
@@ -650,7 +682,7 @@ export const DataCodeExecutionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBEYFEZHE0NA5XW197M"),
+    _id: z.string().default("tool_01M8VGNWPVK6KD0EM0R79Q569N"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -738,6 +770,43 @@ export function dataHeadersFromJSON(
 }
 
 /** @internal */
+export const GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type,
+    )
+  );
+
+/** @internal */
+export const DataAuth$inboundSchema: z.ZodType<
+  DataAuth,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type:
+      GetAllToolsDataToolsResponse200ApplicationJSONResponseBody3Type$inboundSchema,
+    outbound_connection_id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "outbound_connection_id": "outboundConnectionId",
+    });
+  })
+);
+
+export function dataAuthFromJSON(
+  jsonString: string,
+): SafeParseResult<DataAuth, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DataAuth$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DataAuth' from JSON`,
+  );
+}
+
+/** @internal */
 export const DataBlueprint$inboundSchema: z.ZodType<
   DataBlueprint,
   z.ZodTypeDef,
@@ -751,6 +820,7 @@ export const DataBlueprint$inboundSchema: z.ZodType<
     ).optional(),
     body: z.record(z.any()).optional(),
     timeout: z.number().optional(),
+    auth: z.lazy(() => DataAuth$inboundSchema).optional(),
   })
 );
 
@@ -848,7 +918,7 @@ export const DataHTTPTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBDM64DJR97F925X1HE"),
+    _id: z.string().default("tool_01M8VGNWPVHMQ8Y8TCFCFP25FW"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -947,7 +1017,7 @@ export const DataJSONSchemaTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBDVT2ZBMC4NKC9YS27"),
+    _id: z.string().default("tool_01M8VGNWPT67C1YJWSSHHNGQR5"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1053,7 +1123,7 @@ export const DataFunctionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBC2XE9HNVY99E6CSWR"),
+    _id: z.string().default("tool_01M8VGNWPTF43Q8RXR0V47K7DG"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),

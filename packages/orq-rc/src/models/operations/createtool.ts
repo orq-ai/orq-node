@@ -150,6 +150,33 @@ export type CreateToolHeaders2 = {
 export type RequestBodyHeaders = CreateToolHeaders2 | string;
 
 /**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export const CreateToolRequestBodyToolsRequest3HttpType = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export type CreateToolRequestBodyToolsRequest3HttpType = ClosedEnum<
+  typeof CreateToolRequestBodyToolsRequest3HttpType
+>;
+
+/**
+ * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+ */
+export type RequestBodyAuth = {
+  /**
+   * Authenticate with a token from an outbound workload federation connection.
+   */
+  type: CreateToolRequestBodyToolsRequest3HttpType;
+  /**
+   * The ID of the outbound federation connection that issues the bearer token.
+   */
+  outboundConnectionId: string;
+};
+
+/**
  * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
  */
 export type RequestBodyBlueprint = {
@@ -173,6 +200,10 @@ export type RequestBodyBlueprint = {
    * The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools.
    */
   timeout?: number | undefined;
+  /**
+   * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+   */
+  auth?: RequestBodyAuth | undefined;
 };
 
 /**
@@ -606,6 +637,32 @@ export type CreateToolHeadersTools2 = {
 export type ResponseBodyHeaders = CreateToolHeadersTools2 | string;
 
 /**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export const CreateToolResponseBodyToolsResponse200ApplicationJson3Type = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export type CreateToolResponseBodyToolsResponse200ApplicationJson3Type =
+  ClosedEnum<typeof CreateToolResponseBodyToolsResponse200ApplicationJson3Type>;
+
+/**
+ * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+ */
+export type ResponseBodyAuth = {
+  /**
+   * Authenticate with a token from an outbound workload federation connection.
+   */
+  type: CreateToolResponseBodyToolsResponse200ApplicationJson3Type;
+  /**
+   * The ID of the outbound federation connection that issues the bearer token.
+   */
+  outboundConnectionId: string;
+};
+
+/**
  * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
  */
 export type ResponseBodyBlueprint = {
@@ -629,6 +686,10 @@ export type ResponseBodyBlueprint = {
    * The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools.
    */
   timeout?: number | undefined;
+  /**
+   * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+   */
+  auth?: ResponseBodyAuth | undefined;
 };
 
 /**
@@ -1136,12 +1197,48 @@ export function requestBodyHeadersToJSON(
 }
 
 /** @internal */
+export const CreateToolRequestBodyToolsRequest3HttpType$outboundSchema:
+  z.ZodNativeEnum<typeof CreateToolRequestBodyToolsRequest3HttpType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateToolRequestBodyToolsRequest3HttpType)
+    );
+
+/** @internal */
+export type RequestBodyAuth$Outbound = {
+  type: string;
+  outbound_connection_id: string;
+};
+
+/** @internal */
+export const RequestBodyAuth$outboundSchema: z.ZodType<
+  RequestBodyAuth$Outbound,
+  z.ZodTypeDef,
+  RequestBodyAuth
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: CreateToolRequestBodyToolsRequest3HttpType$outboundSchema,
+    outboundConnectionId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      outboundConnectionId: "outbound_connection_id",
+    });
+  })
+);
+
+export function requestBodyAuthToJSON(
+  requestBodyAuth: RequestBodyAuth,
+): string {
+  return JSON.stringify(RequestBodyAuth$outboundSchema.parse(requestBodyAuth));
+}
+
+/** @internal */
 export type RequestBodyBlueprint$Outbound = {
   url: string;
   method: string;
   headers?: { [k: string]: CreateToolHeaders2$Outbound | string } | undefined;
   body?: { [k: string]: any } | undefined;
   timeout?: number | undefined;
+  auth?: RequestBodyAuth$Outbound | undefined;
 };
 
 /** @internal */
@@ -1158,6 +1255,7 @@ export const RequestBodyBlueprint$outboundSchema: z.ZodType<
     ).optional(),
     body: z.record(z.any()).optional(),
     timeout: z.number().optional(),
+    auth: z.lazy(() => RequestBodyAuth$outboundSchema).optional(),
   })
 );
 
@@ -1628,7 +1726,7 @@ export const ResponseBodyCodeExecutionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBNB01K7THQAHGBTY30"),
+    _id: z.string().default("tool_01M8VGNWQ3K9DXTBZ46XTR11W0"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1723,6 +1821,41 @@ export function responseBodyHeadersFromJSON(
 }
 
 /** @internal */
+export const CreateToolResponseBodyToolsResponse200ApplicationJson3Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CreateToolResponseBodyToolsResponse200ApplicationJson3Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(CreateToolResponseBodyToolsResponse200ApplicationJson3Type)
+  );
+
+/** @internal */
+export const ResponseBodyAuth$inboundSchema: z.ZodType<
+  ResponseBodyAuth,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type:
+      CreateToolResponseBodyToolsResponse200ApplicationJson3Type$inboundSchema,
+    outbound_connection_id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "outbound_connection_id": "outboundConnectionId",
+    });
+  })
+);
+
+export function responseBodyAuthFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodyAuth, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodyAuth$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyAuth' from JSON`,
+  );
+}
+
+/** @internal */
 export const ResponseBodyBlueprint$inboundSchema: z.ZodType<
   ResponseBodyBlueprint,
   z.ZodTypeDef,
@@ -1739,6 +1872,7 @@ export const ResponseBodyBlueprint$inboundSchema: z.ZodType<
     ).optional(),
     body: z.record(z.any()).optional(),
     timeout: z.number().optional(),
+    auth: z.lazy(() => ResponseBodyAuth$inboundSchema).optional(),
   })
 );
 
@@ -1837,7 +1971,7 @@ export const ResponseBodyHTTPTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBN5QMP9GCJZFJAMMBH"),
+    _id: z.string().default("tool_01M8VGNWQ27B1VPVQ2KC2V7T7C"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1938,7 +2072,7 @@ export const ResponseBodyJSONSchemaTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBMQFXVGFHBWEMWD28G"),
+    _id: z.string().default("tool_01M8VGNWQ2ZT8JBAKM3N5W2YKR"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2047,7 +2181,7 @@ export const ResponseBodyFunctionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBMRNNTJN32ENFM7XP8"),
+    _id: z.string().default("tool_01M8VGNWQ121YX4PKZA9W8JH0F"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),

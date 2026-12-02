@@ -1315,15 +1315,16 @@ export type JSONSchemaToolRun = {
 /**
  * The type must be "object"
  */
-export const RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType = {
-  Object: "object",
-} as const;
+export const RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType =
+  {
+    Object: "object",
+  } as const;
 /**
  * The type must be "object"
  */
-export type RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType =
+export type RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType =
   ClosedEnum<
-    typeof RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType
+    typeof RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType
   >;
 
 /**
@@ -1333,7 +1334,7 @@ export type RunAgentAgentToolInputRunParameters = {
   /**
    * The type must be "object"
    */
-  type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType;
+  type: RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType;
   /**
    * The properties of the function parameters
    */
@@ -1383,14 +1384,14 @@ export type FunctionToolRun = {
 /**
  * The type must be "object"
  */
-export const RunAgentAgentToolInputRunAgentsRequestType = {
+export const RunAgentAgentToolInputRunAgentsRequestRequestBodyType = {
   Object: "object",
 } as const;
 /**
  * The type must be "object"
  */
-export type RunAgentAgentToolInputRunAgentsRequestType = ClosedEnum<
-  typeof RunAgentAgentToolInputRunAgentsRequestType
+export type RunAgentAgentToolInputRunAgentsRequestRequestBodyType = ClosedEnum<
+  typeof RunAgentAgentToolInputRunAgentsRequestRequestBodyType
 >;
 
 /**
@@ -1400,7 +1401,7 @@ export type AgentToolInputRunParameters = {
   /**
    * The type must be "object"
    */
-  type: RunAgentAgentToolInputRunAgentsRequestType;
+  type: RunAgentAgentToolInputRunAgentsRequestRequestBodyType;
   /**
    * The properties of the function parameters
    */
@@ -1474,6 +1475,33 @@ export type Headers2 = {
 export type Headers = Headers2 | string;
 
 /**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export const RunAgentAgentToolInputRunType = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export type RunAgentAgentToolInputRunType = ClosedEnum<
+  typeof RunAgentAgentToolInputRunType
+>;
+
+/**
+ * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+ */
+export type Auth = {
+  /**
+   * Authenticate with a token from an outbound workload federation connection.
+   */
+  type: RunAgentAgentToolInputRunType;
+  /**
+   * The ID of the outbound federation connection that issues the bearer token.
+   */
+  outboundConnectionId: string;
+};
+
+/**
  * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
  */
 export type Blueprint = {
@@ -1497,12 +1525,16 @@ export type Blueprint = {
    * The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools.
    */
   timeout?: number | undefined;
+  /**
+   * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+   */
+  auth?: Auth | undefined;
 };
 
 /**
  * The type of the argument.
  */
-export const RunAgentAgentToolInputRunType = {
+export const RunAgentAgentToolInputRunAgentsType = {
   String: "string",
   Number: "number",
   Boolean: "boolean",
@@ -1510,8 +1542,8 @@ export const RunAgentAgentToolInputRunType = {
 /**
  * The type of the argument.
  */
-export type RunAgentAgentToolInputRunType = ClosedEnum<
-  typeof RunAgentAgentToolInputRunType
+export type RunAgentAgentToolInputRunAgentsType = ClosedEnum<
+  typeof RunAgentAgentToolInputRunAgentsType
 >;
 
 /**
@@ -1523,7 +1555,7 @@ export type Arguments = {
   /**
    * The type of the argument.
    */
-  type: RunAgentAgentToolInputRunType;
+  type: RunAgentAgentToolInputRunAgentsType;
   /**
    * A description of the argument.
    */
@@ -4070,7 +4102,7 @@ export const Tools$outboundSchema: z.ZodType<
   Tools
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().default("01M8VBFK9Z33PH8ETMPB1ZEDZY"),
+    id: z.string().default("01M8VGNWNFTP0TB3MT0CRX42TP"),
     name: z.string(),
     description: z.string().optional(),
     schema: z.lazy(() => AgentToolInputRunSchema$outboundSchema),
@@ -4262,11 +4294,13 @@ export function jsonSchemaToolRunToJSON(
 }
 
 /** @internal */
-export const RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType$outboundSchema:
+export const RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType$outboundSchema:
   z.ZodNativeEnum<
-    typeof RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType
+    typeof RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType)
+    z.nativeEnum(
+      RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType,
+    )
   );
 
 /** @internal */
@@ -4285,7 +4319,7 @@ export const RunAgentAgentToolInputRunParameters$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type:
-      RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsType$outboundSchema,
+      RunAgentAgentToolInputRunAgentsRequestRequestBodySettingsToolsType$outboundSchema,
     properties: z.record(z.any()),
     required: z.array(z.string()),
     additionalProperties: z.record(z.any()).optional(),
@@ -4381,11 +4415,12 @@ export function functionToolRunToJSON(
 }
 
 /** @internal */
-export const RunAgentAgentToolInputRunAgentsRequestType$outboundSchema:
-  z.ZodNativeEnum<typeof RunAgentAgentToolInputRunAgentsRequestType> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(RunAgentAgentToolInputRunAgentsRequestType)
-    );
+export const RunAgentAgentToolInputRunAgentsRequestRequestBodyType$outboundSchema:
+  z.ZodNativeEnum<
+    typeof RunAgentAgentToolInputRunAgentsRequestRequestBodyType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(RunAgentAgentToolInputRunAgentsRequestRequestBodyType)
+  );
 
 /** @internal */
 export type AgentToolInputRunParameters$Outbound = {
@@ -4402,7 +4437,7 @@ export const AgentToolInputRunParameters$outboundSchema: z.ZodType<
   AgentToolInputRunParameters
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: RunAgentAgentToolInputRunAgentsRequestType$outboundSchema,
+    type: RunAgentAgentToolInputRunAgentsRequestRequestBodyType$outboundSchema,
     properties: z.record(z.any()),
     required: z.array(z.string()),
     additionalProperties: z.record(z.any()).optional(),
@@ -4539,12 +4574,43 @@ export function headersToJSON(headers: Headers): string {
 }
 
 /** @internal */
+export const RunAgentAgentToolInputRunType$outboundSchema: z.ZodNativeEnum<
+  typeof RunAgentAgentToolInputRunType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(RunAgentAgentToolInputRunType)
+);
+
+/** @internal */
+export type Auth$Outbound = {
+  type: string;
+  outbound_connection_id: string;
+};
+
+/** @internal */
+export const Auth$outboundSchema: z.ZodType<Auth$Outbound, z.ZodTypeDef, Auth> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: RunAgentAgentToolInputRunType$outboundSchema,
+      outboundConnectionId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        outboundConnectionId: "outbound_connection_id",
+      });
+    })
+  );
+
+export function authToJSON(auth: Auth): string {
+  return JSON.stringify(Auth$outboundSchema.parse(auth));
+}
+
+/** @internal */
 export type Blueprint$Outbound = {
   url: string;
   method: string;
   headers?: { [k: string]: Headers2$Outbound | string } | undefined;
   body?: { [k: string]: any } | undefined;
   timeout?: number | undefined;
+  auth?: Auth$Outbound | undefined;
 };
 
 /** @internal */
@@ -4561,6 +4627,7 @@ export const Blueprint$outboundSchema: z.ZodType<
     ).optional(),
     body: z.record(z.any()).optional(),
     timeout: z.number().optional(),
+    auth: z.lazy(() => Auth$outboundSchema).optional(),
   })
 );
 
@@ -4569,11 +4636,11 @@ export function blueprintToJSON(blueprint: Blueprint): string {
 }
 
 /** @internal */
-export const RunAgentAgentToolInputRunType$outboundSchema: z.ZodNativeEnum<
-  typeof RunAgentAgentToolInputRunType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(RunAgentAgentToolInputRunType)
-);
+export const RunAgentAgentToolInputRunAgentsType$outboundSchema:
+  z.ZodNativeEnum<typeof RunAgentAgentToolInputRunAgentsType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(RunAgentAgentToolInputRunAgentsType)
+    );
 
 /** @internal */
 export type DefaultValue$Outbound = string | number | boolean;
@@ -4606,7 +4673,7 @@ export const Arguments$outboundSchema: z.ZodType<
   Arguments
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: RunAgentAgentToolInputRunType$outboundSchema,
+    type: RunAgentAgentToolInputRunAgentsType$outboundSchema,
     description: z.string(),
     sendToModel: z.boolean().default(true),
     defaultValue: z.union([z.string(), z.number(), z.boolean()]).optional(),

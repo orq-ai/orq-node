@@ -167,6 +167,33 @@ export type UpdateToolHeaders2 = {
 export type UpdateToolRequestBodyHeaders = UpdateToolHeaders2 | string;
 
 /**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export const UpdateToolRequestBodyToolsRequest3HttpType = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export type UpdateToolRequestBodyToolsRequest3HttpType = ClosedEnum<
+  typeof UpdateToolRequestBodyToolsRequest3HttpType
+>;
+
+/**
+ * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+ */
+export type UpdateToolRequestBodyAuth = {
+  /**
+   * Authenticate with a token from an outbound workload federation connection.
+   */
+  type: UpdateToolRequestBodyToolsRequest3HttpType;
+  /**
+   * The ID of the outbound federation connection that issues the bearer token.
+   */
+  outboundConnectionId: string;
+};
+
+/**
  * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
  */
 export type UpdateToolRequestBodyBlueprint = {
@@ -190,6 +217,10 @@ export type UpdateToolRequestBodyBlueprint = {
    * The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools.
    */
   timeout?: number | undefined;
+  /**
+   * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+   */
+  auth?: UpdateToolRequestBodyAuth | undefined;
 };
 
 /**
@@ -673,6 +704,32 @@ export type UpdateToolHeadersTools2 = {
 export type UpdateToolResponseBodyHeaders = UpdateToolHeadersTools2 | string;
 
 /**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export const UpdateToolResponseBodyToolsResponse200ApplicationJson3Type = {
+  WorkloadFederation: "workload_federation",
+} as const;
+/**
+ * Authenticate with a token from an outbound workload federation connection.
+ */
+export type UpdateToolResponseBodyToolsResponse200ApplicationJson3Type =
+  ClosedEnum<typeof UpdateToolResponseBodyToolsResponse200ApplicationJson3Type>;
+
+/**
+ * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+ */
+export type UpdateToolResponseBodyAuth = {
+  /**
+   * Authenticate with a token from an outbound workload federation connection.
+   */
+  type: UpdateToolResponseBodyToolsResponse200ApplicationJson3Type;
+  /**
+   * The ID of the outbound federation connection that issues the bearer token.
+   */
+  outboundConnectionId: string;
+};
+
+/**
  * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
  */
 export type UpdateToolResponseBodyBlueprint = {
@@ -696,6 +753,10 @@ export type UpdateToolResponseBodyBlueprint = {
    * The request timeout in seconds. Defaults to 60 seconds when not set. When used in an agent, tool executions are also bound by the agent run `limits.tool_timeout` (default 5 minutes), so raise that limit for longer-running tools.
    */
   timeout?: number | undefined;
+  /**
+   * How the request authenticates. The token is sent as the `Authorization: Bearer` header, so `headers` must not set `Authorization`.
+   */
+  auth?: UpdateToolResponseBodyAuth | undefined;
 };
 
 /**
@@ -1231,12 +1292,50 @@ export function updateToolRequestBodyHeadersToJSON(
 }
 
 /** @internal */
+export const UpdateToolRequestBodyToolsRequest3HttpType$outboundSchema:
+  z.ZodNativeEnum<typeof UpdateToolRequestBodyToolsRequest3HttpType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UpdateToolRequestBodyToolsRequest3HttpType)
+    );
+
+/** @internal */
+export type UpdateToolRequestBodyAuth$Outbound = {
+  type: string;
+  outbound_connection_id: string;
+};
+
+/** @internal */
+export const UpdateToolRequestBodyAuth$outboundSchema: z.ZodType<
+  UpdateToolRequestBodyAuth$Outbound,
+  z.ZodTypeDef,
+  UpdateToolRequestBodyAuth
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: UpdateToolRequestBodyToolsRequest3HttpType$outboundSchema,
+    outboundConnectionId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      outboundConnectionId: "outbound_connection_id",
+    });
+  })
+);
+
+export function updateToolRequestBodyAuthToJSON(
+  updateToolRequestBodyAuth: UpdateToolRequestBodyAuth,
+): string {
+  return JSON.stringify(
+    UpdateToolRequestBodyAuth$outboundSchema.parse(updateToolRequestBodyAuth),
+  );
+}
+
+/** @internal */
 export type UpdateToolRequestBodyBlueprint$Outbound = {
   url: string;
   method: string;
   headers?: { [k: string]: UpdateToolHeaders2$Outbound | string } | undefined;
   body?: { [k: string]: any } | undefined;
   timeout?: number | undefined;
+  auth?: UpdateToolRequestBodyAuth$Outbound | undefined;
 };
 
 /** @internal */
@@ -1253,6 +1352,7 @@ export const UpdateToolRequestBodyBlueprint$outboundSchema: z.ZodType<
     ).optional(),
     body: z.record(z.any()).optional(),
     timeout: z.number().optional(),
+    auth: z.lazy(() => UpdateToolRequestBodyAuth$outboundSchema).optional(),
   })
 );
 
@@ -1838,7 +1938,7 @@ export const UpdateToolResponseBodyCodeExecutionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBR9D06Y8YN642PKC4J"),
+    _id: z.string().default("tool_01M8VGNWQ60T7VF2VVG69J6529"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1939,6 +2039,41 @@ export function updateToolResponseBodyHeadersFromJSON(
 }
 
 /** @internal */
+export const UpdateToolResponseBodyToolsResponse200ApplicationJson3Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof UpdateToolResponseBodyToolsResponse200ApplicationJson3Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(UpdateToolResponseBodyToolsResponse200ApplicationJson3Type)
+  );
+
+/** @internal */
+export const UpdateToolResponseBodyAuth$inboundSchema: z.ZodType<
+  UpdateToolResponseBodyAuth,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type:
+      UpdateToolResponseBodyToolsResponse200ApplicationJson3Type$inboundSchema,
+    outbound_connection_id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "outbound_connection_id": "outboundConnectionId",
+    });
+  })
+);
+
+export function updateToolResponseBodyAuthFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateToolResponseBodyAuth, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateToolResponseBodyAuth$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateToolResponseBodyAuth' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateToolResponseBodyBlueprint$inboundSchema: z.ZodType<
   UpdateToolResponseBodyBlueprint,
   z.ZodTypeDef,
@@ -1955,6 +2090,7 @@ export const UpdateToolResponseBodyBlueprint$inboundSchema: z.ZodType<
     ).optional(),
     body: z.record(z.any()).optional(),
     timeout: z.number().optional(),
+    auth: z.lazy(() => UpdateToolResponseBodyAuth$inboundSchema).optional(),
   })
 );
 
@@ -2057,7 +2193,7 @@ export const UpdateToolResponseBodyHTTPTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBR1ZNZ0MWVKRZEN6T3"),
+    _id: z.string().default("tool_01M8VGNWQ5KKNQAK09C98X9K8S"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2160,7 +2296,7 @@ export const UpdateToolResponseBodyJSONSchemaTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBQJ4KENWWED06F1SPJ"),
+    _id: z.string().default("tool_01M8VGNWQ4CWKJJ6NQCP6WP1D2"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2273,7 +2409,7 @@ export const UpdateToolResponseBodyFunctionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M8VBFKBQSWVY0E6G1M2SPBXM"),
+    _id: z.string().default("tool_01M8VGNWQ4NHR7JSNPYE5AQGY8"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
