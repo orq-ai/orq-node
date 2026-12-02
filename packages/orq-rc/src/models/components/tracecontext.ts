@@ -8,6 +8,9 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+/**
+ * Trace and root span identifiers carried by the trace summary.
+ */
 export type TraceContext = {
   traceId?: string | undefined;
   spanId?: string | undefined;

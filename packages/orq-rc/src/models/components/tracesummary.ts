@@ -24,6 +24,9 @@ export const TraceSummaryObject = {
  */
 export type TraceSummaryObject = ClosedEnum<typeof TraceSummaryObject>;
 
+/**
+ * Attributes recorded on the root span.
+ */
 export type Attributes = {};
 
 export type TraceSummary = {
@@ -50,14 +53,41 @@ export type TraceSummary = {
   agent?: TraceAgent | undefined;
   usage?: TraceUsage | undefined;
   cost?: TraceCost | undefined;
+  /**
+   * Root span ID; same value as `root_span_id` and `span_id`.
+   */
   id?: string | undefined;
+  /**
+   * Root span ID; same value as `root_span_id` and `id`.
+   */
   spanId?: string | undefined;
+  /**
+   * Parent span ID of the root span; empty for a top-level trace.
+   */
   parentId?: string | undefined;
+  /**
+   * Span type of the root span; `trace` for a trace summary.
+   */
   type?: string | undefined;
+  /**
+   * Trace and root span identifiers carried by the trace summary.
+   */
   context?: TraceContext | undefined;
+  /**
+   * Attributes recorded on the root span.
+   */
   attributes?: Attributes | undefined;
+  /**
+   * Root span start time; same value as `started_at`.
+   */
   startTime?: Date | undefined;
+  /**
+   * Root span end time; same value as `ended_at`.
+   */
   endTime?: Date | undefined;
+  /**
+   * Root span duration in milliseconds; same value as `duration_ms`.
+   */
   duration?: number | undefined;
 };
 

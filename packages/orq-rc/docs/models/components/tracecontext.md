@@ -1,5 +1,7 @@
 # TraceContext
 
+Trace and root span identifiers carried by the trace summary.
+
 ## Example Usage
 
 ```typescript

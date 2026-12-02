@@ -1,5 +1,7 @@
 # Attributes
 
+Attributes recorded on the root span.
+
 ## Example Usage
 
 ```typescript
