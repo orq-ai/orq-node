@@ -11,7 +11,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 export type McpHealthCheckConfig = {
   enabled?: boolean | undefined;
   /**
-   * Empty follows the plan default; the plan sets the minimum.
+   * Defaults to 5m. Intervals below 5m require Enterprise.
    */
   interval?: string | undefined;
   minInterval?: string | undefined;

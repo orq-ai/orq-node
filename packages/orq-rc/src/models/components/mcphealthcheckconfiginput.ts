@@ -9,7 +9,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 export type McpHealthCheckConfigInput = {
   enabled?: boolean | undefined;
   /**
-   * Empty follows the plan default; the plan sets the minimum.
+   * Defaults to 5m. Intervals below 5m require Enterprise.
    */
   interval?: string | undefined;
   /**
