@@ -63,7 +63,7 @@ export class Router extends ClientSDK {
   }
 
   /**
-   * Extracts text content while maintaining document structure and hierarchy
+   * **Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
    */
   async ocr(
     request: operations.PostV2RouterOcrRequestBody,

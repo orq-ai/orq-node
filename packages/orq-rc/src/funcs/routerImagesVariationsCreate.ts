@@ -37,7 +37,7 @@ import { isReadableStream } from "../types/streams.js";
  * Create image variation
  *
  * @remarks
- * Create an Image Variation
+ * **Legacy.** Use `POST /v3/router/images/variations` instead. Creates a variation of a supplied image.
  */
 export function routerImagesVariationsCreate(
   client: OrqCore,

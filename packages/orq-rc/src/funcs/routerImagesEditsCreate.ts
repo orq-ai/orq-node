@@ -37,7 +37,7 @@ import { isReadableStream } from "../types/streams.js";
  * Create image edit
  *
  * @remarks
- * Edit an Image
+ * **Legacy.** Use `POST /v3/router/images/edits` instead. Edits an image with a text prompt and optionally a mask.
  */
 export function routerImagesEditsCreate(
   client: OrqCore,

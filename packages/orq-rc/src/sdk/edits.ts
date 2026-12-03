@@ -12,7 +12,7 @@ export class Edits extends ClientSDK {
    * Create image edit
    *
    * @remarks
-   * Edit an Image
+   * **Legacy.** Use `POST /v3/router/images/edits` instead. Edits an image with a text prompt and optionally a mask.
    */
   async create(
     request: operations.CreateImageEditRequestBody,

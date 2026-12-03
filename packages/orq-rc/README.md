@@ -648,7 +648,7 @@ run();
 
 ### [Router](docs/sdks/router/README.md)
 
-* [ocr](docs/sdks/router/README.md#ocr) - Extracts text content while maintaining document structure and hierarchy
+* [ocr](docs/sdks/router/README.md#ocr) - **Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 
 #### [Router.Audio.Speech](docs/sdks/speech/README.md)
 
@@ -1176,7 +1176,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`routerImagesGenerationsCreate`](docs/sdks/generations/README.md#create) - Create image
 - [`routerImagesVariationsCreate`](docs/sdks/variations/README.md#create) - Create image variation
 - [`routerModerationsCreate`](docs/sdks/moderations/README.md#create) - Create moderation
-- [`routerOcr`](docs/sdks/router/README.md#ocr) - Extracts text content while maintaining document structure and hierarchy
+- [`routerOcr`](docs/sdks/router/README.md#ocr) - **Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 - [`routerRerankCreate`](docs/sdks/rerank/README.md#create) - Create rerank
 - [`routingRulesCreate`](docs/sdks/routingrules/README.md#create) - Create a routing rule
 - [`routingRulesDelete`](docs/sdks/routingrules/README.md#delete) - Delete a routing rule
@@ -1696,7 +1696,7 @@ run();
 **Primary error:**
 * [`OrqError`](./src/models/errors/orqerror.ts): The base class for HTTP error responses.
 
-<details><summary>Less common errors (123)</summary>
+<details><summary>Less common errors (124)</summary>
 
 <br />
 
@@ -1710,7 +1710,7 @@ run();
 
 **Inherit from [`OrqError`](./src/models/errors/orqerror.ts)**:
 * [`ErrorResponse`](./src/models/errors/errorresponse.ts): Applicable to 304 of 414 methods.*
-* [`APIErrorResponse`](./src/models/errors/apierrorresponse.ts): Applicable to 12 of 414 methods.*
+* [`APIErrorResponse`](./src/models/errors/apierrorresponse.ts): Applicable to 11 of 414 methods.*
 * [`HonoApiError`](./src/models/errors/honoapierror.ts): Applicable to 5 of 414 methods.*
 * [`PostV2FeedbackResponseBody`](./src/models/errors/postv2feedbackresponsebody.ts): Bad Request. Status code `400`. Applicable to 1 of 414 methods.*
 * [`CompactResponseResponseBody`](./src/models/errors/compactresponseresponsebody.ts): Model is required or request is invalid. Status code `400`. Applicable to 1 of 414 methods.*
@@ -1748,6 +1748,7 @@ run();
 * [`DownloadBatchResultsBatchesResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateLiveSessionLiveResponseBody`](./src/models/errors/createlivesessionliveresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`SearchWebWebsearchResponseBody`](./src/models/errors/searchwebwebsearchresponsebody.ts): Missing or invalid API key. Send a valid API key in the Authorization header. Status code `401`. Applicable to 1 of 414 methods.*
+* [`CreateEmbeddingResponseBody`](./src/models/errors/createembeddingresponsebody.ts): Authentication required. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateClassifyRouterClassifyResponseBody`](./src/models/errors/createclassifyrouterclassifyresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateDecisionsRouterDecisionsResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
 * [`CreateLiveSessionLiveResponseResponseBody`](./src/models/errors/createlivesessionliveresponseresponsebody.ts): Credits or a matching spending limit cannot cover the session. Status code `402`. Applicable to 1 of 414 methods.*

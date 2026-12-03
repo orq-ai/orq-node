@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Create speech
  *
  * @remarks
- * Generates audio from the input text.
+ * **Legacy.** Use `POST /v3/router/audio/speech` instead. Generates audio from the input text.
  */
 export function routerAudioSpeechCreate(
   client: OrqCore,

@@ -12,7 +12,7 @@ export class Speech extends ClientSDK {
    * Create speech
    *
    * @remarks
-   * Generates audio from the input text.
+   * **Legacy.** Use `POST /v3/router/audio/speech` instead. Generates audio from the input text.
    */
   async create(
     request: operations.CreateSpeechRequestBody,

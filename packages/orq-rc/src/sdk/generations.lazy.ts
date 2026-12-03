@@ -32,7 +32,7 @@ export class Generations extends ClientSDK {
    * Create image
    *
    * @remarks
-   * Create an Image
+   * **Legacy.** Use `POST /v3/router/images/generations` instead. Creates an image from a text prompt.
    */
   async create(
     request: operations.CreateImageRequestBody,

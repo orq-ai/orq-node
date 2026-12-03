@@ -12,7 +12,7 @@ export class Embeddings extends ClientSDK {
    * Create embeddings
    *
    * @remarks
-   * Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
+   * **Legacy.** Use `POST /v3/router/embeddings` instead. Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
    */
   async create(
     request: operations.CreateEmbeddingRequestBody,

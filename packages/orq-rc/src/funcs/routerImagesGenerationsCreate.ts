@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create image
  *
  * @remarks
- * Create an Image
+ * **Legacy.** Use `POST /v3/router/images/generations` instead. Creates an image from a text prompt.
  */
 export function routerImagesGenerationsCreate(
   client: OrqCore,

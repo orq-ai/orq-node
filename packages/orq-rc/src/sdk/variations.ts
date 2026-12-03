@@ -12,7 +12,7 @@ export class Variations extends ClientSDK {
    * Create image variation
    *
    * @remarks
-   * Create an Image Variation
+   * **Legacy.** Use `POST /v3/router/images/variations` instead. Creates a variation of a supplied image.
    */
   async create(
     request: operations.CreateImageVariationRequestBody,

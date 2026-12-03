@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create embeddings
  *
  * @remarks
- * Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
+ * **Legacy.** Use `POST /v3/router/embeddings` instead. Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
  */
 export function routerEmbeddingsCreate(
   client: OrqCore,
@@ -39,7 +39,7 @@ export function routerEmbeddingsCreate(
 ): APIPromise<
   Result<
     operations.CreateEmbeddingResponseBody,
-    | errors.APIErrorResponse
+    | errors.CreateEmbeddingResponseBody
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -65,7 +65,7 @@ async function $do(
   [
     Result<
       operations.CreateEmbeddingResponseBody,
-      | errors.APIErrorResponse
+      | errors.CreateEmbeddingResponseBody
       | OrqError
       | ResponseValidationError
       | ConnectionError
@@ -149,7 +149,7 @@ async function $do(
 
   const [result] = await M.match<
     operations.CreateEmbeddingResponseBody,
-    | errors.APIErrorResponse
+    | errors.CreateEmbeddingResponseBody
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -160,7 +160,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, operations.CreateEmbeddingResponseBody$inboundSchema),
-    M.jsonErr(401, errors.APIErrorResponse$inboundSchema),
+    M.jsonErr(401, errors.CreateEmbeddingResponseBody$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

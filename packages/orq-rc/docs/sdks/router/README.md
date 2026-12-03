@@ -4,11 +4,11 @@
 
 ### Available Operations
 
-* [ocr](#ocr) - Extracts text content while maintaining document structure and hierarchy
+* [ocr](#ocr) - **Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 
 ## ocr
 
-Extracts text content while maintaining document structure and hierarchy
+**Legacy.** Use `POST /v3/router/ocr` instead. Extracts text content while maintaining document structure and hierarchy.
 
 ### Example Usage
 

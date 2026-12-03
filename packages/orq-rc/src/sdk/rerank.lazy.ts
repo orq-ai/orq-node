@@ -29,7 +29,7 @@ export class Rerank extends ClientSDK {
    * Create rerank
    *
    * @remarks
-   * Rerank a list of documents based on their relevance to a query.
+   * **Legacy.** Use `POST /v3/router/rerank` instead. Reranks a list of documents by their relevance to a query.
    */
   async create(
     request: operations.CreateRerankRequestBody,

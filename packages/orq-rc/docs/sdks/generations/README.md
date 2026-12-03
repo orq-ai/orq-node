@@ -8,7 +8,7 @@
 
 ## create
 
-Create an Image
+**Legacy.** Use `POST /v3/router/images/generations` instead. Creates an image from a text prompt.
 
 ### Example Usage
 

@@ -8,7 +8,7 @@
 
 ## create
 
-Edit an Image
+**Legacy.** Use `POST /v3/router/images/edits` instead. Edits an image with a text prompt and optionally a mask.
 
 ### Example Usage
 

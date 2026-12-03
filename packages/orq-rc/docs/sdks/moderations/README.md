@@ -8,7 +8,7 @@
 
 ## create
 
-Analyze text for content policy violations using the moderation model and return classification results.
+**Legacy.** Use `POST /v3/router/moderations` instead. Analyzes text for content policy violations using the moderation model and returns classification results.
 
 ### Example Usage
 
