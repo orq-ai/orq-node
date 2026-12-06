@@ -42,6 +42,10 @@ export type AlertRun = {
    * Tier the value landed in when breached. Empty when not breached.
    */
   severity?: Severity | undefined;
+  /**
+   * Start of the window this run evaluated. For the `billing_period` window this is the start of the billing period the value covers.
+   */
+  windowStart?: Date | undefined;
 };
 
 /** @internal */
@@ -60,9 +64,13 @@ export const AlertRun$inboundSchema: z.ZodType<
     breached: z.boolean(),
     has_data: z.boolean(),
     severity: Severity$inboundSchema.optional(),
+    window_start: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "has_data": "hasData",
+      "window_start": "windowStart",
     });
   })
 );

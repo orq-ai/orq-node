@@ -67,9 +67,17 @@ export type Thread = {
    */
   provider?: string | undefined;
   /**
-   * What set the title: user (renamed in orq), agent (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt.
+   * What set the title: user (renamed in orq), native (the coding assistant's own name for the session), explicit (sent with the traces) or first_prompt.
    */
   titleSource?: string | undefined;
+  /**
+   * Model calls classified as real conversation turns. Set for coding-agent threads.
+   */
+  turnsCount?: number | undefined;
+  /**
+   * Every billed model call in the thread, side calls included. Set for coding-agent threads.
+   */
+  callsCount?: number | undefined;
 };
 
 /** @internal */
@@ -99,6 +107,8 @@ export const Thread$inboundSchema: z.ZodType<Thread, z.ZodTypeDef, unknown> =
       model: z.string().optional(),
       provider: z.string().optional(),
       title_source: z.string().optional(),
+      turns_count: z.number().int().optional(),
+      calls_count: z.number().int().optional(),
     }).transform((v) => {
       return remap$(v, {
         "_id": "id",
@@ -110,6 +120,8 @@ export const Thread$inboundSchema: z.ZodType<Thread, z.ZodTypeDef, unknown> =
         "updated_at": "updatedAt",
         "owner_id": "ownerId",
         "title_source": "titleSource",
+        "turns_count": "turnsCount",
+        "calls_count": "callsCount",
       });
     })
   );

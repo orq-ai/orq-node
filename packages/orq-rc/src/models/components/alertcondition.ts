@@ -25,7 +25,7 @@ export const Comparator = {
 export type Comparator = ClosedEnum<typeof Comparator>;
 
 /**
- * Look-back window aggregated on each evaluation tick.
+ * Look-back window aggregated on each evaluation tick. `billing_period` aggregates from the start of the workspace's current billing period and is only supported for the `genai.ingestion.bytes` metric.
  */
 export const Window = {
   Fivem: "5m",
@@ -34,9 +34,11 @@ export const Window = {
   Oneh: "1h",
   Fourh: "4h",
   Oned: "1d",
+  Sevend: "7d",
+  BillingPeriod: "billing_period",
 } as const;
 /**
- * Look-back window aggregated on each evaluation tick.
+ * Look-back window aggregated on each evaluation tick. `billing_period` aggregates from the start of the workspace's current billing period and is only supported for the `genai.ingestion.bytes` metric.
  */
 export type Window = ClosedEnum<typeof Window>;
 
@@ -100,7 +102,7 @@ export type AlertCondition = {
    */
   resolveThreshold?: number | undefined;
   /**
-   * Look-back window aggregated on each evaluation tick.
+   * Look-back window aggregated on each evaluation tick. `billing_period` aggregates from the start of the workspace's current billing period and is only supported for the `genai.ingestion.bytes` metric.
    */
   window: Window;
   /**

@@ -13,7 +13,7 @@ let value: CreateAlertRequest = {
   condition: {
     comparator: "eq",
     threshold: 3752.27,
-    window: "30m",
+    window: "1h",
     interval: "1d",
   },
 };
