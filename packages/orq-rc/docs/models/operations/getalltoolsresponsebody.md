@@ -11,7 +11,7 @@ let value: GetAllToolsResponseBody = {
   object: "list",
   data: [
     {
-      id: "tool_01M94CFB535AZN5MEGSXK9RRD7",
+      id: "tool_01M97EE8M25DFKK3HCGQY7R961",
       path: "Default Project",
       key: "<key>",
       description: "fast as violently next bouncy smoothly oof silent",
