@@ -5749,3 +5749,13 @@ Based on:
 - [typescript v4.19.12] .
 ### Releases
 - [NPM v4.19.12] https://www.npmjs.com/package/@orq-ai/node/v/4.19.12 - .
+
+## 2026-12-07 18:46:27
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v4.19.14] .
+### Releases
+- [NPM v4.19.14] https://www.npmjs.com/package/@orq-ai/node/v/4.19.14 - .
