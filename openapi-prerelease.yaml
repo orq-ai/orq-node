@@ -2591,7 +2591,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m97ee8hdqpn0kqtpvny3erd6"
+              default: "reasoning_01m987te46r1s6w4vsya4w82k1"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -9269,6 +9269,1046 @@ components:
             - "revoked"
           type: "string"
       type: "object"
+    ListInsightsResponse:
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Insight"
+        has_more:
+          type: "boolean"
+    InsightConfig:
+      type: "object"
+      properties:
+        display_name:
+          type: "string"
+        enabled:
+          type: "boolean"
+          description: "Defaults to true on create when omitted."
+        schedule:
+          $ref: "#/components/schemas/InsightSchedule"
+        window:
+          pattern: "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,9})?s$"
+          type: "string"
+        sampling_percentage:
+          type: "number"
+          format: "double"
+        filters:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/TraceFilter"
+          description: "Uses the same canonical field/op/values filter dialect as traces, logs,\n and unified telemetry queries."
+        models:
+          allOf:
+            - $ref: "#/components/schemas/InsightModels"
+          description: "When omitted on create, copied from the most recently updated insight that has a valid model set (the 5 most recently updated insights are considered). The request fails if none qualifies."
+        profile:
+          $ref: "#/components/schemas/InsightProfile"
+        max_traces:
+          type: "integer"
+          format: "int32"
+        conversation_pass_mode:
+          $ref: "#/components/schemas/InsightConversationPassMode"
+        first_pass_method:
+          $ref: "#/components/schemas/InsightClusteringMethod"
+        max_cost_per_run:
+          type: "number"
+          format: "double"
+        filter_operator:
+          type: "string"
+        labels:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabel"
+          description: "Custom decision questions answered for every analyzed conversation."
+    CreateInsightResponse:
+      type: "object"
+      properties:
+        insight:
+          $ref: "#/components/schemas/Insight"
+    GetInsightResponse:
+      type: "object"
+      properties:
+        insight:
+          $ref: "#/components/schemas/Insight"
+    DeleteInsightResponse:
+      type: "object"
+      properties: {}
+    UpdateInsightResponse:
+      type: "object"
+      properties:
+        insight:
+          $ref: "#/components/schemas/Insight"
+    InsightRunStatus:
+      type: "string"
+      enum:
+        - "INSIGHT_RUN_STATUS_QUEUED"
+        - "INSIGHT_RUN_STATUS_RUNNING"
+        - "INSIGHT_RUN_STATUS_COMPLETED"
+        - "INSIGHT_RUN_STATUS_FAILED"
+        - "INSIGHT_RUN_STATUS_CANCELED"
+    ListRunsResponse:
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightRun"
+        has_more:
+          type: "boolean"
+    RunAnalysisRequest:
+      type: "object"
+      properties:
+        time_range:
+          allOf:
+            - $ref: "#/components/schemas/InsightTimeRange"
+          description: "When omitted, the configured rolling window is used."
+    RunAnalysisResponse:
+      type: "object"
+      properties:
+        run:
+          $ref: "#/components/schemas/InsightRun"
+    GetRunResponse:
+      type: "object"
+      properties:
+        run:
+          $ref: "#/components/schemas/InsightRun"
+    DeleteRunResponse:
+      type: "object"
+      properties: {}
+    GetRunArtifactsResponse:
+      type: "object"
+      properties:
+        artifacts:
+          $ref: "#/components/schemas/InsightRunArtifacts"
+    InsightDimension:
+      type: "string"
+      enum:
+        - "INSIGHT_DIMENSION_INTENT"
+        - "INSIGHT_DIMENSION_SENTIMENT_POSITIVE"
+        - "INSIGHT_DIMENSION_SENTIMENT_NEGATIVE"
+        - "INSIGHT_DIMENSION_SENTIMENT_NEUTRAL"
+        - "INSIGHT_DIMENSION_FAILURE"
+    InsightClusterLevel:
+      type: "string"
+      enum:
+        - "INSIGHT_CLUSTER_LEVEL_BASE"
+        - "INSIGHT_CLUSTER_LEVEL_META"
+    ListClustersResponse:
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightCluster"
+        quality:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightQuality"
+        has_more:
+          type: "boolean"
+    GetClusterResponse:
+      type: "object"
+      properties:
+        cluster:
+          $ref: "#/components/schemas/InsightCluster"
+        quality:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightQuality"
+    ListClusterConversationsResponse:
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightClusterConversation"
+        has_more:
+          type: "boolean"
+    CancelRunRequest:
+      type: "object"
+      properties: {}
+    CancelRunResponse:
+      type: "object"
+      properties:
+        run:
+          $ref: "#/components/schemas/InsightRun"
+    ReEvaluateRunRequest:
+      type: "object"
+      properties:
+        dimension:
+          description: "UNSPECIFIED evaluates every dimension present in the run."
+          $ref: "#/components/schemas/InsightDimension"
+        judge_model:
+          type: "string"
+        judge_version:
+          type: "string"
+    ReEvaluateRunResponse:
+      type: "object"
+      properties:
+        run_id:
+          type: "string"
+        results:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightReEvaluationResult"
+    PreviewInsightCandidatesRequest:
+      type: "object"
+      properties:
+        window:
+          pattern: "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,9})?s$"
+          type: "string"
+        filters:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/TraceFilter"
+        filter_operator:
+          type: "string"
+        max_traces:
+          type: "integer"
+          format: "int32"
+        models:
+          allOf:
+            - $ref: "#/components/schemas/InsightModels"
+          description: "Prices the cost estimate and must set chat, embedding and decision models; omit it to get no estimate."
+        labels:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabel"
+          description: "Prices the decision questions of these labels in the cost estimate."
+    PreviewInsightCandidatesResponse:
+      type: "object"
+      properties:
+        conversation_count:
+          type: "integer"
+          format: "int32"
+        trace_count:
+          type: "integer"
+          format: "int32"
+        selected_conversation_count:
+          type: "integer"
+          format: "int32"
+        estimated_max_cost_usd:
+          type: "number"
+          description: "Upper bound in USD for analyzing selected_conversation_count conversations. Absent when a model price is unknown."
+          format: "double"
+    Insight:
+      type: "object"
+      properties:
+        insight_id:
+          type: "string"
+        config:
+          $ref: "#/components/schemas/InsightConfig"
+        created_at:
+          type: "string"
+          format: "date-time"
+        updated_at:
+          type: "string"
+          format: "date-time"
+    InsightSchedule:
+      type: "object"
+      properties:
+        cron:
+          type: "string"
+          description: "Empty disables scheduled analysis. Non-empty values are validated by the\n service as cron expressions with a minimum cadence of one hour."
+    TraceFilter:
+      type: "object"
+      properties:
+        field:
+          maxLength: 128
+          type: "string"
+          description: "Field name, up to 128 characters of letters, digits, and _ . : - ."
+        op:
+          type: "string"
+        values:
+          maxItems: 100
+          type: "array"
+          items:
+            type: "string"
+            maxLength: 4096
+          description: "Values to compare against. Up to 100 entries of up to 4096 characters each."
+    InsightModels:
+      type: "object"
+      properties:
+        chat:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightModelRef"
+        embeddings:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightModelRef"
+        judges:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightModelRef"
+        decision_models:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightModelRef"
+    InsightProfile:
+      type: "string"
+      enum:
+        - "INSIGHT_PROFILE_OVERVIEW"
+        - "INSIGHT_PROFILE_EXPLORE"
+        - "INSIGHT_PROFILE_DETAILED"
+    InsightConversationPassMode:
+      type: "string"
+      enum:
+        - "INSIGHT_CONVERSATION_PASS_MODE_SEPARATE"
+        - "INSIGHT_CONVERSATION_PASS_MODE_COMBINED"
+    InsightClusteringMethod:
+      type: "string"
+      enum:
+        - "INSIGHT_CLUSTERING_METHOD_WARD"
+        - "INSIGHT_CLUSTERING_METHOD_KMEANS"
+    InsightLabel:
+      type: "object"
+      properties:
+        key:
+          type: "string"
+          description: "The keys passed and failure_mode are reserved by the built-in annotation."
+        type:
+          $ref: "#/components/schemas/InsightLabelType"
+        instructions:
+          type: "string"
+        true_description:
+          type: "string"
+          description: "Noul labels only."
+        false_description:
+          type: "string"
+          description: "Noul labels only."
+        options:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabelOption"
+          description: "Choice labels only, in display order."
+        levels:
+          type: "array"
+          items:
+            type: "string"
+          description: "Score labels only, ordered from the lowest level to the highest."
+    InsightRun:
+      type: "object"
+      properties:
+        run_id:
+          type: "string"
+        status:
+          $ref: "#/components/schemas/InsightRunStatus"
+        stage:
+          $ref: "#/components/schemas/InsightRunStage"
+        trigger:
+          $ref: "#/components/schemas/InsightRunTrigger"
+        time_range:
+          $ref: "#/components/schemas/InsightTimeRange"
+        counts:
+          $ref: "#/components/schemas/InsightRunCounts"
+        config_snapshot:
+          $ref: "#/components/schemas/InsightConfig"
+        resolved_models:
+          $ref: "#/components/schemas/InsightResolvedModels"
+        prompt_hashes:
+          type: "object"
+          additionalProperties:
+            type: "string"
+        first_pass:
+          $ref: "#/components/schemas/InsightFirstPass"
+        algorithm_version:
+          type: "string"
+        root_trace_id:
+          type: "string"
+        cost:
+          $ref: "#/components/schemas/InsightRunCost"
+        stage_durations:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightStageDuration"
+        total_duration_ms:
+          type: "string"
+        error:
+          $ref: "#/components/schemas/InsightRunError"
+        quality:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightQuality"
+        cancel_requested_at:
+          type: "string"
+          format: "date-time"
+        created_at:
+          type: "string"
+          format: "date-time"
+        updated_at:
+          type: "string"
+          format: "date-time"
+        started_at:
+          type: "string"
+          format: "date-time"
+        completed_at:
+          type: "string"
+          format: "date-time"
+        insight_id:
+          type: "string"
+    InsightTimeRange:
+      type: "object"
+      properties:
+        start:
+          type: "string"
+          format: "date-time"
+        end:
+          type: "string"
+          format: "date-time"
+    InsightRunArtifacts:
+      type: "object"
+      properties:
+        run_id:
+          type: "string"
+        failure_taxonomy:
+          $ref: "#/components/schemas/InsightFailureTaxonomy"
+        action_plan:
+          $ref: "#/components/schemas/InsightActionPlan"
+        summary_stats:
+          $ref: "#/components/schemas/InsightSummaryStats"
+        created_at:
+          type: "string"
+          format: "date-time"
+        updated_at:
+          type: "string"
+          format: "date-time"
+        quadrant:
+          $ref: "#/components/schemas/InsightQuadrantAnalysis"
+        cluster_signals:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightClusterSignals"
+        label_distributions:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabelDistribution"
+    InsightCluster:
+      type: "object"
+      properties:
+        cluster_id:
+          type: "string"
+        run_id:
+          type: "string"
+        dimension:
+          $ref: "#/components/schemas/InsightDimension"
+        level:
+          $ref: "#/components/schemas/InsightClusterLevel"
+        parent_id:
+          type: "string"
+        name:
+          type: "string"
+        description:
+          type: "string"
+        slug:
+          type: "string"
+        item_count:
+          type: "integer"
+          format: "int32"
+        centroid:
+          $ref: "#/components/schemas/InsightCentroidMetadata"
+        describe_model:
+          type: "string"
+        created_at:
+          type: "string"
+          format: "date-time"
+    InsightQuality:
+      type: "object"
+      properties:
+        quality_id:
+          type: "string"
+        run_id:
+          type: "string"
+        dimension:
+          $ref: "#/components/schemas/InsightDimension"
+        method:
+          $ref: "#/components/schemas/InsightClusteringMethod"
+        structural:
+          $ref: "#/components/schemas/InsightStructuralQuality"
+        judge:
+          $ref: "#/components/schemas/InsightJudgeQuality"
+        created_at:
+          type: "string"
+          format: "date-time"
+    InsightClusterConversation:
+      type: "object"
+      properties:
+        conversation_id:
+          type: "string"
+        thread_id:
+          type: "string"
+        trace_ids:
+          type: "array"
+          items:
+            type: "string"
+        summary:
+          $ref: "#/components/schemas/InsightConversationSummary"
+        passed:
+          type: "boolean"
+        annotation:
+          type: "string"
+        failure_mode:
+          type: "string"
+        assignment:
+          $ref: "#/components/schemas/InsightAssignment"
+    InsightReEvaluationResult:
+      type: "object"
+      properties:
+        quality:
+          $ref: "#/components/schemas/InsightQuality"
+        reused_existing:
+          type: "boolean"
+          description: "True when the same run, dimension, model, and version had already been\n evaluated and the existing append-only quality row was returned."
+    InsightModelRef:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+    InsightLabelType:
+      type: "string"
+      enum:
+        - "INSIGHT_LABEL_TYPE_NOUL"
+        - "INSIGHT_LABEL_TYPE_CHOICE"
+        - "INSIGHT_LABEL_TYPE_SCORE"
+    InsightLabelOption:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        description:
+          type: "string"
+    InsightRunStage:
+      type: "string"
+      enum:
+        - "INSIGHT_RUN_STAGE_QUEUED"
+        - "INSIGHT_RUN_STAGE_FETCH"
+        - "INSIGHT_RUN_STAGE_SUMMARIZE"
+        - "INSIGHT_RUN_STAGE_DIMENSIONS"
+        - "INSIGHT_RUN_STAGE_EMBED"
+        - "INSIGHT_RUN_STAGE_CLUSTER"
+        - "INSIGHT_RUN_STAGE_ANNOTATE"
+        - "INSIGHT_RUN_STAGE_TAXONOMY"
+        - "INSIGHT_RUN_STAGE_QUADRANT"
+        - "INSIGHT_RUN_STAGE_ACTION_PLAN"
+        - "INSIGHT_RUN_STAGE_COMPLETED"
+    InsightRunTrigger:
+      type: "string"
+      enum:
+        - "INSIGHT_RUN_TRIGGER_MANUAL"
+        - "INSIGHT_RUN_TRIGGER_SCHEDULED"
+    InsightRunCounts:
+      type: "object"
+      properties:
+        candidates:
+          type: "integer"
+          format: "int32"
+        fetched:
+          type: "integer"
+          format: "int32"
+        summarized:
+          type: "integer"
+          format: "int32"
+        summary_failures:
+          type: "integer"
+          format: "int32"
+        embedded:
+          type: "integer"
+          format: "int32"
+        clustered:
+          type: "integer"
+          format: "int32"
+        annotated:
+          type: "integer"
+          format: "int32"
+        annotation_failures:
+          type: "integer"
+          format: "int32"
+    InsightResolvedModels:
+      type: "object"
+      properties:
+        summarize:
+          $ref: "#/components/schemas/InsightModelResolution"
+        describe:
+          $ref: "#/components/schemas/InsightModelResolution"
+        merge:
+          $ref: "#/components/schemas/InsightModelResolution"
+        annotate:
+          $ref: "#/components/schemas/InsightModelResolution"
+        plan:
+          $ref: "#/components/schemas/InsightModelResolution"
+        judge:
+          $ref: "#/components/schemas/InsightModelResolution"
+        pinned_embedding_model:
+          type: "string"
+    InsightFirstPass:
+      type: "object"
+      properties:
+        method:
+          $ref: "#/components/schemas/InsightClusteringMethod"
+        k:
+          type: "integer"
+          format: "int32"
+        seed:
+          type: "string"
+    InsightRunCost:
+      type: "object"
+      properties:
+        ceiling_usd:
+          type: "number"
+          format: "double"
+        total_usd:
+          type: "number"
+          format: "double"
+        by_stage:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightStageCost"
+    InsightStageDuration:
+      type: "object"
+      properties:
+        stage:
+          $ref: "#/components/schemas/InsightRunStage"
+        duration_ms:
+          type: "string"
+    InsightRunError:
+      type: "object"
+      properties:
+        code:
+          type: "string"
+        message:
+          type: "string"
+        stage:
+          $ref: "#/components/schemas/InsightRunStage"
+        retryable:
+          type: "boolean"
+    InsightFailureTaxonomy:
+      type: "object"
+      properties:
+        total_conversations:
+          type: "integer"
+          format: "int32"
+        failure_count:
+          type: "integer"
+          format: "int32"
+        failure_rate:
+          type: "number"
+          format: "double"
+        modes:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightFailureMode"
+    InsightActionPlan:
+      type: "object"
+      properties:
+        summary:
+          type: "string"
+        findings:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightFinding"
+        items:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightActionItem"
+        rerun_criteria:
+          type: "string"
+        dataset_improvements:
+          type: "array"
+          items:
+            type: "string"
+        evaluator_improvements:
+          type: "array"
+          items:
+            type: "string"
+        model:
+          type: "string"
+        prompt_hash:
+          type: "string"
+    InsightSummaryStats:
+      type: "object"
+      properties:
+        conversation_count:
+          type: "integer"
+          format: "int32"
+        cluster_count:
+          type: "integer"
+          format: "int32"
+        pass_rate:
+          type: "number"
+          format: "double"
+        average_satisfaction:
+          type: "number"
+          format: "double"
+        average_frustration:
+          type: "number"
+          format: "double"
+        concerning_count:
+          type: "integer"
+          format: "int32"
+        signals:
+          $ref: "#/components/schemas/InsightSignalStats"
+    InsightQuadrantAnalysis:
+      type: "object"
+      properties:
+        entries:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightQuadrantEntry"
+        total_conversations:
+          type: "integer"
+          format: "int32"
+        average_volume:
+          type: "number"
+          format: "double"
+        average_satisfaction:
+          type: "number"
+          format: "double"
+    InsightClusterSignals:
+      type: "object"
+      properties:
+        cluster_id:
+          type: "string"
+        dimension:
+          $ref: "#/components/schemas/InsightDimension"
+        signals:
+          $ref: "#/components/schemas/InsightSignalStats"
+    InsightLabelDistribution:
+      type: "object"
+      properties:
+        key:
+          type: "string"
+        type:
+          $ref: "#/components/schemas/InsightLabelType"
+        answered:
+          type: "integer"
+          description: "Conversations with a valid answer; missing or malformed answers are excluded from every count."
+          format: "int32"
+        buckets:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabelBucket"
+        clusters:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabelClusterDistribution"
+    InsightCentroidMetadata:
+      type: "object"
+      properties:
+        embedding_model:
+          type: "string"
+        mean_distance:
+          type: "number"
+          format: "double"
+        distance_stddev:
+          type: "number"
+          format: "double"
+    InsightStructuralQuality:
+      type: "object"
+      properties:
+        silhouette:
+          type: "number"
+          format: "double"
+        calinski_harabasz:
+          type: "number"
+          format: "double"
+        davies_bouldin:
+          type: "number"
+          format: "double"
+        cluster_count:
+          type: "integer"
+          format: "int32"
+        noise_ratio:
+          type: "number"
+          format: "double"
+        size_distribution:
+          type: "object"
+          additionalProperties:
+            type: "integer"
+            format: "int32"
+    InsightJudgeQuality:
+      type: "object"
+      properties:
+        intra_coherence:
+          type: "number"
+          format: "double"
+        inter_separation:
+          type: "number"
+          format: "double"
+        harmonic_composite:
+          type: "number"
+          format: "double"
+        arithmetic_composite:
+          type: "number"
+          format: "double"
+        judge_model:
+          type: "string"
+        judge_version:
+          type: "string"
+        samples:
+          type: "integer"
+          format: "int32"
+        cost_usd:
+          type: "number"
+          format: "double"
+        prompt_hash:
+          type: "string"
+    InsightConversationSummary:
+      type: "object"
+      properties:
+        summary:
+          type: "string"
+        topic:
+          type: "string"
+        task:
+          type: "string"
+        request:
+          type: "string"
+        frustration:
+          type: "integer"
+          format: "int32"
+        satisfaction:
+          type: "number"
+          format: "double"
+        assistant_errors:
+          type: "array"
+          items:
+            type: "string"
+        tools_used:
+          type: "array"
+          items:
+            type: "string"
+        sentiment:
+          $ref: "#/components/schemas/InsightSentiment"
+        concerning_score:
+          type: "integer"
+          format: "int32"
+    InsightAssignment:
+      type: "object"
+      properties:
+        dimension:
+          $ref: "#/components/schemas/InsightDimension"
+        cluster_id:
+          type: "string"
+        distance:
+          type: "number"
+          format: "double"
+        confidence:
+          type: "number"
+          format: "double"
+        source:
+          $ref: "#/components/schemas/InsightAssignmentSource"
+    InsightModelResolution:
+      type: "object"
+      properties:
+        candidates:
+          type: "array"
+          items:
+            type: "string"
+        selected:
+          type: "string"
+    InsightStageCost:
+      type: "object"
+      properties:
+        stage:
+          $ref: "#/components/schemas/InsightRunStage"
+        usage:
+          $ref: "#/components/schemas/InsightUsage"
+    InsightFailureMode:
+      type: "object"
+      properties:
+        cluster_id:
+          type: "string"
+        name:
+          type: "string"
+        description:
+          type: "string"
+        count:
+          type: "integer"
+          format: "int32"
+        rate:
+          type: "number"
+          format: "double"
+        classification:
+          $ref: "#/components/schemas/InsightFailureClassification"
+    InsightFinding:
+      type: "object"
+      properties:
+        title:
+          type: "string"
+        detail:
+          type: "string"
+        severity:
+          type: "string"
+        evidence:
+          type: "string"
+        affected_area:
+          type: "string"
+    InsightActionItem:
+      type: "object"
+      properties:
+        priority:
+          $ref: "#/components/schemas/InsightActionPriority"
+        title:
+          type: "string"
+        description:
+          type: "string"
+        fix_type:
+          type: "string"
+        hypothesis:
+          type: "string"
+        estimated_impact:
+          type: "string"
+        success_criteria:
+          type: "string"
+        affected_cluster_ids:
+          type: "array"
+          items:
+            type: "string"
+        affected_trace_ids:
+          type: "array"
+          items:
+            type: "string"
+          description: "Evidence traces are capped so action-plan artifacts cannot become an\n unbounded per-conversation membership document."
+        affected_conversation_count:
+          type: "integer"
+          format: "int32"
+    InsightSignalStats:
+      type: "object"
+      properties:
+        conversation_count:
+          type: "integer"
+          format: "int32"
+        average_tool_calls:
+          type: "number"
+          format: "double"
+        tool_error_rate:
+          type: "number"
+          description: "Unset when no conversation recorded a tool execution span."
+          format: "double"
+        loop_rate:
+          type: "number"
+          format: "double"
+        terminal_answer_rate:
+          type: "number"
+          format: "double"
+        average_autonomous_steps:
+          type: "number"
+          format: "double"
+        average_turns:
+          type: "number"
+          format: "double"
+        average_wall_time_ms:
+          type: "number"
+          format: "double"
+        average_tool_time_ms:
+          type: "number"
+          format: "double"
+        average_total_tokens:
+          type: "number"
+          description: "Unset when the conversations were fetched before usage was recorded."
+          format: "double"
+        average_cost_usd:
+          type: "number"
+          format: "double"
+      description: "Deterministic trace signals aggregated over conversations. Rates are 0-1."
+    InsightQuadrantEntry:
+      type: "object"
+      properties:
+        cluster_id:
+          type: "string"
+        dimension:
+          $ref: "#/components/schemas/InsightDimension"
+        cluster_name:
+          type: "string"
+        quadrant:
+          $ref: "#/components/schemas/InsightQuadrant"
+        trace_count:
+          type: "integer"
+          format: "int32"
+        average_satisfaction:
+          type: "number"
+          format: "double"
+        failure_rate:
+          type: "number"
+          format: "double"
+        volume_ratio:
+          type: "number"
+          format: "double"
+        average_frustration:
+          type: "number"
+          format: "double"
+        satisfaction_score:
+          type: "number"
+          format: "double"
+        recommendation:
+          type: "string"
+    InsightLabelBucket:
+      type: "object"
+      properties:
+        value:
+          type: "string"
+          description: "true or false for noul, the option name for choice, the level index for score."
+        count:
+          type: "integer"
+          format: "int32"
+    InsightLabelClusterDistribution:
+      type: "object"
+      properties:
+        cluster_id:
+          type: "string"
+        answered:
+          type: "integer"
+          format: "int32"
+        buckets:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/InsightLabelBucket"
+    InsightSentiment:
+      type: "string"
+      enum:
+        - "INSIGHT_SENTIMENT_POSITIVE"
+        - "INSIGHT_SENTIMENT_NEGATIVE"
+        - "INSIGHT_SENTIMENT_NEUTRAL"
+    InsightAssignmentSource:
+      type: "string"
+      enum:
+        - "INSIGHT_ASSIGNMENT_SOURCE_RUN"
+        - "INSIGHT_ASSIGNMENT_SOURCE_ONLINE"
+    InsightUsage:
+      type: "object"
+      properties:
+        input_tokens:
+          type: "string"
+        output_tokens:
+          type: "string"
+        total_tokens:
+          type: "string"
+        cost_usd:
+          type: "number"
+          format: "double"
+    InsightFailureClassification:
+      type: "string"
+      enum:
+        - "INSIGHT_FAILURE_CLASSIFICATION_SPECIFICATION"
+        - "INSIGHT_FAILURE_CLASSIFICATION_GENERALIZATION"
+        - "INSIGHT_FAILURE_CLASSIFICATION_TRIVIAL_BUG"
+        - "INSIGHT_FAILURE_CLASSIFICATION_DATASET_ISSUE"
+        - "INSIGHT_FAILURE_CLASSIFICATION_EVALUATOR_ISSUE"
+    InsightActionPriority:
+      type: "string"
+      enum:
+        - "INSIGHT_ACTION_PRIORITY_P0"
+        - "INSIGHT_ACTION_PRIORITY_P1"
+        - "INSIGHT_ACTION_PRIORITY_P2"
+    InsightQuadrant:
+      type: "string"
+      enum:
+        - "INSIGHT_QUADRANT_DANGER_ZONE"
+        - "INSIGHT_QUADRANT_MAINTAIN"
+        - "INSIGHT_QUADRANT_HIGH_ROI"
+        - "INSIGHT_QUADRANT_LOW_ROI"
     AggregateLogsRequest:
       type: "object"
       properties:
@@ -9533,17 +10573,6 @@ components:
           type: "boolean"
         next_page_token:
           type: "string"
-    TraceFilter:
-      type: "object"
-      properties:
-        field:
-          type: "string"
-        op:
-          type: "string"
-        values:
-          type: "array"
-          items:
-            type: "string"
     AggregateBucket:
       type: "object"
       properties:
@@ -9668,8 +10697,10 @@ components:
       properties:
         field:
           type: "string"
+          description: "Field to sort by. The operation states which fields it accepts."
         order:
           type: "string"
+          description: "Sort direction. The operation states which values it accepts."
     Log:
       type: "object"
       properties:
@@ -10501,19 +11532,27 @@ components:
           type: "string"
           format: "date-time"
         filters:
+          maxItems: 20
           type: "array"
           items:
             $ref: "#/components/schemas/TraceFilter"
+          description: "Filters applied to the search. Up to 20 filters."
         filter_operator:
           type: "string"
         query:
           type: "string"
         sort:
+          maxItems: 1
           type: "array"
           items:
             $ref: "#/components/schemas/TraceSort"
+          description: "Sort order. Only end_time descending is supported."
         limit:
+          maximum: 200
+          minimum: 1
           type: "integer"
+          default: 100
+          description: "Maximum number of traces to return. Defaults to 100; the maximum is 200."
           format: "int32"
         page_token:
           type: "string"
@@ -15850,7 +16889,7 @@ components:
       properties:
         id:
           type: "string"
-          description: "Assigned by ORQ. Supply an existing id to edit that alert in place."
+          description: "Assigned by ORQ. Omit it when creating a budget or an alert. On update, supply an existing id to edit that alert in place; an entry without an id is created."
         threshold_percent:
           type: "integer"
           description: "Percentage of the dimension's limit at which the alert fires, 1–100."
@@ -16032,7 +17071,7 @@ components:
       properties:
         id:
           type: "string"
-          description: "Assigned by ORQ. Supply an existing id to edit that alert in place."
+          description: "Assigned by ORQ. Omit it when creating a budget or an alert. On update, supply an existing id to edit that alert in place; an entry without an id is created."
         thresholdPercent:
           type: "integer"
           description: "Percentage of the dimension's limit at which the alert fires, 1–100."
@@ -25358,8 +26397,7 @@ components:
               description: "Retry configuration for the request"
               properties:
                 count:
-                  default: 3
-                  description: "Number of retry attempts (1-5)"
+                  description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                   example: 3
                   maximum: 5
                   minimum: 1
@@ -25430,6 +26468,7 @@ components:
           description: "Used by OpenAI to cache responses for similar requests to optimize your cache hit rates. Replaces the legacy `user` field for prompt caching."
           type: "string"
         reasoning_effort:
+          description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
           enum:
             - "none"
             - "minimal"
@@ -25494,8 +26533,7 @@ components:
           description: "Retry configuration for the request"
           properties:
             count:
-              default: 3
-              description: "Number of retry attempts (1-5)"
+              description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
               example: 3
               maximum: 5
               minimum: 1
@@ -27763,8 +28801,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           examples:
             - 3
           format: "double"
@@ -29009,7 +30046,7 @@ components:
           format: "int64"
           type: "integer"
         max_tool_calls:
-          description: "Maximum number of tool call rounds in the agentic loop."
+          description: "Accepted and echoed for compatibility; it does not limit the server-side loop, which limits.max_iterations bounds. Model Fusion rejects requests that set it (400 invalid_model_fusion); the fusion configuration's own max_tool_calls bounds its inner loop. It is forwarded to OpenAI-compatible providers, where it caps built-in tool calls."
           format: "int64"
           type: "integer"
         memory:
@@ -29889,8 +30926,7 @@ components:
               description: "Retry configuration for the request"
               properties:
                 count:
-                  default: 3
-                  description: "Number of retry attempts (1-5)"
+                  description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                   example: 3
                   maximum: 5
                   minimum: 1
@@ -30210,8 +31246,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           examples:
             - 3
           format: "double"
@@ -30343,7 +31378,7 @@ components:
           description: "Optional metadata for the request. This metadata will be stored in the trace and can be used for filtering."
           type: "object"
         model:
-          description: "The model to use for image generation. One of `openai/dall-e-2`, `openai/dall-e-3`, or `openai/gpt-image-1`."
+          description: "The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models#image-models) for the available image models."
           type: "string"
         moderation:
           description: "Control the content-moderation level for images generated by `gpt-image-1`. Must be either `low` or `auto`."
@@ -30529,8 +31564,7 @@ components:
               description: "Retry configuration for the request"
               properties:
                 count:
-                  default: 3
-                  description: "Number of retry attempts (1-5)"
+                  description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                   example: 3
                   maximum: 5
                   minimum: 1
@@ -30945,8 +31979,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           examples:
             - 3
           format: "double"
@@ -31256,8 +32289,7 @@ components:
               description: "Retry configuration for the request"
               properties:
                 count:
-                  default: 3
-                  description: "Number of retry attempts (1-5)"
+                  description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                   example: 3
                   maximum: 5
                   minimum: 1
@@ -31566,8 +32598,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           examples:
             - 3
           format: "double"
@@ -32523,8 +33554,7 @@ components:
               description: "Retry configuration for the request"
               properties:
                 count:
-                  default: 3
-                  description: "Number of retry attempts (1-5)"
+                  description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                   example: 3
                   maximum: 5
                   minimum: 1
@@ -32908,8 +33938,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           examples:
             - 3
           format: "double"
@@ -33586,8 +34615,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           example: 3
           format: "double"
           maximum: 5
@@ -33944,8 +34972,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           example: 3
           format: "double"
           maximum: 5
@@ -34346,8 +35373,7 @@ components:
       additionalProperties: false
       properties:
         count:
-          default: 3
-          description: "Number of retry attempts (1-5)"
+          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
           example: 3
           format: "double"
           maximum: 5
@@ -40024,7 +41050,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M97EE8GJM72CZEX263R88QVW"
+                                default: "01M987TE3EP7VEX750XRQE7ZYV"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -41668,7 +42694,7 @@ paths:
                                 - "high"
                                 - "xhigh"
                                 - "max"
-                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                             verbosity:
                               type: "string"
                               description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -42027,7 +43053,7 @@ paths:
                                   - "high"
                                   - "xhigh"
                                   - "max"
-                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                               verbosity:
                                 type: "string"
                                 description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -42850,7 +43876,7 @@ paths:
                               - "high"
                               - "xhigh"
                               - "max"
-                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                           verbosity:
                             type: "string"
                             description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -43206,7 +44232,7 @@ paths:
                                         - "high"
                                         - "xhigh"
                                         - "max"
-                                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                                     verbosity:
                                       type: "string"
                                       description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -43951,7 +44977,7 @@ paths:
                                     - "high"
                                     - "xhigh"
                                     - "max"
-                                  description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                  description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                                 verbosity:
                                   type: "string"
                                   description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -44307,7 +45333,7 @@ paths:
                                               - "high"
                                               - "xhigh"
                                               - "max"
-                                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                                           verbosity:
                                             type: "string"
                                             description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -45220,7 +46246,7 @@ paths:
                               - "high"
                               - "xhigh"
                               - "max"
-                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                           verbosity:
                             type: "string"
                             description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -45576,7 +46602,7 @@ paths:
                                         - "high"
                                         - "xhigh"
                                         - "max"
-                                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                                     verbosity:
                                       type: "string"
                                       description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -46020,7 +47046,7 @@ paths:
                                 - "high"
                                 - "xhigh"
                                 - "max"
-                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                             verbosity:
                               type: "string"
                               description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -46379,7 +47405,7 @@ paths:
                                   - "high"
                                   - "xhigh"
                                   - "max"
-                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                               verbosity:
                                 type: "string"
                                 description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -47204,7 +48230,7 @@ paths:
                               - "high"
                               - "xhigh"
                               - "max"
-                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                           verbosity:
                             type: "string"
                             description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -47560,7 +48586,7 @@ paths:
                                         - "high"
                                         - "xhigh"
                                         - "max"
-                                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                                     verbosity:
                                       type: "string"
                                       description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -48322,7 +49348,7 @@ paths:
                                 - "high"
                                 - "xhigh"
                                 - "max"
-                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                             verbosity:
                               type: "string"
                               description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -48681,7 +49707,7 @@ paths:
                                   - "high"
                                   - "xhigh"
                                   - "max"
-                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                               verbosity:
                                 type: "string"
                                 description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -49562,7 +50588,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M97EE8JJZGY9J87Z55CW6EKS"
+                                          default: "01M987TE56BJ7FW86HHJ3Q175S"
                                         name:
                                           type: "string"
                                         description:
@@ -49975,7 +51001,7 @@ paths:
                                 - "high"
                                 - "xhigh"
                                 - "max"
-                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                             verbosity:
                               type: "string"
                               description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -50334,7 +51360,7 @@ paths:
                                   - "high"
                                   - "xhigh"
                                   - "max"
-                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                               verbosity:
                                 type: "string"
                                 description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -51215,7 +52241,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M97EE8JX8WZ3AMPBJHE3Q0VR"
+                                          default: "01M987TE5K729DCJ1SY93HMHR1"
                                         name:
                                           type: "string"
                                         description:
@@ -52384,7 +53410,7 @@ paths:
                                 - "high"
                                 - "xhigh"
                                 - "max"
-                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                              description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                             verbosity:
                               type: "string"
                               description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -53389,7 +54415,7 @@ paths:
                         - "high"
                         - "xhigh"
                         - "max"
-                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                     verbosity:
                       type: "string"
                       description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -54254,7 +55280,7 @@ paths:
                           - "high"
                           - "xhigh"
                           - "max"
-                        description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                        description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                       verbosity:
                         type: "string"
                         description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -55414,7 +56440,7 @@ paths:
                           - "high"
                           - "xhigh"
                           - "max"
-                        description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                        description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                       verbosity:
                         type: "string"
                         description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -56403,7 +57429,7 @@ paths:
                         - "high"
                         - "xhigh"
                         - "max"
-                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                     verbosity:
                       type: "string"
                       description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -57306,7 +58332,7 @@ paths:
                           - "high"
                           - "xhigh"
                           - "max"
-                        description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                        description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                       verbosity:
                         type: "string"
                         description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -58521,7 +59547,7 @@ paths:
                                     - "high"
                                     - "xhigh"
                                     - "max"
-                                  description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                                  description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                                 verbosity:
                                   type: "string"
                                   description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -59682,7 +60708,7 @@ paths:
                               - "high"
                               - "xhigh"
                               - "max"
-                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                            description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                           verbosity:
                             type: "string"
                             description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -60301,7 +61327,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M97EE8KWKQJ1EZ1H6QR6A6VT"
+                              default: "tool_01M987TE6GKRWDMP3G1VF6CN8N"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -60402,7 +61428,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M97EE8KWHXEFV5BB5JQ0AQJS"
+                              default: "tool_01M987TE6G2VMDF2TPA7D1B56N"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -60505,7 +61531,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M97EE8M2MGSKF1TP9S8JHD7B"
+                              default: "tool_01M987TE6G02C2FZJN8WARXC9F"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -60665,7 +61691,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M97EE8M25DFKK3HCGQY7R961"
+                              default: "tool_01M987TE6HN8P64SB3PDMHSXTB"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61169,7 +62195,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M5SG7K7M6419D6TJ28"
+                        default: "tool_01M987TE6KXEHJTA5077BDXPNM"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61270,7 +62296,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M5AB25GBN1VH3HWTQX"
+                        default: "tool_01M987TE6MGC1959EG194MXZF6"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61373,7 +62399,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M6BSPJPD7731ENXPCR"
+                        default: "tool_01M987TE6M9QDNC16JQPSB4SAE"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61533,7 +62559,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M6V5C1A3CTKTPTK20W"
+                        default: "tool_01M987TE6N417N1MN4XM89DJV3"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62054,7 +63080,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M8N8Q7P0V7Q6KYANPZ"
+                        default: "tool_01M987TE6P1Q0RXAEBA33DTSSY"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62155,7 +63181,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M8WACQFZTKYK051T68"
+                        default: "tool_01M987TE6PCEJTA8AWJEZHTWRT"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62258,7 +63284,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M96Y6X7VG70D9VZQXH"
+                        default: "tool_01M987TE6PGYYP58QVCN8Y93KV"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62418,7 +63444,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8M9SKD38SSWYMECEQTF"
+                        default: "tool_01M987TE6QGATB7XMZV1J85W4C"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62587,7 +63613,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8MDCBN60VSH3DKPR7BV"
+                        default: "tool_01M987TE6T8S6Z8Y6T1A47HWSP"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62688,7 +63714,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8MDM2AK114K95T6CVNN"
+                        default: "tool_01M987TE6TKZZZXY77EQAJNR2K"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62791,7 +63817,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8MDANV4M9REF7XPSGNH"
+                        default: "tool_01M987TE6TVHJ72BHJTCS1XW6R"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62951,7 +63977,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M97EE8MEH6A4SQ6R6QYVXA4R"
+                        default: "tool_01M987TE6VGJSFQV2YAF2A2JDS"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63663,7 +64689,7 @@ paths:
                         - "high"
                         - "xhigh"
                         - "max"
-                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently supported values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.\n\n- `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool calls are supported for all reasoning values in gpt-5.1.\n- All models before `gpt-5.1` default to `medium` reasoning effort, and do not support `none`.\n- The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.\n- `xhigh` is currently only supported for `gpt-5.1-codex-max`.\n\nAny of \"none\", \"instant\", \"minimal\", \"low\", \"medium\", \"high\", \"xhigh\", \"max\"."
+                      description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `instant`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `instant` is Inception-specific, `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                     verbosity:
                       type: "string"
                       description: "Adjusts response verbosity. Lower levels yield shorter answers."
@@ -76425,6 +77451,767 @@ paths:
       x-cli-help-section: "Observability"
       security:
         - ApiKey: []
+  /v2/traces/insights:
+    get:
+      tags:
+        - "Insights"
+      summary: "List insights"
+      operationId: "InsightList"
+      parameters:
+        - name: "limit"
+          in: "query"
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "starting_after"
+          in: "query"
+          description: "Cursor for forward pagination. Set to the id of the last item from the\n previous page. Cannot be combined with ending_before."
+          schema:
+            type: "string"
+        - name: "ending_before"
+          in: "query"
+          description: "Cursor for backward pagination. Set to the id of the first item from the\n previous page. Cannot be combined with starting_after."
+          schema:
+            type: "string"
+        - name: "query"
+          in: "query"
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListInsightsResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "list"
+      x-cli-group: "insights"
+      x-cli-name: "list"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-cli-list-fields:
+        - "insight_id"
+        - "config.display_name"
+        - "config.enabled"
+        - "created_at"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.list({ limit: 20 });\n"
+      security:
+        - ApiKey: []
+    post:
+      tags:
+        - "Insights"
+      summary: "Create an insight"
+      operationId: "InsightCreate"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightConfig"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateInsightResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "create"
+      x-cli-group: "insights"
+      x-cli-name: "create"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.create({ displayName: 'Support bot weekly', enabled: true, schedule: { cron: '0 6 * * 1' }, models: { chat: [{ id: 'openai/gpt-4.1-mini' }], embeddings: [{ id: 'openai/text-embedding-3-small' }], decisionModels: [{ id: 'openai/gpt-4.1-mini' }] } });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}:
+    get:
+      tags:
+        - "Insights"
+      summary: "Retrieve an insight"
+      operationId: "InsightGet"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetInsightResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "get"
+      x-cli-group: "insights"
+      x-cli-name: "get"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.get({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V' });\n"
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - "Insights"
+      summary: "Delete an insight"
+      description: "Permanently deletes the insight with its schedule, runs, clusters, quality measurements and artifacts. Fails while a run is active; cancel it first. Derived analytics rows expire by retention."
+      operationId: "InsightDelete"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteInsightResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "delete"
+      x-cli-group: "insights"
+      x-cli-name: "delete"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.delete({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V' });\n"
+      security:
+        - ApiKey: []
+    patch:
+      tags:
+        - "Insights"
+      summary: "Update an insight"
+      operationId: "InsightUpdate"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "update_mask"
+          in: "query"
+          schema:
+            type: "string"
+            format: "field-mask"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightConfig"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateInsightResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "update"
+      x-cli-group: "insights"
+      x-cli-name: "update"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.update({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', updateMask: 'enabled', insightConfig: { enabled: false } });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs:
+    get:
+      tags:
+        - "Insights"
+      summary: "List insight runs"
+      operationId: "InsightRunList"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "status"
+          in: "query"
+          schema:
+            $ref: "#/components/schemas/InsightRunStatus"
+        - name: "limit"
+          in: "query"
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "starting_after"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "ending_before"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "query"
+          in: "query"
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListRunsResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "listRuns"
+      x-cli-group: "insights"
+      x-cli-name: "list-runs"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-cli-list-fields:
+        - "run_id"
+        - "status"
+        - "stage"
+        - "trigger"
+        - "created_at"
+        - "completed_at"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listRuns({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', limit: 20 });\n"
+      security:
+        - ApiKey: []
+    post:
+      tags:
+        - "Insights"
+      summary: "Start an insight run"
+      operationId: "InsightRunCreate"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunAnalysisRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunAnalysisResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "runAnalysis"
+      x-cli-group: "insights"
+      x-cli-name: "run"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.runAnalysis({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runAnalysisRequest: {} });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}:
+    get:
+      tags:
+        - "Insights"
+      summary: "Retrieve an insight run"
+      operationId: "InsightRunGet"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetRunResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "getRun"
+      x-cli-group: "insights"
+      x-cli-name: "get-run"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n"
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - "Insights"
+      summary: "Delete an insight run"
+      operationId: "InsightRunDelete"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteRunResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "deleteRun"
+      x-cli-group: "insights"
+      x-cli-name: "delete-run"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.deleteRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}/artifacts:
+    get:
+      tags:
+        - "Insights"
+      summary: "Retrieve insight run artifacts"
+      operationId: "InsightRunArtifactsGet"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetRunArtifactsResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "getRunArtifacts"
+      x-cli-group: "insights"
+      x-cli-name: "get-run-artifacts"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getRunArtifacts({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}/clusters:
+    get:
+      tags:
+        - "Insights"
+      summary: "List insight run clusters"
+      operationId: "InsightClusterList"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "dimension"
+          in: "query"
+          description: "UNSPECIFIED returns all dimensions."
+          schema:
+            $ref: "#/components/schemas/InsightDimension"
+        - name: "level"
+          in: "query"
+          description: "UNSPECIFIED returns both base and meta clusters."
+          schema:
+            $ref: "#/components/schemas/InsightClusterLevel"
+        - name: "limit"
+          in: "query"
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "starting_after"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "ending_before"
+          in: "query"
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListClustersResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "listClusters"
+      x-cli-group: "insights"
+      x-cli-name: "list-clusters"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-cli-list-fields:
+        - "cluster_id"
+        - "name"
+        - "dimension"
+        - "level"
+        - "item_count"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listClusters({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K' });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}/clusters/{cluster_id}:
+    get:
+      tags:
+        - "Insights"
+      summary: "Retrieve an insight run cluster"
+      operationId: "InsightClusterGet"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "cluster_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetClusterResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "getCluster"
+      x-cli-group: "insights"
+      x-cli-name: "get-cluster"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.getCluster({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', clusterId: '01HZXW4M5N6P7Q8R9S0T1V2W3X' });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}/clusters/{cluster_id}/conversations:
+    get:
+      tags:
+        - "Insights"
+      summary: "List conversations in a cluster"
+      operationId: "InsightClusterConversationList"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "cluster_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "limit"
+          in: "query"
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "starting_after"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "ending_before"
+          in: "query"
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListClusterConversationsResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "listClusterConversations"
+      x-cli-group: "insights"
+      x-cli-name: "list-cluster-conversations"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-cli-list-fields:
+        - "conversation_id"
+        - "passed"
+        - "failure_mode"
+        - "trace_ids"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.listClusterConversations({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', clusterId: '01HZXW4M5N6P7Q8R9S0T1V2W3X', limit: 20 });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}:cancel:
+    post:
+      tags:
+        - "Insights"
+      summary: "Cancel an insight run"
+      operationId: "InsightRunCancel"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CancelRunRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CancelRunResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "cancelRun"
+      x-cli-group: "insights"
+      x-cli-name: "cancel-run"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.cancelRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', cancelRunRequest: {} });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights/{insight_id}/runs/{run_id}:reEvaluate:
+    post:
+      tags:
+        - "Insights"
+      summary: "Re-evaluate an insight run"
+      operationId: "InsightRunReEvaluate"
+      parameters:
+        - name: "insight_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "run_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReEvaluateRunRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReEvaluateRunResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "reEvaluateRun"
+      x-cli-group: "insights"
+      x-cli-name: "re-evaluate-run"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-4.1-mini', judgeVersion: 'v2' } });\n"
+      security:
+        - ApiKey: []
+  /v2/traces/insights:previewCandidates:
+    post:
+      tags:
+        - "Insights"
+      summary: "Preview insight candidate traces"
+      operationId: "InsightCandidatesPreview"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreviewInsightCandidatesRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreviewInsightCandidatesResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "insights"
+      x-speakeasy-name-override: "previewCandidates"
+      x-cli-group: "insights"
+      x-cli-name: "preview-candidates"
+      x-cli-beta: true
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "typescript"
+          label: "Node.js"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.previewCandidates({ window: '604800s', maxTraces: 100 });\n"
+      security:
+        - ApiKey: []
   /v3/logs/aggregate:
     post:
       tags:
@@ -77420,6 +79207,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SearchTracesResponse"
+        "400":
+          description: "A request field is invalid: `from` is not before `to`, `limit` is outside 1-200, `sort` is not `end_time` descending, a filter names an unknown field, uses an operator the field does not support, or exceeds the filter limits, or a string field exceeds its length limit."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
           content:
@@ -77627,12 +79420,13 @@ paths:
       parameters:
         - name: "trace_id"
           in: "path"
-          description: "Optional: queue items predating trace_id capture only have the span."
+          description: "The ID of the trace that contains the span."
           required: true
           schema:
             type: "string"
         - name: "span_id"
           in: "path"
+          description: "The ID of the span within the trace."
           required: true
           schema:
             type: "string"
@@ -87179,7 +88973,7 @@ paths:
           source: "curl --get 'https://my.orq.ai/v2/notifiers' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'project_id=proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V' \\\n  --data-urlencode 'limit=25'\n"
         - lang: "python"
           label: "Python - List notifiers"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.notifiers.list(\n    project_id=\"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n    limit=25,\n)\n\nfor notifier in page.data:\n    print(notifier._id, notifier.display_name)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.notifiers.list(\n    project_id=\"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n    limit=25,\n)\n\nfor notifier in page.data:\n    print(notifier.id, notifier.display_name)\n"
         - lang: "typescript"
           label: "Node.js - List notifiers"
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.notifiers.list({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  limit: 25,\n});\n\nfor (const notifier of page.data) {\n  console.log(notifier.id, notifier.displayName);\n}\n"
@@ -87221,7 +89015,7 @@ paths:
           source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/notifiers' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"project_id\": \"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n    \"display_name\": \"Production alerts\",\n    \"type\": \"NOTIFIER_TYPE_EMAIL\",\n    \"emails\": [\"ops@example.com\", \"alerts@example.com\"],\n    \"metadata\": {\"environment\": \"production\"}\n  }'\n"
         - lang: "python"
           label: "Python - Create email notifier"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.notifiers.create(\n    request={\n        \"project_id\": \"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n        \"display_name\": \"Production alerts\",\n        \"type\": \"NOTIFIER_TYPE_EMAIL\",\n        \"emails\": [\"ops@example.com\", \"alerts@example.com\"],\n        \"metadata\": {\"environment\": \"production\"},\n    }\n)\n\nprint(result.notifier._id)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.notifiers.create(\n    request={\n        \"project_id\": \"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n        \"display_name\": \"Production alerts\",\n        \"type\": \"NOTIFIER_TYPE_EMAIL\",\n        \"emails\": [\"ops@example.com\", \"alerts@example.com\"],\n        \"metadata\": {\"environment\": \"production\"},\n    }\n)\n\nprint(result.notifier.id)\n"
         - lang: "typescript"
           label: "Node.js - Create email notifier"
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.notifiers.create({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  displayName: 'Production alerts',\n  type: 'NOTIFIER_TYPE_EMAIL',\n  emails: ['ops@example.com', 'alerts@example.com'],\n  metadata: { environment: 'production' },\n});\n\nconsole.log(result.notifier.id);\n"
@@ -96057,8 +97851,7 @@ paths:
                       description: "Retry configuration for the request"
                       properties:
                         count:
-                          default: 3
-                          description: "Number of retry attempts (1-5)"
+                          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                           example: 3
                           maximum: 5
                           minimum: 1
@@ -96129,6 +97922,7 @@ paths:
                   description: "Used by OpenAI to cache responses for similar requests to optimize your cache hit rates. Replaces the legacy `user` field for prompt caching."
                   type: "string"
                 reasoning_effort:
+                  description: "Constrains effort on reasoning for [reasoning models](https://platform.openai.com/docs/guides/reasoning). Accepted values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`; the levels a model accepts depend on the model. `minimal` is OpenAI-specific, and `none` turns reasoning off on OpenAI gpt-5 models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response."
                   enum:
                     - "none"
                     - "minimal"
@@ -96193,8 +97987,7 @@ paths:
                   description: "Retry configuration for the request"
                   properties:
                     count:
-                      default: 3
-                      description: "Number of retry attempts (1-5)"
+                      description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                       example: 3
                       maximum: 5
                       minimum: 1
@@ -98409,8 +100202,7 @@ paths:
                       description: "Retry configuration for the request"
                       properties:
                         count:
-                          default: 3
-                          description: "Number of retry attempts (1-5)"
+                          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                           example: 3
                           maximum: 5
                           minimum: 1
@@ -98622,7 +100414,7 @@ paths:
                   description: "Optional metadata for the request. This metadata will be stored in the trace and can be used for filtering."
                   type: "object"
                 model:
-                  description: "The model to use for image generation. One of `openai/dall-e-2`, `openai/dall-e-3`, or `openai/gpt-image-1`."
+                  description: "The model to use for image generation. See [Supported Models](https://docs.orq.ai/ai-gateway/supported-models#image-models) for the available image models."
                   type: "string"
                 moderation:
                   description: "Control the content-moderation level for images generated by `gpt-image-1`. Must be either `low` or `auto`."
@@ -98808,8 +100600,7 @@ paths:
                       description: "Retry configuration for the request"
                       properties:
                         count:
-                          default: 3
-                          description: "Number of retry attempts (1-5)"
+                          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                           example: 3
                           maximum: 5
                           minimum: 1
@@ -99268,8 +101059,7 @@ paths:
                       description: "Retry configuration for the request"
                       properties:
                         count:
-                          default: 3
-                          description: "Number of retry attempts (1-5)"
+                          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                           example: 3
                           maximum: 5
                           minimum: 1
@@ -100213,8 +102003,7 @@ paths:
                       description: "Retry configuration for the request"
                       properties:
                         count:
-                          default: 3
-                          description: "Number of retry attempts (1-5)"
+                          description: "Number of retry attempts (1-5). A retry object without count sends 0; omit retry to use the gateway default of two."
                           example: 3
                           maximum: 5
                           minimum: 1
@@ -101010,7 +102799,7 @@ paths:
                   format: "int64"
                   type: "integer"
                 max_tool_calls:
-                  description: "Maximum number of tool call rounds in the agentic loop."
+                  description: "Accepted and echoed for compatibility; it does not limit the server-side loop, which limits.max_iterations bounds. Model Fusion rejects requests that set it (400 invalid_model_fusion); the fusion configuration's own max_tool_calls bounds its inner loop. It is forwarded to OpenAI-compatible providers, where it caps built-in tool calls."
                   format: "int64"
                   type: "integer"
                 memory:
@@ -102790,6 +104579,8 @@ tags:
     description: "Run an evaluator against a conversation and its result"
   - description: "API keys authenticate programmatic access to the workspace. They expose opaque tokens, per-domain access grants, and budget and rate-limit constraints."
     name: "API keys"
+  - name: "Insights"
+    description: "Analyze a project's conversations on a schedule or on demand, then read the resulting runs, clusters, quality measurements and recommended actions."
   - name: "Logs"
     description: "OpenTelemetry log query API. Search, filter, aggregate, and facet log records ingested via OTLP."
   - name: "Reporting"
