@@ -6,7 +6,13 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type TraceSort = {
+  /**
+   * Field to sort by. The operation states which fields it accepts.
+   */
   field?: string | undefined;
+  /**
+   * Sort direction. The operation states which values it accepts.
+   */
   order?: string | undefined;
 };
 

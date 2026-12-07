@@ -22,7 +22,7 @@ import {
  */
 export type BudgetAlertRestResponse = {
   /**
-   * Assigned by ORQ. Supply an existing id to edit that alert in place.
+   * Assigned by ORQ. Omit it when creating a budget or an alert. On update, supply an existing id to edit that alert in place; an entry without an id is created.
    */
   id?: string | undefined;
   /**

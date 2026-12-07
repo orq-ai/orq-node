@@ -25,6 +25,7 @@ import { FileSystems } from "./filesystems.lazy.js";
 import { GuardrailRules } from "./guardrailrules.lazy.js";
 import { Hub } from "./hub.lazy.js";
 import { Identities } from "./identities.lazy.js";
+import { Insights } from "./insights.lazy.js";
 import { Knowledge } from "./knowledge.lazy.js";
 import { Live } from "./live.lazy.js";
 import { Logs } from "./logs.lazy.js";
@@ -130,6 +131,11 @@ export class Orq extends ClientSDK {
   private _feedback?: Feedback;
   get feedback(): Feedback {
     return (this._feedback ??= new Feedback(this._options));
+  }
+
+  private _insights?: Insights;
+  get insights(): Insights {
+    return (this._insights ??= new Insights(this._options));
   }
 
   private _logs?: Logs;

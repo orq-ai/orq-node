@@ -19,10 +19,19 @@ import {
 export type SearchTracesRequest = {
   from: Date;
   to: Date;
+  /**
+   * Filters applied to the search. Up to 20 filters.
+   */
   filters?: Array<TraceFilter> | undefined;
   filterOperator?: string | undefined;
   query?: string | undefined;
+  /**
+   * Sort order. Only end_time descending is supported.
+   */
   sort?: Array<TraceSort> | undefined;
+  /**
+   * Maximum number of traces to return. Defaults to 100; the maximum is 200.
+   */
   limit?: number | undefined;
   pageToken?: string | undefined;
 };
@@ -35,7 +44,7 @@ export type SearchTracesRequest$Outbound = {
   filter_operator?: string | undefined;
   query?: string | undefined;
   sort?: Array<TraceSort$Outbound> | undefined;
-  limit?: number | undefined;
+  limit: number;
   page_token?: string | undefined;
 };
 
@@ -52,7 +61,7 @@ export const SearchTracesRequest$outboundSchema: z.ZodType<
     filterOperator: z.string().optional(),
     query: z.string().optional(),
     sort: z.array(TraceSort$outboundSchema).optional(),
-    limit: z.number().int().optional(),
+    limit: z.number().int().default(100),
     pageToken: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {

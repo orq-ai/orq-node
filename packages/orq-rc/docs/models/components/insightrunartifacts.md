@@ -1,0 +1,23 @@
+# InsightRunArtifacts
+
+## Example Usage
+
+```typescript
+import { InsightRunArtifacts } from "@orq-ai/node/models/components";
+
+let value: InsightRunArtifacts = {};
+```
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `runId`                                                                                       | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `failureTaxonomy`                                                                             | [components.InsightFailureTaxonomy](../../models/components/insightfailuretaxonomy.md)        | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `actionPlan`                                                                                  | [components.InsightActionPlan](../../models/components/insightactionplan.md)                  | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `summaryStats`                                                                                | [components.InsightSummaryStats](../../models/components/insightsummarystats.md)              | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `createdAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `updatedAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `quadrant`                                                                                    | [components.InsightQuadrantAnalysis](../../models/components/insightquadrantanalysis.md)      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `clusterSignals`                                                                              | [components.InsightClusterSignals](../../models/components/insightclustersignals.md)[]        | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `labelDistributions`                                                                          | [components.InsightLabelDistribution](../../models/components/insightlabeldistribution.md)[]  | :heavy_minus_sign:                                                                            | N/A                                                                                           |

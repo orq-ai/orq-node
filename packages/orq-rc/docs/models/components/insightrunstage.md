@@ -1,0 +1,15 @@
+# InsightRunStage
+
+## Example Usage
+
+```typescript
+import { InsightRunStage } from "@orq-ai/node/models/components";
+
+let value: InsightRunStage = "INSIGHT_RUN_STAGE_FETCH";
+```
+
+## Values
+
+```typescript
+"INSIGHT_RUN_STAGE_QUEUED" | "INSIGHT_RUN_STAGE_FETCH" | "INSIGHT_RUN_STAGE_SUMMARIZE" | "INSIGHT_RUN_STAGE_DIMENSIONS" | "INSIGHT_RUN_STAGE_EMBED" | "INSIGHT_RUN_STAGE_CLUSTER" | "INSIGHT_RUN_STAGE_ANNOTATE" | "INSIGHT_RUN_STAGE_TAXONOMY" | "INSIGHT_RUN_STAGE_QUADRANT" | "INSIGHT_RUN_STAGE_ACTION_PLAN" | "INSIGHT_RUN_STAGE_COMPLETED"
+```

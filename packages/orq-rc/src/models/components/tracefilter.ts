@@ -8,8 +8,14 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type TraceFilter = {
+  /**
+   * Field name, up to 128 characters of letters, digits, and _ . : - .
+   */
   field?: string | undefined;
   op?: string | undefined;
+  /**
+   * Values to compare against. Up to 100 entries of up to 4096 characters each.
+   */
   values?: Array<string> | undefined;
 };
 

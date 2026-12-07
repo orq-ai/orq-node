@@ -25,6 +25,7 @@ import { FileSystems } from "./filesystems.js";
 import { GuardrailRules } from "./guardrailrules.js";
 import { Hub } from "./hub.js";
 import { Identities } from "./identities.js";
+import { Insights } from "./insights.js";
 import { Knowledge } from "./knowledge.js";
 import { Live } from "./live.js";
 import { Logs } from "./logs.js";
@@ -130,6 +131,11 @@ export class Orq extends ClientSDK {
   private _feedback?: Feedback;
   get feedback(): Feedback {
     return (this._feedback ??= new Feedback(this._options));
+  }
+
+  private _insights?: Insights;
+  get insights(): Insights {
+    return (this._insights ??= new Insights(this._options));
   }
 
   private _logs?: Logs;

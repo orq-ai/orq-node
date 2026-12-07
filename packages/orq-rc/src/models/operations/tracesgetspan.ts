@@ -8,9 +8,12 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type TracesGetSpanRequest = {
   /**
-   * Optional: queue items predating trace_id capture only have the span.
+   * The ID of the trace that contains the span.
    */
   traceId: string;
+  /**
+   * The ID of the span within the trace.
+   */
   spanId: string;
   /**
    * Spans every project the caller belongs to instead of the active one.

@@ -468,6 +468,25 @@ run();
 * [delete](docs/sdks/identities/README.md#delete) - Delete an identity
 * [update](docs/sdks/identities/README.md#update) - Update an identity
 
+### [Insights](docs/sdks/insights/README.md)
+
+* [list](docs/sdks/insights/README.md#list) - List insights
+* [create](docs/sdks/insights/README.md#create) - Create an insight
+* [get](docs/sdks/insights/README.md#get) - Retrieve an insight
+* [delete](docs/sdks/insights/README.md#delete) - Delete an insight
+* [update](docs/sdks/insights/README.md#update) - Update an insight
+* [listRuns](docs/sdks/insights/README.md#listruns) - List insight runs
+* [runAnalysis](docs/sdks/insights/README.md#runanalysis) - Start an insight run
+* [getRun](docs/sdks/insights/README.md#getrun) - Retrieve an insight run
+* [deleteRun](docs/sdks/insights/README.md#deleterun) - Delete an insight run
+* [getRunArtifacts](docs/sdks/insights/README.md#getrunartifacts) - Retrieve insight run artifacts
+* [listClusters](docs/sdks/insights/README.md#listclusters) - List insight run clusters
+* [getCluster](docs/sdks/insights/README.md#getcluster) - Retrieve an insight run cluster
+* [listClusterConversations](docs/sdks/insights/README.md#listclusterconversations) - List conversations in a cluster
+* [cancelRun](docs/sdks/insights/README.md#cancelrun) - Cancel an insight run
+* [reEvaluateRun](docs/sdks/insights/README.md#reevaluaterun) - Re-evaluate an insight run
+* [previewCandidates](docs/sdks/insights/README.md#previewcandidates) - Preview insight candidate traces
+
 ### [Knowledge](docs/sdks/knowledge/README.md)
 
 * [list](docs/sdks/knowledge/README.md#list) - List all knowledge bases
@@ -1038,6 +1057,22 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`identitiesList`](docs/sdks/identities/README.md#list) - List identities
 - [`identitiesRetrieve`](docs/sdks/identities/README.md#retrieve) - Retrieve an identity
 - [`identitiesUpdate`](docs/sdks/identities/README.md#update) - Update an identity
+- [`insightsCancelRun`](docs/sdks/insights/README.md#cancelrun) - Cancel an insight run
+- [`insightsCreate`](docs/sdks/insights/README.md#create) - Create an insight
+- [`insightsDelete`](docs/sdks/insights/README.md#delete) - Delete an insight
+- [`insightsDeleteRun`](docs/sdks/insights/README.md#deleterun) - Delete an insight run
+- [`insightsGet`](docs/sdks/insights/README.md#get) - Retrieve an insight
+- [`insightsGetCluster`](docs/sdks/insights/README.md#getcluster) - Retrieve an insight run cluster
+- [`insightsGetRun`](docs/sdks/insights/README.md#getrun) - Retrieve an insight run
+- [`insightsGetRunArtifacts`](docs/sdks/insights/README.md#getrunartifacts) - Retrieve insight run artifacts
+- [`insightsList`](docs/sdks/insights/README.md#list) - List insights
+- [`insightsListClusterConversations`](docs/sdks/insights/README.md#listclusterconversations) - List conversations in a cluster
+- [`insightsListClusters`](docs/sdks/insights/README.md#listclusters) - List insight run clusters
+- [`insightsListRuns`](docs/sdks/insights/README.md#listruns) - List insight runs
+- [`insightsPreviewCandidates`](docs/sdks/insights/README.md#previewcandidates) - Preview insight candidate traces
+- [`insightsReEvaluateRun`](docs/sdks/insights/README.md#reevaluaterun) - Re-evaluate an insight run
+- [`insightsRunAnalysis`](docs/sdks/insights/README.md#runanalysis) - Start an insight run
+- [`insightsUpdate`](docs/sdks/insights/README.md#update) - Update an insight
 - [`knowledgeCreate`](docs/sdks/knowledge/README.md#create) - Create a knowledge base
 - [`knowledgeCreateChunks`](docs/sdks/knowledge/README.md#createchunks) - Create chunks for a datasource
 - [`knowledgeCreateDatasource`](docs/sdks/knowledge/README.md#createdatasource) - Create a new datasource
@@ -1709,124 +1744,124 @@ run();
 
 
 **Inherit from [`OrqError`](./src/models/errors/orqerror.ts)**:
-* [`ErrorResponse`](./src/models/errors/errorresponse.ts): Applicable to 304 of 414 methods.*
-* [`APIErrorResponse`](./src/models/errors/apierrorresponse.ts): Applicable to 11 of 414 methods.*
-* [`HonoApiError`](./src/models/errors/honoapierror.ts): Applicable to 5 of 414 methods.*
-* [`PostV2FeedbackResponseBody`](./src/models/errors/postv2feedbackresponsebody.ts): Bad Request. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CompactResponseResponseBody`](./src/models/errors/compactresponseresponsebody.ts): Model is required or request is invalid. Status code `400`. Applicable to 1 of 414 methods.*
-* [`RetrieveResponseResponseBody`](./src/models/errors/retrieveresponseresponsebody.ts): Invalid include value. Status code `400`. Applicable to 1 of 414 methods.*
-* [`ListResponseInputItemsResponseBody`](./src/models/errors/listresponseinputitemsresponsebody.ts): Invalid limit, order, after or include value. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateAgentScheduleResponseBody`](./src/models/errors/createagentscheduleresponsebody.ts): Invalid schedule type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 414 methods.*
-* [`UpdateAgentScheduleResponseBody`](./src/models/errors/updateagentscheduleresponsebody.ts): Invalid type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 414 methods.*
-* [`TriggerAgentScheduleResponseBody`](./src/models/errors/triggeragentscheduleresponsebody.ts): Schedule is inactive. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateAnthropicMessageResponseBody`](./src/models/errors/createanthropicmessageresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CountAnthropicMessageTokensResponseBody`](./src/models/errors/countanthropicmessagetokensresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 414 methods.*
-* [`ListAnthropicModelsResponseBody`](./src/models/errors/listanthropicmodelsresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 414 methods.*
-* [`RetrieveAnthropicModelResponseBody`](./src/models/errors/retrieveanthropicmodelresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 414 methods.*
-* [`ListBatchesResponseBody`](./src/models/errors/listbatchesresponsebody.ts): Invalid limit, conflicting cursors, or an unknown status or endpoint filter. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateBatchResponseBody`](./src/models/errors/createbatchresponsebody.ts): Invalid body, unsupported endpoint, completion window other than 24h, or an input file that is missing the batch purpose. Status code `400`. Applicable to 1 of 414 methods.*
-* [`RetrieveBatchResponseBody`](./src/models/errors/retrievebatchresponsebody.ts): The batch id is missing from the path. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CancelBatchResponseBody`](./src/models/errors/cancelbatchresponsebody.ts): The batch id is missing from the path. Status code `400`. Applicable to 1 of 414 methods.*
-* [`DownloadBatchResultsResponseBody`](./src/models/errors/downloadbatchresultsresponsebody.ts): The batch id is missing, or `file` is neither output nor errors. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionResponseBody`](./src/models/errors/createlivesessionresponsebody.ts): Invalid session configuration, SDP offer, transport, or model. Status code `400`. Applicable to 1 of 414 methods.*
-* [`SearchWebResponseBody`](./src/models/errors/searchwebresponsebody.ts): Invalid request, unusable workspace integration, or a blocking guardrail. Check the request fields and workspace integration settings. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateModerationResponseBody`](./src/models/errors/createmoderationresponsebody.ts): Returns validation error. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyResponseBody`](./src/models/errors/createclassifyresponsebody.ts): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsResponseBody`](./src/models/errors/createdecisionsresponsebody.ts): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 414 methods.*
-* [`CompactResponseResponsesResponseBody`](./src/models/errors/compactresponseresponsesresponsebody.ts): Unauthorized. Status code `401`. Applicable to 1 of 414 methods.*
-* [`DeleteResponseResponseBody`](./src/models/errors/deleteresponseresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`RetrieveResponseResponsesResponseBody`](./src/models/errors/retrieveresponseresponsesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`ListResponseInputItemsResponsesResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateAnthropicMessageAnthropicResponseBody`](./src/models/errors/createanthropicmessageanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CountAnthropicMessageTokensAnthropicResponseBody`](./src/models/errors/countanthropicmessagetokensanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`ListAnthropicModelsAnthropicResponseBody`](./src/models/errors/listanthropicmodelsanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`RetrieveAnthropicModelAnthropicResponseBody`](./src/models/errors/retrieveanthropicmodelanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`ListBatchesBatchesResponseBody`](./src/models/errors/listbatchesbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateBatchBatchesResponseBody`](./src/models/errors/createbatchbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`RetrieveBatchBatchesResponseBody`](./src/models/errors/retrievebatchbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CancelBatchBatchesResponseBody`](./src/models/errors/cancelbatchbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`DownloadBatchResultsBatchesResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponseBody`](./src/models/errors/createlivesessionliveresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponseBody`](./src/models/errors/searchwebwebsearchresponsebody.ts): Missing or invalid API key. Send a valid API key in the Authorization header. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateEmbeddingResponseBody`](./src/models/errors/createembeddingresponsebody.ts): Authentication required. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponseBody`](./src/models/errors/createclassifyrouterclassifyresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponseResponseBody`](./src/models/errors/createlivesessionliveresponseresponsebody.ts): Credits or a matching spending limit cannot cover the session. Status code `402`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponseResponseBody`](./src/models/errors/searchwebwebsearchresponseresponsebody.ts): Managed search requires a positive platform credit balance. Add credits before retrying. BYOK does not require platform credits. Status code `402`. Applicable to 1 of 414 methods.*
-* [`DeleteResponseResponsesResponseBody`](./src/models/errors/deleteresponseresponsesresponsebody.ts): The API key lacks permission to delete responses. Status code `403`. Applicable to 1 of 414 methods.*
-* [`RetrieveResponseResponsesResponseResponseBody`](./src/models/errors/retrieveresponseresponsesresponseresponsebody.ts): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 414 methods.*
-* [`ListResponseInputItemsResponsesResponseResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponseresponsebody.ts): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponse403ResponseBody`](./src/models/errors/createlivesessionliveresponse403responsebody.ts): The API key lacks realtime.execute or cannot access the model. Status code `403`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse403ResponseBody`](./src/models/errors/searchwebwebsearchresponse403responsebody.ts): The API key lacks websearch.execute permission. Status code `403`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponseResponseBody`](./src/models/errors/createclassifyrouterclassifyresponseresponsebody.ts): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponseResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponseresponsebody.ts): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 414 methods.*
-* [`DeleteAgentResponseBody`](./src/models/errors/deleteagentresponsebody.ts): Agent not found. The specified agent key does not exist in the workspace or has already been deleted. Status code `404`. Applicable to 1 of 414 methods.*
-* [`RetrieveAgentRequestResponseBody`](./src/models/errors/retrieveagentrequestresponsebody.ts): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to access it. Status code `404`. Applicable to 1 of 414 methods.*
-* [`UpdateAgentResponseBody`](./src/models/errors/updateagentresponsebody.ts): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to modify it. Status code `404`. Applicable to 1 of 414 methods.*
-* [`StreamRunAgentResponseBody`](./src/models/errors/streamrunagentresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`StreamAgentResponseBody`](./src/models/errors/streamagentresponsebody.ts): Agent not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`UpdatePromptResponseBody`](./src/models/errors/updatepromptresponsebody.ts): Prompt not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`DeletePromptResponseBody`](./src/models/errors/deletepromptresponsebody.ts): Prompt not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`GetPromptVersionResponseBody`](./src/models/errors/getpromptversionresponsebody.ts): Not Found - The prompt or prompt version does not exist. Status code `404`. Applicable to 1 of 414 methods.*
-* [`UpdateToolResponseBody`](./src/models/errors/updatetoolresponsebody.ts): Tool not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`GetV2ToolsToolIdVersionsResponseBody`](./src/models/errors/getv2toolstoolidversionsresponsebody.ts): Tool not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`GetV2ToolsToolIdVersionsVersionIdResponseBody`](./src/models/errors/getv2toolstoolidversionsversionidresponsebody.ts): Tool or version not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`GetEvalsResponseBody`](./src/models/errors/getevalsresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 414 methods.*
-* [`CreateEvalResponseBody`](./src/models/errors/createevalresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 414 methods.*
-* [`GetEvalResponseBody`](./src/models/errors/getevalresponsebody.ts): No evaluator with this id exists in the authenticated workspace, or the request carries no workspace. Status code `404`. Applicable to 1 of 414 methods.*
-* [`DeleteEvalResponseBody`](./src/models/errors/deleteevalresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 414 methods.*
-* [`UpdateEvalResponseBody`](./src/models/errors/updateevalresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 414 methods.*
-* [`PostV2FeedbackFeedbackResponseBody`](./src/models/errors/postv2feedbackfeedbackresponsebody.ts): Workspace, trace, or feedback property was not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`PostV2FeedbackRemoveResponseBody`](./src/models/errors/postv2feedbackremoveresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 414 methods.*
-* [`RetrieveModelResponseBody`](./src/models/errors/retrievemodelresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`DeleteResponseResponsesResponseResponseBody`](./src/models/errors/deleteresponseresponsesresponseresponsebody.ts): Response not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`RetrieveResponseResponsesResponse404ResponseBody`](./src/models/errors/retrieveresponseresponsesresponse404responsebody.ts): Response not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`ListResponseInputItemsResponsesResponse404ResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponse404responsebody.ts): Response not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`CreateAgentScheduleSchedulesResponseBody`](./src/models/errors/createagentscheduleschedulesresponsebody.ts): Agent (or agent version, when agent_tag is set) not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`DeleteAgentScheduleResponseBody`](./src/models/errors/deleteagentscheduleresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 414 methods.*
-* [`RetrieveAgentScheduleResponseBody`](./src/models/errors/retrieveagentscheduleresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 414 methods.*
-* [`UpdateAgentScheduleSchedulesResponseBody`](./src/models/errors/updateagentscheduleschedulesresponsebody.ts): Schedule or agent version not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`TriggerAgentScheduleSchedulesResponseBody`](./src/models/errors/triggeragentscheduleschedulesresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 414 methods.*
-* [`RetrieveAnthropicModelAnthropicResponseResponseBody`](./src/models/errors/retrieveanthropicmodelanthropicresponseresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 414 methods.*
-* [`CreateBatchBatchesResponseResponseBody`](./src/models/errors/createbatchbatchesresponseresponsebody.ts): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 414 methods.*
-* [`RetrieveBatchBatchesResponseResponseBody`](./src/models/errors/retrievebatchbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 414 methods.*
-* [`CancelBatchBatchesResponseResponseBody`](./src/models/errors/cancelbatchbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 414 methods.*
-* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponse404ResponseBody`](./src/models/errors/createlivesessionliveresponse404responsebody.ts): The requested model does not exist. Status code `404`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponse408ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse408responsebody.ts): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponse408ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse408responsebody.ts): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 414 methods.*
-* [`DeleteAgentAgentsResponseBody`](./src/models/errors/deleteagentagentsresponsebody.ts): Agent has active deployments or runs in progress. Status code `409`. Applicable to 1 of 414 methods.*
-* [`DeleteEvalEvalsResponseBody`](./src/models/errors/deleteevalevalsresponsebody.ts): The evaluator is still referenced as an evaluator or guardrail by one or more deployments. Status code `409`. Applicable to 1 of 414 methods.*
-* [`DownloadBatchResultsBatchesResponse409ResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponse409responsebody.ts): The batch has not reached a terminal status yet (`invalid_request`), or it has no result file (`output_unavailable` for a missing error or output file). Status code `409`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse415ResponseBody`](./src/models/errors/searchwebwebsearchresponse415responsebody.ts): Unsupported or missing Content-Type. Send application/json; an optional charset parameter is accepted. Status code `415`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse422ResponseBody`](./src/models/errors/searchwebwebsearchresponse422responsebody.ts): A configured guardrail evaluator could not complete its evaluation. Status code `422`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponse422ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse422responsebody.ts): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponse422ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse422responsebody.ts): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 414 methods.*
-* [`CreateTranscriptionResponseBody`](./src/models/errors/createtranscriptionresponsebody.ts): Returns validation error. Status code `422`. Applicable to 1 of 414 methods.*
-* [`CreateTranslationResponseBody`](./src/models/errors/createtranslationresponsebody.ts): Returns validation error. Status code `422`. Applicable to 1 of 414 methods.*
-* [`CreateAnthropicMessageAnthropicResponseResponseBody`](./src/models/errors/createanthropicmessageanthropicresponseresponsebody.ts): Rate limit reached. Status code `429`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponse429ResponseBody`](./src/models/errors/createlivesessionliveresponse429responsebody.ts): A rate limit or budget was reached. Status code `429`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse429ResponseBody`](./src/models/errors/searchwebwebsearchresponse429responsebody.ts): A workspace or provider rate limit, or a matching budget, was reached. Wait before retrying or raise the budget. Status code `429`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponse429ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse429responsebody.ts): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponse429ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse429responsebody.ts): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 414 methods.*
-* [`KnowledgeApiError`](./src/models/errors/knowledgeapierror.ts): An error has occured. Status code `500`. Applicable to 1 of 414 methods.*
-* [`ListBatchesBatchesResponseResponseBody`](./src/models/errors/listbatchesbatchesresponseresponsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`CreateBatchBatchesResponse500ResponseBody`](./src/models/errors/createbatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`RetrieveBatchBatchesResponse500ResponseBody`](./src/models/errors/retrievebatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`CancelBatchBatchesResponse500ResponseBody`](./src/models/errors/cancelbatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`DownloadBatchResultsBatchesResponse500ResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse500ResponseBody`](./src/models/errors/searchwebwebsearchresponse500responsebody.ts): Unexpected gateway error. Include the trace ID, if available, when reporting the failure. Status code `500`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponse500ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse500responsebody.ts): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponse500ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse500responsebody.ts): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 414 methods.*
-* [`CompactResponseResponsesResponseResponseBody`](./src/models/errors/compactresponseresponsesresponseresponsebody.ts): Failed to compact conversation. Status code `502`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponse502ResponseBody`](./src/models/errors/createlivesessionliveresponse502responsebody.ts): OpenAI could not create the session or the gateway could not connect to its usage events. Status code `502`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse502ResponseBody`](./src/models/errors/searchwebwebsearchresponse502responsebody.ts): The search provider, PII detector, or guardrail service failed. Invalid upstream credentials can also produce this response. Status code `502`. Applicable to 1 of 414 methods.*
-* [`CreateClassifyRouterClassifyResponse502ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse502responsebody.ts): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 414 methods.*
-* [`CreateDecisionsRouterDecisionsResponse502ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse502responsebody.ts): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 414 methods.*
-* [`CreateAnthropicMessageAnthropicResponse503ResponseBody`](./src/models/errors/createanthropicmessageanthropicresponse503responsebody.ts): The upstream provider is overloaded. Status code `503`. Applicable to 1 of 414 methods.*
-* [`CreateLiveSessionLiveResponse503ResponseBody`](./src/models/errors/createlivesessionliveresponse503responsebody.ts): Realtime usage accounting is unavailable. Status code `503`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse503ResponseBody`](./src/models/errors/searchwebwebsearchresponse503responsebody.ts): The gateway could not load workspace integrations. Retry when the credential store is available. Status code `503`. Applicable to 1 of 414 methods.*
-* [`SearchWebWebsearchResponse504ResponseBody`](./src/models/errors/searchwebwebsearchresponse504responsebody.ts): The provider request timed out or was cancelled. Status code `504`. Applicable to 1 of 414 methods.*
+* [`ErrorResponse`](./src/models/errors/errorresponse.ts): Applicable to 320 of 430 methods.*
+* [`APIErrorResponse`](./src/models/errors/apierrorresponse.ts): Applicable to 11 of 430 methods.*
+* [`HonoApiError`](./src/models/errors/honoapierror.ts): Applicable to 5 of 430 methods.*
+* [`PostV2FeedbackResponseBody`](./src/models/errors/postv2feedbackresponsebody.ts): Bad Request. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CompactResponseResponseBody`](./src/models/errors/compactresponseresponsebody.ts): Model is required or request is invalid. Status code `400`. Applicable to 1 of 430 methods.*
+* [`RetrieveResponseResponseBody`](./src/models/errors/retrieveresponseresponsebody.ts): Invalid include value. Status code `400`. Applicable to 1 of 430 methods.*
+* [`ListResponseInputItemsResponseBody`](./src/models/errors/listresponseinputitemsresponsebody.ts): Invalid limit, order, after or include value. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateAgentScheduleResponseBody`](./src/models/errors/createagentscheduleresponsebody.ts): Invalid schedule type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 430 methods.*
+* [`UpdateAgentScheduleResponseBody`](./src/models/errors/updateagentscheduleresponsebody.ts): Invalid type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 430 methods.*
+* [`TriggerAgentScheduleResponseBody`](./src/models/errors/triggeragentscheduleresponsebody.ts): Schedule is inactive. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateAnthropicMessageResponseBody`](./src/models/errors/createanthropicmessageresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CountAnthropicMessageTokensResponseBody`](./src/models/errors/countanthropicmessagetokensresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 430 methods.*
+* [`ListAnthropicModelsResponseBody`](./src/models/errors/listanthropicmodelsresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 430 methods.*
+* [`RetrieveAnthropicModelResponseBody`](./src/models/errors/retrieveanthropicmodelresponsebody.ts): The request is malformed or uses a field the model rejects. Status code `400`. Applicable to 1 of 430 methods.*
+* [`ListBatchesResponseBody`](./src/models/errors/listbatchesresponsebody.ts): Invalid limit, conflicting cursors, or an unknown status or endpoint filter. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateBatchResponseBody`](./src/models/errors/createbatchresponsebody.ts): Invalid body, unsupported endpoint, completion window other than 24h, or an input file that is missing the batch purpose. Status code `400`. Applicable to 1 of 430 methods.*
+* [`RetrieveBatchResponseBody`](./src/models/errors/retrievebatchresponsebody.ts): The batch id is missing from the path. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CancelBatchResponseBody`](./src/models/errors/cancelbatchresponsebody.ts): The batch id is missing from the path. Status code `400`. Applicable to 1 of 430 methods.*
+* [`DownloadBatchResultsResponseBody`](./src/models/errors/downloadbatchresultsresponsebody.ts): The batch id is missing, or `file` is neither output nor errors. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionResponseBody`](./src/models/errors/createlivesessionresponsebody.ts): Invalid session configuration, SDP offer, transport, or model. Status code `400`. Applicable to 1 of 430 methods.*
+* [`SearchWebResponseBody`](./src/models/errors/searchwebresponsebody.ts): Invalid request, unusable workspace integration, or a blocking guardrail. Check the request fields and workspace integration settings. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateModerationResponseBody`](./src/models/errors/createmoderationresponsebody.ts): Returns validation error. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyResponseBody`](./src/models/errors/createclassifyresponsebody.ts): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsResponseBody`](./src/models/errors/createdecisionsresponsebody.ts): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CompactResponseResponsesResponseBody`](./src/models/errors/compactresponseresponsesresponsebody.ts): Unauthorized. Status code `401`. Applicable to 1 of 430 methods.*
+* [`DeleteResponseResponseBody`](./src/models/errors/deleteresponseresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`RetrieveResponseResponsesResponseBody`](./src/models/errors/retrieveresponseresponsesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`ListResponseInputItemsResponsesResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateAnthropicMessageAnthropicResponseBody`](./src/models/errors/createanthropicmessageanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CountAnthropicMessageTokensAnthropicResponseBody`](./src/models/errors/countanthropicmessagetokensanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`ListAnthropicModelsAnthropicResponseBody`](./src/models/errors/listanthropicmodelsanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`RetrieveAnthropicModelAnthropicResponseBody`](./src/models/errors/retrieveanthropicmodelanthropicresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`ListBatchesBatchesResponseBody`](./src/models/errors/listbatchesbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateBatchBatchesResponseBody`](./src/models/errors/createbatchbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`RetrieveBatchBatchesResponseBody`](./src/models/errors/retrievebatchbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CancelBatchBatchesResponseBody`](./src/models/errors/cancelbatchbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`DownloadBatchResultsBatchesResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponseBody`](./src/models/errors/createlivesessionliveresponsebody.ts): Missing or invalid API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponseBody`](./src/models/errors/searchwebwebsearchresponsebody.ts): Missing or invalid API key. Send a valid API key in the Authorization header. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateEmbeddingResponseBody`](./src/models/errors/createembeddingresponsebody.ts): Authentication required. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponseBody`](./src/models/errors/createclassifyrouterclassifyresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponseResponseBody`](./src/models/errors/createlivesessionliveresponseresponsebody.ts): Credits or a matching spending limit cannot cover the session. Status code `402`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponseResponseBody`](./src/models/errors/searchwebwebsearchresponseresponsebody.ts): Managed search requires a positive platform credit balance. Add credits before retrying. BYOK does not require platform credits. Status code `402`. Applicable to 1 of 430 methods.*
+* [`DeleteResponseResponsesResponseBody`](./src/models/errors/deleteresponseresponsesresponsebody.ts): The API key lacks permission to delete responses. Status code `403`. Applicable to 1 of 430 methods.*
+* [`RetrieveResponseResponsesResponseResponseBody`](./src/models/errors/retrieveresponseresponsesresponseresponsebody.ts): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 430 methods.*
+* [`ListResponseInputItemsResponsesResponseResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponseresponsebody.ts): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponse403ResponseBody`](./src/models/errors/createlivesessionliveresponse403responsebody.ts): The API key lacks realtime.execute or cannot access the model. Status code `403`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse403ResponseBody`](./src/models/errors/searchwebwebsearchresponse403responsebody.ts): The API key lacks websearch.execute permission. Status code `403`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponseResponseBody`](./src/models/errors/createclassifyrouterclassifyresponseresponsebody.ts): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponseResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponseresponsebody.ts): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 430 methods.*
+* [`DeleteAgentResponseBody`](./src/models/errors/deleteagentresponsebody.ts): Agent not found. The specified agent key does not exist in the workspace or has already been deleted. Status code `404`. Applicable to 1 of 430 methods.*
+* [`RetrieveAgentRequestResponseBody`](./src/models/errors/retrieveagentrequestresponsebody.ts): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to access it. Status code `404`. Applicable to 1 of 430 methods.*
+* [`UpdateAgentResponseBody`](./src/models/errors/updateagentresponsebody.ts): Agent not found. The specified agent key does not exist in the workspace or you do not have permission to modify it. Status code `404`. Applicable to 1 of 430 methods.*
+* [`StreamRunAgentResponseBody`](./src/models/errors/streamrunagentresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`StreamAgentResponseBody`](./src/models/errors/streamagentresponsebody.ts): Agent not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`UpdatePromptResponseBody`](./src/models/errors/updatepromptresponsebody.ts): Prompt not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`DeletePromptResponseBody`](./src/models/errors/deletepromptresponsebody.ts): Prompt not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`GetPromptVersionResponseBody`](./src/models/errors/getpromptversionresponsebody.ts): Not Found - The prompt or prompt version does not exist. Status code `404`. Applicable to 1 of 430 methods.*
+* [`UpdateToolResponseBody`](./src/models/errors/updatetoolresponsebody.ts): Tool not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`GetV2ToolsToolIdVersionsResponseBody`](./src/models/errors/getv2toolstoolidversionsresponsebody.ts): Tool not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`GetV2ToolsToolIdVersionsVersionIdResponseBody`](./src/models/errors/getv2toolstoolidversionsversionidresponsebody.ts): Tool or version not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`GetEvalsResponseBody`](./src/models/errors/getevalsresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateEvalResponseBody`](./src/models/errors/createevalresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 430 methods.*
+* [`GetEvalResponseBody`](./src/models/errors/getevalresponsebody.ts): No evaluator with this id exists in the authenticated workspace, or the request carries no workspace. Status code `404`. Applicable to 1 of 430 methods.*
+* [`DeleteEvalResponseBody`](./src/models/errors/deleteevalresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 430 methods.*
+* [`UpdateEvalResponseBody`](./src/models/errors/updateevalresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 430 methods.*
+* [`PostV2FeedbackFeedbackResponseBody`](./src/models/errors/postv2feedbackfeedbackresponsebody.ts): Workspace, trace, or feedback property was not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`PostV2FeedbackRemoveResponseBody`](./src/models/errors/postv2feedbackremoveresponsebody.ts): Workspace ID is not found on the request. Status code `404`. Applicable to 1 of 430 methods.*
+* [`RetrieveModelResponseBody`](./src/models/errors/retrievemodelresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`DeleteResponseResponsesResponseResponseBody`](./src/models/errors/deleteresponseresponsesresponseresponsebody.ts): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`RetrieveResponseResponsesResponse404ResponseBody`](./src/models/errors/retrieveresponseresponsesresponse404responsebody.ts): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`ListResponseInputItemsResponsesResponse404ResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponse404responsebody.ts): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateAgentScheduleSchedulesResponseBody`](./src/models/errors/createagentscheduleschedulesresponsebody.ts): Agent (or agent version, when agent_tag is set) not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`DeleteAgentScheduleResponseBody`](./src/models/errors/deleteagentscheduleresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 430 methods.*
+* [`RetrieveAgentScheduleResponseBody`](./src/models/errors/retrieveagentscheduleresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 430 methods.*
+* [`UpdateAgentScheduleSchedulesResponseBody`](./src/models/errors/updateagentscheduleschedulesresponsebody.ts): Schedule or agent version not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`TriggerAgentScheduleSchedulesResponseBody`](./src/models/errors/triggeragentscheduleschedulesresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 430 methods.*
+* [`RetrieveAnthropicModelAnthropicResponseResponseBody`](./src/models/errors/retrieveanthropicmodelanthropicresponseresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateBatchBatchesResponseResponseBody`](./src/models/errors/createbatchbatchesresponseresponsebody.ts): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 430 methods.*
+* [`RetrieveBatchBatchesResponseResponseBody`](./src/models/errors/retrievebatchbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CancelBatchBatchesResponseResponseBody`](./src/models/errors/cancelbatchbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 430 methods.*
+* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponse404ResponseBody`](./src/models/errors/createlivesessionliveresponse404responsebody.ts): The requested model does not exist. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponse408ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse408responsebody.ts): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponse408ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse408responsebody.ts): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 430 methods.*
+* [`DeleteAgentAgentsResponseBody`](./src/models/errors/deleteagentagentsresponsebody.ts): Agent has active deployments or runs in progress. Status code `409`. Applicable to 1 of 430 methods.*
+* [`DeleteEvalEvalsResponseBody`](./src/models/errors/deleteevalevalsresponsebody.ts): The evaluator is still referenced as an evaluator or guardrail by one or more deployments. Status code `409`. Applicable to 1 of 430 methods.*
+* [`DownloadBatchResultsBatchesResponse409ResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponse409responsebody.ts): The batch has not reached a terminal status yet (`invalid_request`), or it has no result file (`output_unavailable` for a missing error or output file). Status code `409`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse415ResponseBody`](./src/models/errors/searchwebwebsearchresponse415responsebody.ts): Unsupported or missing Content-Type. Send application/json; an optional charset parameter is accepted. Status code `415`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse422ResponseBody`](./src/models/errors/searchwebwebsearchresponse422responsebody.ts): A configured guardrail evaluator could not complete its evaluation. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponse422ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse422responsebody.ts): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponse422ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse422responsebody.ts): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateTranscriptionResponseBody`](./src/models/errors/createtranscriptionresponsebody.ts): Returns validation error. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateTranslationResponseBody`](./src/models/errors/createtranslationresponsebody.ts): Returns validation error. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateAnthropicMessageAnthropicResponseResponseBody`](./src/models/errors/createanthropicmessageanthropicresponseresponsebody.ts): Rate limit reached. Status code `429`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponse429ResponseBody`](./src/models/errors/createlivesessionliveresponse429responsebody.ts): A rate limit or budget was reached. Status code `429`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse429ResponseBody`](./src/models/errors/searchwebwebsearchresponse429responsebody.ts): A workspace or provider rate limit, or a matching budget, was reached. Wait before retrying or raise the budget. Status code `429`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponse429ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse429responsebody.ts): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponse429ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse429responsebody.ts): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 430 methods.*
+* [`KnowledgeApiError`](./src/models/errors/knowledgeapierror.ts): An error has occured. Status code `500`. Applicable to 1 of 430 methods.*
+* [`ListBatchesBatchesResponseResponseBody`](./src/models/errors/listbatchesbatchesresponseresponsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`CreateBatchBatchesResponse500ResponseBody`](./src/models/errors/createbatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`RetrieveBatchBatchesResponse500ResponseBody`](./src/models/errors/retrievebatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`CancelBatchBatchesResponse500ResponseBody`](./src/models/errors/cancelbatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`DownloadBatchResultsBatchesResponse500ResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse500ResponseBody`](./src/models/errors/searchwebwebsearchresponse500responsebody.ts): Unexpected gateway error. Include the trace ID, if available, when reporting the failure. Status code `500`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponse500ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse500responsebody.ts): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponse500ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse500responsebody.ts): An internal model-resolution error occurred. Status code `500`. Applicable to 1 of 430 methods.*
+* [`CompactResponseResponsesResponseResponseBody`](./src/models/errors/compactresponseresponsesresponseresponsebody.ts): Failed to compact conversation. Status code `502`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponse502ResponseBody`](./src/models/errors/createlivesessionliveresponse502responsebody.ts): OpenAI could not create the session or the gateway could not connect to its usage events. Status code `502`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse502ResponseBody`](./src/models/errors/searchwebwebsearchresponse502responsebody.ts): The search provider, PII detector, or guardrail service failed. Invalid upstream credentials can also produce this response. Status code `502`. Applicable to 1 of 430 methods.*
+* [`CreateClassifyRouterClassifyResponse502ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse502responsebody.ts): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 430 methods.*
+* [`CreateDecisionsRouterDecisionsResponse502ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse502responsebody.ts): The upstream provider failed or returned an invalid classification response. Status code `502`. Applicable to 1 of 430 methods.*
+* [`CreateAnthropicMessageAnthropicResponse503ResponseBody`](./src/models/errors/createanthropicmessageanthropicresponse503responsebody.ts): The upstream provider is overloaded. Status code `503`. Applicable to 1 of 430 methods.*
+* [`CreateLiveSessionLiveResponse503ResponseBody`](./src/models/errors/createlivesessionliveresponse503responsebody.ts): Realtime usage accounting is unavailable. Status code `503`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse503ResponseBody`](./src/models/errors/searchwebwebsearchresponse503responsebody.ts): The gateway could not load workspace integrations. Retry when the credential store is available. Status code `503`. Applicable to 1 of 430 methods.*
+* [`SearchWebWebsearchResponse504ResponseBody`](./src/models/errors/searchwebwebsearchresponse504responsebody.ts): The provider request timed out or was cancelled. Status code `504`. Applicable to 1 of 430 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>
