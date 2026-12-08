@@ -1302,6 +1302,9 @@ components:
             - "block"
             - "passthrough"
           description: "Behaviour when detection fails."
+        redact_tool_calls:
+          type: "boolean"
+          description: "When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."
       required:
         - "id"
       additionalProperties: false
@@ -2591,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9asrfbnj5ansq75a6pxyzan"
+              default: "reasoning_01m9azmsbfghvz0g905sxdrh6g"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -11076,6 +11079,9 @@ components:
         limit:
           type: "integer"
           format: "int32"
+        system_wide:
+          type: "boolean"
+          description: "Staff-only. Lists facet values across all workspaces without a single-tenant workspace filter."
     ListTelemetryFacetValuesResponse:
       type: "object"
       properties:
@@ -11087,6 +11093,10 @@ components:
             $ref: "#/components/schemas/TraceFacetValue"
         has_more:
           type: "boolean"
+        workspace_keys:
+          type: "object"
+          additionalProperties:
+            type: "string"
     QueryTelemetryRequest:
       type: "object"
       properties:
@@ -11152,6 +11162,12 @@ components:
         oql:
           type: "string"
           description: "OQL trace selection (`fetch traces | ...`), compiled to filters like the OQL trace query. Only for source `TRACES` with trace aggregate metrics; cannot be combined with `filters` or `query`."
+        system_wide:
+          type: "boolean"
+          description: "Staff-only. Queries telemetry across all workspaces without a single-tenant workspace filter."
+        cumulative:
+          type: "boolean"
+          description: "When true on a timeseries query, returns running cumulative values within [from, to) instead of per-bucket values."
     QueryTelemetryResponse:
       type: "object"
       properties:
@@ -11227,6 +11243,10 @@ components:
           type: "string"
         currency:
           type: "string"
+        workspace_keys:
+          type: "object"
+          additionalProperties:
+            type: "string"
     TelemetryMetricCapability:
       type: "object"
       properties:
@@ -11262,6 +11282,8 @@ components:
           type: "array"
           items:
             $ref: "#/components/schemas/TelemetryDimensionSetCapability"
+        supports_cumulative:
+          type: "boolean"
     TelemetryQueryMode:
       type: "string"
       enum:
@@ -19674,6 +19696,9 @@ components:
             - "widget-tool-duration-p50"
           type: "string"
           description: "Known preset used to create the monitor. Empty when built from scratch."
+        system_wide:
+          type: "boolean"
+          description: "Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id."
     CreateMonitorResponse:
       required:
         - "monitor"
@@ -19804,6 +19829,9 @@ components:
         updated_by_id:
           type: "string"
           description: "User ID that last updated the monitor."
+        system_wide:
+          type: "boolean"
+          description: "Staff-only. When true, the monitor spans all workspaces and has no workspace or project scope. Immutable after creation."
     MonitorWidget:
       required:
         - "widget_id"
@@ -19929,7 +19957,10 @@ components:
           type: "array"
           items:
             $ref: "#/components/schemas/MonitorWidgetCompute"
-          description: "Extra computes for breakdown widgets, rendered as columns after the\n primary `metric`/`operation`, which drives sorting. They share the\n query's source, grouping, and filters."
+          description: "Extra computes for breakdown widgets (up to 5, rendered as columns after\n the primary compute) or ungrouped timeseries widgets (up to 4, rendered as\n additional series). They share the query's source, grouping, and filters."
+        cumulative:
+          type: "boolean"
+          description: "When true on a timeseries widget, renders running cumulative values within the selected time window."
     MonitorWidgetDisplay:
       type: "object"
       properties:
@@ -20005,7 +20036,6 @@ components:
     MonitorWidgetCompute:
       required:
         - "metric"
-        - "operation"
       type: "object"
       properties:
         metric:
@@ -20013,7 +20043,7 @@ components:
           description: "Source-owned metric identifier."
         operation:
           type: "string"
-          description: "Source-owned aggregation operation advertised by telemetry capabilities."
+          description: "Source-owned aggregation operation advertised by telemetry capabilities.\n May be omitted for `genai.*` metrics, which default to their canonical op."
     NotifierType:
       type: "string"
       enum:
@@ -20619,6 +20649,9 @@ components:
           type: "object"
           additionalProperties:
             $ref: "#/components/schemas/SignalsCheck"
+        redact_tool_calls:
+          type: "boolean"
+          description: "pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."
     RoutingRuleCacheConfig:
       required:
         - "ttl"
@@ -22322,6 +22355,8 @@ components:
             type: "number"
             format: "double"
           description: "Per-entity-type confidence cutoff in [0, 1]. Every key must also appear in\n `entities`."
+        redact_tool_calls:
+          type: "boolean"
       description: "PiiRedactionConfig mirrors the workspace-default PII redaction plugin\n configuration. Every field is optional; the gateway applies its own\n defaults for unset fields.\n\n The stored value is validated on write using the same rules the gateway\n applies to live requests. Without that, an invalid workspace default\n would 400 every gateway call for the workspace, since the default plugin\n is injected into each request and validated there."
     APIError:
       additionalProperties: false
@@ -23044,6 +23079,8 @@ components:
     FallbackConfig:
       additionalProperties: false
       properties:
+        integration_id:
+          type: "string"
         model:
           type: "string"
       required:
@@ -23136,6 +23173,8 @@ components:
     LoadBalancerModelConfig:
       additionalProperties: false
       properties:
+        integration_id:
+          type: "string"
         model:
           type: "string"
         weight:
@@ -33315,6 +33354,9 @@ components:
             - "block"
             - "passthrough"
           type: "string"
+        redact_tool_calls:
+          description: "pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."
+          type: "boolean"
         regions:
           description: "pii_redaction only. Region codes selecting whole regions of coverage (e.g. nl, gb). Every entity type those regions cover is redacted, alongside the base catalog. [\"all\"] cannot be combined with other region codes, and leaving both this and entities empty also runs every region, so selecting nothing is the widest request rather than the narrowest. Combines with entities: the two selections are unioned."
           items:
@@ -41063,7 +41105,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9ASRFAQEWKCKQGVV9TTENJE"
+                                default: "01M9AZMSAW0JJ7J92S04W2JVHK"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50601,7 +50643,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9ASRFCWTR5HTCZDP0WFB56Y"
+                                          default: "01M9AZMSC8KVSKCZ4M16T9T3F0"
                                         name:
                                           type: "string"
                                         description:
@@ -52254,7 +52296,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9ASRFDBN9VAAD6G314C6BAZ"
+                                          default: "01M9AZMSCF5ZX564RNNS70G3T8"
                                         name:
                                           type: "string"
                                         description:
@@ -61340,7 +61382,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M9ASRFEEYA8WZD97HS17TY70"
+                              default: "tool_01M9AZMSD4751KTAHKHJEHBS0J"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61441,7 +61483,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M9ASRFEEC59EQW05HDE0JZVR"
+                              default: "tool_01M9AZMSD47QZ9W0A5AFHV9RXE"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61544,7 +61586,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M9ASRFEFK3QY5V5AMNNN78JM"
+                              default: "tool_01M9AZMSD5DE54H547FRWT2X1X"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -61704,7 +61746,7 @@ paths:
                           properties:
                             _id:
                               type: "string"
-                              default: "tool_01M9ASRFEF7AZPTH0282HWX004"
+                              default: "tool_01M9AZMSD5FM6QMV9G2YS5P5CF"
                             path:
                               type: "string"
                               description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62208,7 +62250,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEJK6WJJXZMFGBW51YT"
+                        default: "tool_01M9AZMSD7ZXCRBCNHGPSG4V5S"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62309,7 +62351,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEKN1XVR31Z5WY84SN1"
+                        default: "tool_01M9AZMSD77VW46DZB06N55WGP"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62412,7 +62454,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEKZ6S6C91KJBAH9AEB"
+                        default: "tool_01M9AZMSD7D0YR2P6MEPBJ93SQ"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -62572,7 +62614,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEMD7SJJYZ3E1W9WQD7"
+                        default: "tool_01M9AZMSD7AWKHCDNFGMW7RSYC"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63093,7 +63135,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFENQM1PRDNFMDQW0W4Q"
+                        default: "tool_01M9AZMSD859H440Q0RH717GYH"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63194,7 +63236,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEPWB46SZHD3HQHRE7J"
+                        default: "tool_01M9AZMSD8VX62S2CK7WPTF23F"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63297,7 +63339,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEPXWWD3ENDRN2TZTYW"
+                        default: "tool_01M9AZMSD9PCJ9T283GD8XFFD5"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63457,7 +63499,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEQDK0MVMZH7P3MXX98"
+                        default: "tool_01M9AZMSDBHCW7NA87ZR3R4928"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63626,7 +63668,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFETWVMR04W83G1NJD45"
+                        default: "tool_01M9AZMSDD25H1Y17RZ07TE3PN"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63727,7 +63769,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEVX0BKJ8DZVTZCBWS6"
+                        default: "tool_01M9AZMSDEEM823HSC0XYHN28H"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63830,7 +63872,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEVS0KRBYG83587SNFS"
+                        default: "tool_01M9AZMSDE8RDZH8K5YZVPEYH5"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -63990,7 +64032,7 @@ paths:
                     properties:
                       _id:
                         type: "string"
-                        default: "tool_01M9ASRFEW6F9GTE9CDP9PNMEN"
+                        default: "tool_01M9AZMSDENPPHQ5N7SH9K483S"
                       path:
                         type: "string"
                         description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
@@ -78669,6 +78711,11 @@ paths:
           description: "Discovers runtime metrics across the complete workspace, including\n project-attributed and projectless records. Workspace-admin only."
           schema:
             type: "boolean"
+        - name: "system_wide"
+          in: "query"
+          description: "Staff-only. Discovers telemetry capabilities across all workspaces and\n exposes the workspace_id dimension."
+          schema:
+            type: "boolean"
       responses:
         "200":
           description: "OK"
@@ -88708,7 +88755,7 @@ paths:
       tags:
         - "Monitors"
       summary: "List monitors"
-      description: "Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Use `starting_after` or `ending_before` to page."
+      description: "Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Staff callers may pass `system_wide: true` to list system-wide monitors. Use `starting_after` or `ending_before` to page."
       operationId: "MonitorList"
       parameters:
         - name: "limit"
@@ -88742,6 +88789,11 @@ paths:
           description: "Restrict results by scope. Set true for workspace-wide monitors only,\n false for project-scoped monitors only; omit to return both."
           schema:
             type: "boolean"
+        - name: "system_wide"
+          in: "query"
+          description: "Staff-only. Set true to list system-wide monitors only; omit or set false\n to list workspace monitors."
+          schema:
+            type: "boolean"
       responses:
         "200":
           description: "OK"
@@ -88767,7 +88819,7 @@ paths:
       tags:
         - "Monitors"
       summary: "Create a monitor"
-      description: "Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor, which requires admin access."
+      description: "Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor (admin-only); set `system_wide: true` to create a cross-workspace system monitor (staff-only)."
       operationId: "MonitorCreate"
       requestBody:
         content:
