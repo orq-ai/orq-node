@@ -68,6 +68,10 @@ export type PublicPlugin = {
    */
   onFailure?: PublicPluginOnFailure | undefined;
   /**
+   * pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false.
+   */
+  redactToolCalls?: boolean | undefined;
+  /**
    * pii_redaction only. Region codes selecting whole regions of coverage (e.g. nl, gb). Every entity type those regions cover is redacted, alongside the base catalog. ["all"] cannot be combined with other region codes, and leaving both this and entities empty also runs every region, so selecting nothing is the widest request rather than the narrowest. Combines with entities: the two selections are unioned.
    */
   regions?: Array<string> | null | undefined;
@@ -100,6 +104,7 @@ export type PublicPlugin$Outbound = {
   language?: string | undefined;
   mask?: Array<string> | null | undefined;
   on_failure?: string | undefined;
+  redact_tool_calls?: boolean | undefined;
   regions?: Array<string> | null | undefined;
   threshold?: number | undefined;
 };
@@ -117,12 +122,14 @@ export const PublicPlugin$outboundSchema: z.ZodType<
     language: z.string().optional(),
     mask: z.nullable(z.array(PublicPluginMask$outboundSchema)).optional(),
     onFailure: PublicPluginOnFailure$outboundSchema.optional(),
+    redactToolCalls: z.boolean().optional(),
     regions: z.nullable(z.array(z.string())).optional(),
     threshold: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
       entityThresholds: "entity_thresholds",
       onFailure: "on_failure",
+      redactToolCalls: "redact_tool_calls",
     });
   })
 );

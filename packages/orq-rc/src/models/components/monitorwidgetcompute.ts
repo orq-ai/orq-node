@@ -14,8 +14,11 @@ export type MonitorWidgetCompute = {
   metric: string;
   /**
    * Source-owned aggregation operation advertised by telemetry capabilities.
+   *
+   * @remarks
+   *  May be omitted for `genai.*` metrics, which default to their canonical op.
    */
-  operation: string;
+  operation?: string | undefined;
 };
 
 /** @internal */
@@ -26,13 +29,13 @@ export const MonitorWidgetCompute$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     metric: z.string(),
-    operation: z.string(),
+    operation: z.string().optional(),
   })
 );
 /** @internal */
 export type MonitorWidgetCompute$Outbound = {
   metric: string;
-  operation: string;
+  operation?: string | undefined;
 };
 
 /** @internal */
@@ -43,7 +46,7 @@ export const MonitorWidgetCompute$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     metric: z.string(),
-    operation: z.string(),
+    operation: z.string().optional(),
   })
 );
 

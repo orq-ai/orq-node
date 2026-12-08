@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create a monitor
  *
  * @remarks
- * Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor, which requires admin access.
+ * Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor (admin-only); set `system_wide: true` to create a cross-workspace system monitor (staff-only).
  */
 export function monitorsCreate(
   client: OrqCore,

@@ -116,7 +116,7 @@ export class Monitors extends ClientSDK {
    * List monitors
    *
    * @remarks
-   * Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Use `starting_after` or `ending_before` to page.
+   * Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Staff callers may pass `system_wide: true` to list system-wide monitors. Use `starting_after` or `ending_before` to page.
    */
   async list(
     request?: operations.MonitorListRequest | undefined,
@@ -133,7 +133,7 @@ export class Monitors extends ClientSDK {
    * Create a monitor
    *
    * @remarks
-   * Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor, which requires admin access.
+   * Creates a monitor (custom observability dashboard) in the workspace. Set `project_id` to scope the monitor to a project; omit it to create a workspace-wide monitor (admin-only); set `system_wide: true` to create a cross-workspace system monitor (staff-only).
    */
   async create(
     request: components.CreateMonitorRequest,

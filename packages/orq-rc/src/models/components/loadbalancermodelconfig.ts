@@ -3,15 +3,18 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type LoadBalancerModelConfig = {
+  integrationId?: string | undefined;
   model: string;
   weight: number;
 };
 
 /** @internal */
 export type LoadBalancerModelConfig$Outbound = {
+  integration_id?: string | undefined;
   model: string;
   weight: number;
 };
@@ -23,8 +26,13 @@ export const LoadBalancerModelConfig$outboundSchema: z.ZodType<
   LoadBalancerModelConfig
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    integrationId: z.string().optional(),
     model: z.string(),
     weight: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      integrationId: "integration_id",
+    });
   })
 );
 

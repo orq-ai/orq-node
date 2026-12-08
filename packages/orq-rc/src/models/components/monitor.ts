@@ -84,6 +84,10 @@ export type Monitor = {
    * User ID that last updated the monitor.
    */
   updatedById: string;
+  /**
+   * Staff-only. When true, the monitor spans all workspaces and has no workspace or project scope. Immutable after creation.
+   */
+  systemWide?: boolean | undefined;
 };
 
 /** @internal */
@@ -109,6 +113,7 @@ export const Monitor$inboundSchema: z.ZodType<Monitor, z.ZodTypeDef, unknown> =
       ),
       created_by_id: z.string(),
       updated_by_id: z.string(),
+      system_wide: z.boolean().optional(),
     }).transform((v) => {
       return remap$(v, {
         "monitor_id": "monitorId",
@@ -120,6 +125,7 @@ export const Monitor$inboundSchema: z.ZodType<Monitor, z.ZodTypeDef, unknown> =
         "updated_at": "updatedAt",
         "created_by_id": "createdById",
         "updated_by_id": "updatedById",
+        "system_wide": "systemWide",
       });
     })
   );

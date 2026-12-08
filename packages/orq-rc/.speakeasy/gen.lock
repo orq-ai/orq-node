@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: e953f19a-4543-490e-bba2-d73a1538b74b
 management:
-  docChecksum: 6a800b6d4c6d4b01677dae10b181dee7
+  docChecksum: 6e809089be0b921e9411d1ac36345917
   docVersion: "2.0"
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 4.20.0-rc.46
-  configChecksum: d234f57fb179ee464b8d445916d3ab2f
+  releaseVersion: 4.20.0-rc.47
+  configChecksum: eb6d9109b17c69d28a4e2b4d5f6548bd
   repoURL: https://github.com/orq-ai/orq-node.git
   repoSubDirectory: packages/orq-rc
   installationURL: https://github.com/orq-ai/orq-node
   published: true
 persistentEdits:
-  generation_id: 019534a5-ab68-48ab-ab10-5cfcb3b7f366
-  pristine_commit_hash: a06a38e62322db71b5ed0af3087282f98a4310a7
-  pristine_tree_hash: f2de3f2b80d9bbdacb57d45a1cab1aec0842b776
+  generation_id: cdab95c3-848c-45e7-a168-1b7b8d9d01e8
+  pristine_commit_hash: f7d670bd5d581d8020e2fdcf10091f80ec7d8049
+  pristine_tree_hash: 3149da1136936354b4d61a3d18003785cbccb58d
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -1282,8 +1282,8 @@ trackedFiles:
     pristine_git_object: f2d0f781af4efb97355d52946d0878d5be54133a
   docs/models/components/createmonitorrequest.md:
     id: 1ae965c5a349
-    last_write_checksum: sha1:1282aa43ce37ca9beb65ee3f1b69a6aa46becd9d
-    pristine_git_object: b1f119f03711cbd6e9f7b0d43c97d616a959c145
+    last_write_checksum: sha1:8dc6e5fa35e31d1108ea98c3fa52257e1fe0a7cc
+    pristine_git_object: 0aeb4b83777da40435e2b499cf82d8116ec2abb2
   docs/models/components/createmonitorresponse.md:
     id: a1c880724f46
     last_write_checksum: sha1:0a1cf86b96a3706d612304748b4a34fd8d806186
@@ -2010,8 +2010,8 @@ trackedFiles:
     pristine_git_object: b6313750aaf1019bd744c2819c5f83ef7f8e63bd
   docs/models/components/fallbackconfig.md:
     id: 09be0cd48b80
-    last_write_checksum: sha1:81008e96bc1b05c4653d001316a46e2ff5d79712
-    pristine_git_object: 2341c9bb596c02a819f1ceee541ce507db892782
+    last_write_checksum: sha1:145aec50aea9bce1f12ae686ebd01e90710e1a4f
+    pristine_git_object: 5d9f7aef36596bc6fcfda9ed35ad5ff79d5a8a6e
   docs/models/components/fallbacks.md:
     id: 1668308e2ab5
     last_write_checksum: sha1:675e95ef4408deea95b129fed6cb511796097a5e
@@ -3350,12 +3350,12 @@ trackedFiles:
     pristine_git_object: 83987cc53664998ad053fdcf026c7f793b4988ef
   docs/models/components/listtelemetryfacetvaluesrequest.md:
     id: 916e0c000107
-    last_write_checksum: sha1:39348454bb3a32477992caf25bb6e690e9dbde02
-    pristine_git_object: 265171159e9c50081519d6f44850d542ec251f2e
+    last_write_checksum: sha1:cb3e6d849e0add095dc1adc6e260d68ad2610380
+    pristine_git_object: 74fd631b1b7e68f63530dd140e87214c6cabaf07
   docs/models/components/listtelemetryfacetvaluesresponse.md:
     id: 21b35ad1d9fe
-    last_write_checksum: sha1:6a89df560a80a1fa4ec70a0df31d0c9bda0e7fbd
-    pristine_git_object: e72dffc2405bb9c9a8cd5a3d723611367f784c45
+    last_write_checksum: sha1:27a9b3c5d6377191d869f7779c29f8328fdde288
+    pristine_git_object: c084e1780a883172d5bd95f59a81c7de35094d62
   docs/models/components/listthreadsrequest.md:
     id: e29f931fe5f5
     last_write_checksum: sha1:c19751ee9ad99c1d2252dd313b5812f1a002b55d
@@ -3434,8 +3434,8 @@ trackedFiles:
     pristine_git_object: 5845e4fbdf90a763203011daacf0561aaa4d0d81
   docs/models/components/loadbalancermodelconfig.md:
     id: d647a5bb717d
-    last_write_checksum: sha1:65cb17a03ffc936b8fc37174b9521fc8f943a00d
-    pristine_git_object: b69f81d2bab432786a3b817865f7fd81f28dcea2
+    last_write_checksum: sha1:ccc4b543febb4cfde2a9729b1a8cfc7309f4a884
+    pristine_git_object: ff172d64d0603a989e7ce6bffdd5ed74d6a8b258
   docs/models/components/log.md:
     id: e1037d748e03
     last_write_checksum: sha1:7ddb76d1da6f052cb41711a986f9d2c7e876cf83
@@ -3878,8 +3878,8 @@ trackedFiles:
     pristine_git_object: 23553cf6676cf2c1d2ab0ad7c3849d0176bd540a
   docs/models/components/monitor.md:
     id: 88ec321241b7
-    last_write_checksum: sha1:540e0927e6c50c4cd09b6558b5e45dcf50f4b76e
-    pristine_git_object: 75b95216c1e871a3c5b2573ffd11eebd28d58aaa
+    last_write_checksum: sha1:66c87386c338287a68d11501dfe9b38fe23b97cf
+    pristine_git_object: 547ebb79528c2b428393174ca6a3516b50b68153
   docs/models/components/monitorfilter.md:
     id: cc9bb41d5f80
     last_write_checksum: sha1:e3c77b012f5ca8cb380ec0e2ea865dbcc400e2e9
@@ -3910,8 +3910,8 @@ trackedFiles:
     pristine_git_object: 4116fdc21d698aea0af0b0c1bbb38d21fb74b0ef
   docs/models/components/monitorwidgetcompute.md:
     id: afccedbd105e
-    last_write_checksum: sha1:ff93c3e1f9cdd0edff45e11302a3e06f8afbd8b9
-    pristine_git_object: 0b60fcefcfbe4310d8469cbca83f3dfb5b4aa6fc
+    last_write_checksum: sha1:62792ca41a9d2cb1a677321ff934e7967fd54941
+    pristine_git_object: eaad80429b03c002693286d79b56fd517bf3f8b7
   docs/models/components/monitorwidgetdisplay.md:
     id: a99149ba1f17
     last_write_checksum: sha1:a7953bbdf3597d4369dabf1445d41f5cb2deb651
@@ -3930,8 +3930,8 @@ trackedFiles:
     pristine_git_object: 027edfb0abf7e5355fda5a36a23d2f1601259928
   docs/models/components/monitorwidgetquery.md:
     id: 1398ae6b3bce
-    last_write_checksum: sha1:e8d69cf22af569cb7c6923fba2a27495082ba06a
-    pristine_git_object: 4d7e47a1bb924675da089e3b6ef42f8cb9082028
+    last_write_checksum: sha1:eca5ee39dc6064093812689d44bec15a09cd54ef
+    pristine_git_object: d340a8e2a2e3c28d9ed170473ad314c180519cdb
   docs/models/components/monitorwidgetquerygrain.md:
     id: 3f367e8469c9
     last_write_checksum: sha1:241345db6f2be73bc2b845c20b54dbfd81f0d561
@@ -4202,12 +4202,12 @@ trackedFiles:
     pristine_git_object: b1260fe3ddf064cf180c1c0fc7017e2209da485c
   docs/models/components/piiredactionconfig.md:
     id: f5b9b30f7097
-    last_write_checksum: sha1:e2825b5179200d9d41c84c429ae81518cf9b8323
-    pristine_git_object: d202417a9ba1a2dcaba75bb49dd14b72f8a49de7
+    last_write_checksum: sha1:38c675f969902060ed875a43d8abb25923ae9aa0
+    pristine_git_object: 44ebf3007f7ee025d9e37602db32e95a594eb0d7
   docs/models/components/piiredactionplugin.md:
     id: 712dfc57bbaa
-    last_write_checksum: sha1:f751ff66303a7fd1e800707a2000b71e3d0b0e0a
-    pristine_git_object: 7bd6a628d39f3ad4dbc027f74e565bf66d4a9d49
+    last_write_checksum: sha1:1ea1fc45a213eb955fa37f443f72fdf2741e672f
+    pristine_git_object: f86af76549042d5f1179da81096da31532266f92
   docs/models/components/plugins.md:
     id: 6d2570ee22b2
     last_write_checksum: sha1:d437fe65e0a3149a8916f5b9c0605f098c677324
@@ -4462,8 +4462,8 @@ trackedFiles:
     pristine_git_object: 9d120af938c3f8c914e3b29760a99cdcc10181c2
   docs/models/components/publicplugin.md:
     id: 115c9e84d6ec
-    last_write_checksum: sha1:5f9a039dade691e06611f254522a6b0e8f3ae171
-    pristine_git_object: dee8b5eec03e6a4fb18c059ff3fbe3b59e134e89
+    last_write_checksum: sha1:d2a7e35ea50ed7d83b2b43b1049e1143a789dc31
+    pristine_git_object: 97b9ecdc5d48662c87fcbb37a7fbc6daad7643cf
   docs/models/components/publicpluginid.md:
     id: a1cca22f129e
     last_write_checksum: sha1:43b3741f11e045873ae526f0ceea40da8069424f
@@ -4570,12 +4570,12 @@ trackedFiles:
     pristine_git_object: dfe496ed3642c9466f2bef1efc90502ae03cae62
   docs/models/components/querytelemetrymeta.md:
     id: f62b187306d8
-    last_write_checksum: sha1:776d17abe3bb111e053e326b9e64d2933f3f22f7
-    pristine_git_object: 8f3413937889f0343800c464d9ec88793c667a9d
+    last_write_checksum: sha1:2a1adc04ab4654660647691e18a08143664896e4
+    pristine_git_object: 9b8d2d366783515ed61d568db43b282a13a0a0c0
   docs/models/components/querytelemetryrequest.md:
     id: d781b5be7c56
-    last_write_checksum: sha1:e0e729ebee87cb920acf2104724cd795b21aa877
-    pristine_git_object: 5c93c635e0fc1a1ce4208375797df8370940becc
+    last_write_checksum: sha1:01d5876c07dac0ea33ed676c43f491a56c712ac3
+    pristine_git_object: ec4b207c6799cbd94d4105ea3e8155a5f5dad6a3
   docs/models/components/querytelemetryrequestmode.md:
     id: 5e8b02ab964a
     last_write_checksum: sha1:f0c3ac9365a6ef2fadcaa36d52c0dd17ab5d11e9
@@ -5234,8 +5234,8 @@ trackedFiles:
     pristine_git_object: 0849b78571e7240465fcb51a1e2bf26cf30c0cd9
   docs/models/components/routingruleplugin.md:
     id: 521b766ca52e
-    last_write_checksum: sha1:08918a7d89b16e05b2850c9668a842e5f9f13158
-    pristine_git_object: 730f7dc1bb4c6927b23495abc3ddb692f55ac48e
+    last_write_checksum: sha1:c4d50d1cfb1541a6aee2408942280c7d0b7e6fd9
+    pristine_git_object: 3990b37515b5641104b25057df36b5a101544332
   docs/models/components/rowstatus.md:
     id: 9865ed8d43f7
     last_write_checksum: sha1:74ad7025f922dd2dbec983bf1cf1b91103e02bd4
@@ -5714,8 +5714,8 @@ trackedFiles:
     pristine_git_object: c8a3291baf9b46822f901c80fcb719ce7908e29a
   docs/models/components/telemetrymetriccapability.md:
     id: 6a1293f4d40b
-    last_write_checksum: sha1:4ba8b4ac7245d7a3aa12b68f4b79535ab97678f3
-    pristine_git_object: 43b8ca11db83dcbac5c88df29d8b5491a4d210f8
+    last_write_checksum: sha1:dc157172c71d4e2c7853894539a16bfa2f6535e5
+    pristine_git_object: b07c96dac67e30f48150c8d4d24f249ab21762da
   docs/models/components/telemetryprojectscope.md:
     id: 57255e20f65d
     last_write_checksum: sha1:ba23bc3c36063d4c1fce3d7a53d9a39093c96efd
@@ -13386,8 +13386,8 @@ trackedFiles:
     pristine_git_object: 23a669305bf3290ce5de6da811c66eb739df8827
   docs/models/operations/getalltoolsresponsebody.md:
     id: 21315a96cb5b
-    last_write_checksum: sha1:24f15a02786e556ad41f8610aec547d5e3b93632
-    pristine_git_object: 2fe4e95796d0100d75f7e8de9f9e59190ec24675
+    last_write_checksum: sha1:1f26d44e2a9d66e1498ff6ee465621ae2f2bd965
+    pristine_git_object: 3db52b301c767861c4afe3a91adb09d02aec8252
   docs/models/operations/getchunkscountrequest.md:
     id: ac37b515e111
     last_write_checksum: sha1:5c3ac8ae830ef265634da7d51655fa872afb31d6
@@ -16398,8 +16398,8 @@ trackedFiles:
     pristine_git_object: e24ced951b77bdc0839dd3afb9f8de0ac2312053
   docs/models/operations/monitorlistrequest.md:
     id: 6aa0ca6af38e
-    last_write_checksum: sha1:a2884f580a9486c8dff180d618966ffb1bd008b8
-    pristine_git_object: 89f901224862e1b2018b67c770bf2f05e7790b9d
+    last_write_checksum: sha1:ae77d4d8ce7a390eb5bac1160041f55973ec1bb7
+    pristine_git_object: 2dc33a4f896560c849e182db606e1cc7f1f3093d
   docs/models/operations/monitorupdaterequest.md:
     id: 84c21969754d
     last_write_checksum: sha1:b5d3eac4f5b2045f166a0cd7544cdfee78f43521
@@ -18998,8 +18998,8 @@ trackedFiles:
     pristine_git_object: 973af12105bb037b01ee832c15377e27c76f57c1
   docs/models/operations/telemetrylistcapabilitiesrequest.md:
     id: fda65d0c54ba
-    last_write_checksum: sha1:dc693a418566c51b0f5bd4ba4679a5c27cc053ca
-    pristine_git_object: e08956e088a0b491a76a7d4482294b39089c33b8
+    last_write_checksum: sha1:1310252ddde1cf4d73795e3cc6f53589fc760705
+    pristine_git_object: a6a1d5b5af2e24a17fff976cb97444ec9afb1429
   docs/models/operations/templateengine.md:
     id: 0ca845beefa2
     last_write_checksum: sha1:322c326a53471e74acccf939c55695b316d09c58
@@ -21402,8 +21402,8 @@ trackedFiles:
     pristine_git_object: 6e37cb4d0931e8943fad1d48ae4f567c30672a5d
   docs/sdks/monitors/README.md:
     id: 96e008d30d8c
-    last_write_checksum: sha1:0951cb4d0cd4005f9795d96b832603c295a7686d
-    pristine_git_object: 26089d62446a01fc0226ccc5251cabe8e5ccac57
+    last_write_checksum: sha1:54f9b698e68f07bd60088cacc0a0ab53e54a5299
+    pristine_git_object: 7c652daa9fa89d603f01ab277fbb2e57bb7bf89f
   docs/sdks/notifiers/README.md:
     id: eda462dfb40b
     last_write_checksum: sha1:0d8f15f24ae0933dac2a6db2a385ac5656247d6d
@@ -21550,12 +21550,12 @@ trackedFiles:
     pristine_git_object: 4cf0d2ceb6acaa225a9f3afe05e2913f263c3462
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:e3fb35cc2795fc8f577e35c64e6691f76fc82b0e
-    pristine_git_object: 92ab5c8c58c847a085c3bb3528596c644953e85e
+    last_write_checksum: sha1:4a8fbf485690f36fe7308a53400e826c0d6ca789
+    pristine_git_object: 8df9a695e12160dde740a110a99e076681af816a
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:214665a31cddee621cbd23b762dfc7a26959d417
-    pristine_git_object: 8eb921188f3f8d02204892afa12f2dcca2de2d78
+    last_write_checksum: sha1:3e7aa7430c1129fa058c2ca5d8c40ef8b648bf6b
+    pristine_git_object: f96c1331bdc55b8319f3eedd4fdd470527a23e78
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:06cbcf678f38adf43f7fa3f7c1cfbb7a536903c9
@@ -22678,8 +22678,8 @@ trackedFiles:
     pristine_git_object: fbc72ec802b144b60434bafc800b167b8234f932
   src/funcs/monitorsCreate.ts:
     id: 622c8bc293c4
-    last_write_checksum: sha1:655d8663bdede592928883ed4f567993f4cc6a15
-    pristine_git_object: 1e52ad9013f736aaf8e1d85bcfa194204373403b
+    last_write_checksum: sha1:0e68049506f5e5582743874c9d049e93dd446b82
+    pristine_git_object: a8e688cb933179c338abb5655e7feec9df06f3f4
   src/funcs/monitorsDelete.ts:
     id: d336601185ad
     last_write_checksum: sha1:28b1df41c37ed347f6f62ef9b834f407a128913d
@@ -22690,8 +22690,8 @@ trackedFiles:
     pristine_git_object: bf77d621630ecf1703d8c55314b77a47270ba973
   src/funcs/monitorsList.ts:
     id: 1688b39cc2a7
-    last_write_checksum: sha1:fd6d6227778711667f86beddeb1f736bc53491e2
-    pristine_git_object: 2e1e2ca939645945c1e7ef9e14664da953727a7c
+    last_write_checksum: sha1:935aa70a2fff6016dfe316955d2688e0325101bc
+    pristine_git_object: 7b7f37cbdc8bbdf9aa467729a19057de0fd0ce29
   src/funcs/monitorsListPresets.ts:
     id: 9ee8631420f7
     last_write_checksum: sha1:d9087502c2b486dfd357f1092a89761f57e135d6
@@ -23046,8 +23046,8 @@ trackedFiles:
     pristine_git_object: e912f0d7ba3b6e2138f099356efe779490afed1b
   src/funcs/telemetryListCapabilities.ts:
     id: a9237a39c1b7
-    last_write_checksum: sha1:8000b901a0977809dee0b5d21ebfa049f084e31b
-    pristine_git_object: b4e3035fa6e8e1bb0e6f46a0a4a74eea90bfd033
+    last_write_checksum: sha1:6428172361250c004ace55ae95b92598673de7a8
+    pristine_git_object: 1930ed08d37af26136d5a4df22855c1f340c2b47
   src/funcs/telemetryListFacetValues.ts:
     id: 5d9f3f652b43
     last_write_checksum: sha1:959355ddc3e773ca49de52f3c4e7902403ce64c6
@@ -23302,8 +23302,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:d5197ae09f21e2591575f27c15f105094718db14
-    pristine_git_object: 776768558ab262ee397b6ff3eef5c43d17c4123c
+    last_write_checksum: sha1:49310c85197d25e78e52f38eea5adb4de58fe2d6
+    pristine_git_object: 11d8c9787e642cc0a7beebb730ef8776ee65dedf
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -24118,8 +24118,8 @@ trackedFiles:
     pristine_git_object: bd3675b6375384db68ceb55a4a7c5440997a2b86
   src/models/components/createmonitorrequest.ts:
     id: 56d7e9546aa9
-    last_write_checksum: sha1:2fb516227f54870856c0c3b07e72eb806bb8f4e2
-    pristine_git_object: 94ddb0128461b3e5cd8edf371153821ad4013594
+    last_write_checksum: sha1:fb148bb52eb9784401cac41eea4b63f921eaefcc
+    pristine_git_object: 013258dcae888be400e1052e251a082b7f0f533a
   src/models/components/createmonitorresponse.ts:
     id: 887f2840a10c
     last_write_checksum: sha1:4d5e6e6c873fa1b39739d51b680e990705e69cff
@@ -24618,8 +24618,8 @@ trackedFiles:
     pristine_git_object: b55378dcf14ac78e1e32c912330fd12542ce344f
   src/models/components/fallbackconfig.ts:
     id: c9e46c15aeb3
-    last_write_checksum: sha1:9890afb6cd617d5d2b2742190c890462386f830a
-    pristine_git_object: c414f0e33749891b8a0436c98e775abf9c4748b6
+    last_write_checksum: sha1:cef5c9f2d86cc1128bc9a8e44bd28b8fd6ad6387
+    pristine_git_object: 01c4d27ef7c2c8048aeb6cb492f5f7018d314752
   src/models/components/fieldinfo.ts:
     id: 49fac76cf999
     last_write_checksum: sha1:e9489fc51fd67b31c99c872a65e2cecc8efb09f3
@@ -25450,12 +25450,12 @@ trackedFiles:
     pristine_git_object: 4888c738e4fc93df20e4e68dcea2bd711e81841a
   src/models/components/listtelemetryfacetvaluesrequest.ts:
     id: f8e305aafdc2
-    last_write_checksum: sha1:86527f761da730583bc9c258028b9b62b6915ebf
-    pristine_git_object: c342cd4115021900de315caef1466a55c8cb5d82
+    last_write_checksum: sha1:40bb93fc81effa7376bc139399dcc01090ebc5a7
+    pristine_git_object: fbf139493ae26740841b59b9da82f78c3bbda0d6
   src/models/components/listtelemetryfacetvaluesresponse.ts:
     id: 3ffc64d63ee1
-    last_write_checksum: sha1:1cc6bddae49b61216373e1fee371859964dcc7f3
-    pristine_git_object: a56773ac901419ac197f39464426eabccd608a80
+    last_write_checksum: sha1:27ea1b7f2fae05afefdce6728b65b69f4c855a8e
+    pristine_git_object: 91d335e3ab5bf3b30da2166db8873f5f549bfff1
   src/models/components/listthreadsrequest.ts:
     id: 5b74dc5fae73
     last_write_checksum: sha1:14d3247aeeb0d58d7ecbbe77b4cf5604e477f362
@@ -25530,8 +25530,8 @@ trackedFiles:
     pristine_git_object: 6cbac39ef0c4003e34cbeffe2cb1cb9f76363b0b
   src/models/components/loadbalancermodelconfig.ts:
     id: 1e36c7a26474
-    last_write_checksum: sha1:a1488bd12178e55d4ee98171b201b006c90f0a49
-    pristine_git_object: 78f0af59fa3ccfd29f2eddad2006ebf7e2afa481
+    last_write_checksum: sha1:7b681db8b5554edaf11936eee19c8c9afe4f64cd
+    pristine_git_object: 903d4896f2107f1891bca92a7b4c04b3726e35c0
   src/models/components/log.ts:
     id: 7f2e376964e7
     last_write_checksum: sha1:af820a2cd4265d784535eba65d85413fccdf0bad
@@ -25834,8 +25834,8 @@ trackedFiles:
     pristine_git_object: e72bee88bce6044a9f8f276b2d22995c115d0c7e
   src/models/components/monitor.ts:
     id: c0d4fa137007
-    last_write_checksum: sha1:f54e98442fedbeeb398b4b5b90dbb7c21ae07344
-    pristine_git_object: 015dea7923f84d28ee9dcd2154ceab1d53496416
+    last_write_checksum: sha1:1afe857eac80251eed5c570af833e423022f028b
+    pristine_git_object: bbcc539cb17782deb4eabb42af27dc0fe39ec383
   src/models/components/monitorfilter.ts:
     id: 5762416a5e19
     last_write_checksum: sha1:a6b991b00df11427a35d4114cc1bc7b4f9083dce
@@ -25854,8 +25854,8 @@ trackedFiles:
     pristine_git_object: b04c3f5e465d6c7cd8dacf5ea716edc72ee480f9
   src/models/components/monitorwidgetcompute.ts:
     id: 8011ccda303b
-    last_write_checksum: sha1:fcc512b1f7cf2b56dc7342e0b7911ccf9f23ea0d
-    pristine_git_object: 6905b0a16e6e0737503baf11bd2c7250a4a90f0c
+    last_write_checksum: sha1:e9d672930f9e97e94eaf402f599cfae7442b1588
+    pristine_git_object: 028c6360753303f0bc0024145cfdd21233f5607d
   src/models/components/monitorwidgetdisplay.ts:
     id: 76ed038cc92f
     last_write_checksum: sha1:cce7b845a0bc39609bc3dfdddacaa9b5f1b409a4
@@ -25866,8 +25866,8 @@ trackedFiles:
     pristine_git_object: 22a21fb619cea0114706b6cb89c9337c14754a65
   src/models/components/monitorwidgetquery.ts:
     id: 1f41c548b61d
-    last_write_checksum: sha1:d8507c0a780332a521af5e2b402347c1ebf48c22
-    pristine_git_object: 3302f9fe0caaf8706080ff1c3c1694bd14ce2de1
+    last_write_checksum: sha1:70b80138db4d8ed9790c5d080c867e83fcf25d86
+    pristine_git_object: b3e65b15b73b6844e50b95040e8d4410bbddd1b9
   src/models/components/movefilesystemfilerequest.ts:
     id: 44dc78e4066b
     last_write_checksum: sha1:81f75458d9b0fc7e9b73bc579815bf165329ffbd
@@ -25942,12 +25942,12 @@ trackedFiles:
     pristine_git_object: 94c6ac46d823ef603e10b9e5a6e01b7aaaeeb93d
   src/models/components/piiredactionconfig.ts:
     id: 9d866c6e3307
-    last_write_checksum: sha1:e4e411038e49d8f3f7217dd8e438bb9294fbf9e0
-    pristine_git_object: 808131a855a29b66db06f835d89b154f61d5ae13
+    last_write_checksum: sha1:e6e840f84acac08d864ab9f8a31e61d1e3991263
+    pristine_git_object: d9da7193ad2ee2b1509916f752e75cd2f453bfe5
   src/models/components/piiredactionplugin.ts:
     id: 21484f515e4d
-    last_write_checksum: sha1:e89bba38f88b0ce2a0e2c68113e573f8c4f44220
-    pristine_git_object: a5c4b13d35ad240b1efb488bc3a2fe584fe6d77a
+    last_write_checksum: sha1:2ca8fc225363c977252cb4ee07422108c72f61d5
+    pristine_git_object: 144e2e010728953aa73197af4e9493784e4edcf3
   src/models/components/previewchunk.ts:
     id: 26cf5ef06c4e
     last_write_checksum: sha1:c54cd12f2fc023f94e3da2dfa028e2971fa6f102
@@ -26118,8 +26118,8 @@ trackedFiles:
     pristine_git_object: 42a236bcf693794400ca826cf9fdd2a277af2a19
   src/models/components/publicplugin.ts:
     id: a39d8c4f1ad2
-    last_write_checksum: sha1:434256f16a081cfc9fe8739f1ecf44dac341aa23
-    pristine_git_object: 12038ebcc23b2bb03fc2f88005670ed39d8be4d7
+    last_write_checksum: sha1:d4b239998ce6b00dfd92d99fa2f6177fa9027b5e
+    pristine_git_object: 7588b22505920d065b6e82f743d789bb961aecc1
   src/models/components/publicresponseresource.ts:
     id: 13ca32150f72
     last_write_checksum: sha1:6e02fc276921e7c99fd7ef802cee632c116f2113
@@ -26194,12 +26194,12 @@ trackedFiles:
     pristine_git_object: a90b706f65724b4b0185309823f96b48d695f237
   src/models/components/querytelemetrymeta.ts:
     id: 03d9d83aa0ad
-    last_write_checksum: sha1:66970e81ccd4d4fe1e5457e61e9f039a909f905c
-    pristine_git_object: 45b6ec58ec1b683359afd47ada54ce1ecd7e0ff8
+    last_write_checksum: sha1:ae67c94bea2571fd51611e40d4eec46cb3c1f5c2
+    pristine_git_object: 4e5518841f38342d4c2f2ef7b45850b7b3f2b1c2
   src/models/components/querytelemetryrequest.ts:
     id: 5d0cd253a0dc
-    last_write_checksum: sha1:ca3d4ca5742f19ad9e199a9676c8f68ac86a84a2
-    pristine_git_object: 313e639de7c33c684a2d892c722f68d96991341f
+    last_write_checksum: sha1:dfc3d2add34644787d613beec108955713862aa8
+    pristine_git_object: c894b9b1c7490a8f9d83c62ab432d27f081313c8
   src/models/components/querytelemetryresponse.ts:
     id: ee72480d9ecb
     last_write_checksum: sha1:aad9b94d4f3e4ecabf2db592c8bd93e9bee0752a
@@ -26238,8 +26238,8 @@ trackedFiles:
     pristine_git_object: dd752f8574d1879dbc3cce7c3f18caec75c142a4
   src/models/components/reasoningpart.ts:
     id: 60c791422ccb
-    last_write_checksum: sha1:9dfcc25ba660ab510d6de83036723c8d16f033e9
-    pristine_git_object: 7af61e2e42f90f5e44efa17ff99f7b1cc49b056a
+    last_write_checksum: sha1:ba4b30898823a0ee0ad06c984d86fdb0a9b8064e
+    pristine_git_object: 87404135f0dbbc39355273cdcfdfdca973e9dfee
   src/models/components/reasoningpartschema.ts:
     id: 51d31d0f4f79
     last_write_checksum: sha1:1d5c04ca0656f3cf299efbb124aa48a90a3bf8d2
@@ -26690,8 +26690,8 @@ trackedFiles:
     pristine_git_object: 438db24686a5a0c604aa5e3f14c62641fe9aaa52
   src/models/components/routingruleplugin.ts:
     id: 070bf13c1455
-    last_write_checksum: sha1:47c2213b654afc7bdeba87530eb494edbd3b302b
-    pristine_git_object: 5d056bf00967e6a6d662e70a3883250e4d6361f5
+    last_write_checksum: sha1:a0418d9710bec872a2e6b3909a386a93f59cc524
+    pristine_git_object: faea9aab3c980ff6f4ffc6843bab1465c4e7a894
   src/models/components/rowstatus.ts:
     id: 274701a86bc9
     last_write_checksum: sha1:091d71ad4e69dbd1fdec3790b5ceed1417be73ef
@@ -26954,8 +26954,8 @@ trackedFiles:
     pristine_git_object: 1f6fa4db27beafff8904e2eb06173ed0b6b5fc9a
   src/models/components/telemetrymetriccapability.ts:
     id: b5760060a9a2
-    last_write_checksum: sha1:5a234643cd5caa9fd2652c50b033068e06373870
-    pristine_git_object: 179ffaab56e789812d479c23f7e624404491708d
+    last_write_checksum: sha1:8ad876b6c16a10e0d49d7d56416a5def0b1620a1
+    pristine_git_object: 8d0c898a4036170a026a4352fd72607acbd03107
   src/models/components/telemetryprojectscope.ts:
     id: 58bcd6f51e85
     last_write_checksum: sha1:86d70b31f65c4027bb172793863e91260f2b7e7f
@@ -27990,8 +27990,8 @@ trackedFiles:
     pristine_git_object: 32ad9dffdbd5c94f82dec44b05da0a5353488f3b
   src/models/operations/createtool.ts:
     id: a60d92110eae
-    last_write_checksum: sha1:49f6df7b9d173fb0bc877e546485ed236ef123d6
-    pristine_git_object: 7d1d68b5e9ae809e6af03e239cf307659d3e716d
+    last_write_checksum: sha1:14417e1f089dc545609a5d544413f97bfb540f82
+    pristine_git_object: a28f6a4adc23966962f2ae0b66e6b5bbfe81aac7
   src/models/operations/createtranscription.ts:
     id: 9a143abb247e
     last_write_checksum: sha1:222ca0597ecaf69e7ccc2c09973d848f5590f89b
@@ -28318,8 +28318,8 @@ trackedFiles:
     pristine_git_object: 5ef238c10a29e3397517d484eaf50d7400069cf0
   src/models/operations/getalltools.ts:
     id: b61aae342581
-    last_write_checksum: sha1:09afe56c10027a34f49f73cbba4fa66a07710b7c
-    pristine_git_object: d9d182b9163b4f6bc34630dcaa9f0d97f8b459a2
+    last_write_checksum: sha1:4e2166d5989eb03549addd0a9431df95339e3f80
+    pristine_git_object: 52b65326c4aa542481f0fcf84059ef850c1bae0f
   src/models/operations/getchunkscount.ts:
     id: 5df96041413a
     last_write_checksum: sha1:3bf58220b1447c45ac99fa059707acbe0ec9a942
@@ -28530,8 +28530,8 @@ trackedFiles:
     pristine_git_object: 887c8c2e3e0b2d80c09534f3fcd1cd6bf6a36132
   src/models/operations/listdeploymentversions.ts:
     id: 2bfb276c96ea
-    last_write_checksum: sha1:1d05adeead03abbb2120c61b779e54ca03c236fb
-    pristine_git_object: bcfae51a5c788fed649f3a069c4436b0aaef018d
+    last_write_checksum: sha1:a74995932527b5a9add97802639ae6bb036011d6
+    pristine_git_object: bc125902ad6a1a1cc2589fdf02f6d6cdaead8dce
   src/models/operations/listevalversions.ts:
     id: 3fa6392bb676
     last_write_checksum: sha1:c96959f1eec482a9f9662c8c81e2c5d60221f0a9
@@ -28726,8 +28726,8 @@ trackedFiles:
     pristine_git_object: 653dffc0e135b96cdf7987356d5974ff42e08855
   src/models/operations/monitorlist.ts:
     id: 56f8b9fb5b72
-    last_write_checksum: sha1:a95dea95f7405d5c43e979a616b829eea9015312
-    pristine_git_object: 409e30c45242e2fda90b3b6cbc9055b1bdcbf9cb
+    last_write_checksum: sha1:2f5cb4417fbf1c6e27a91c6f38c9515b5370ef8f
+    pristine_git_object: 4bc4294aa8a10b0a0ffdd18c441f2306006b1afe
   src/models/operations/monitorupdate.ts:
     id: 3ad6470eff00
     last_write_checksum: sha1:42d4ac4271dc951f318fc8b4b95882408214bfd1
@@ -28858,8 +28858,8 @@ trackedFiles:
     pristine_git_object: 833931c4ed36e3a259dfb990d678c5900f79ac05
   src/models/operations/retrievetool.ts:
     id: 5e769769390f
-    last_write_checksum: sha1:3021e38670b756abdf80909c9a4adddab6614f47
-    pristine_git_object: 5821acccc5b275ad4a82a0961990b1db41e87603
+    last_write_checksum: sha1:1a54a10b993d132606b150b5434ba26f59797a04
+    pristine_git_object: ee47823f0040b024b96792c8b9908a3771134a2f
   src/models/operations/routingruledelete.ts:
     id: 77bfe37edd40
     last_write_checksum: sha1:48416076c3c95a4acf37ed4bedab600ce26c2efd
@@ -28882,8 +28882,8 @@ trackedFiles:
     pristine_git_object: 7beb325a6f28a1b967b440b60d2fb895fd693027
   src/models/operations/runagent.ts:
     id: 58a38d9df148
-    last_write_checksum: sha1:ec57959cfba98543034920ad975c697084bdd8cc
-    pristine_git_object: 3a1747bdea48fc6f2a2f8d95c575c65b6599b1da
+    last_write_checksum: sha1:d76e606915c7440ee30f73bb99c106dde2b22371
+    pristine_git_object: 558f87d8ab0d6758fd3106e12f49212176d6c543
   src/models/operations/runagentdeployment.ts:
     id: 747c664eab81
     last_write_checksum: sha1:9afd9e1f4b7b5072071fc47ca70cd8af16af4b7c
@@ -28974,8 +28974,8 @@ trackedFiles:
     pristine_git_object: 24475defe41ec4d5e9ff6ffcdf9d0aa288d8a193
   src/models/operations/streamrunagent.ts:
     id: 575f8e1a1e6e
-    last_write_checksum: sha1:733ff18b3635a2d88cb1207585c0b7f1a05b7c7a
-    pristine_git_object: ee308d7270e0838001356769dd4be3165d0616f2
+    last_write_checksum: sha1:d0a75fb21a7418b8828daad16b800bd3e2f3d310
+    pristine_git_object: 10b9b1de80a535e30285a810eb3c723a66dd9527
   src/models/operations/telemetrydestinationsdeletedestination.ts:
     id: b8d6a6f74d8a
     last_write_checksum: sha1:ef9d39bd19bdfd64df2592fe95f40e2b4f2b6980
@@ -28994,8 +28994,8 @@ trackedFiles:
     pristine_git_object: 6180f93b825bcf9178d1fb499690c4d810aa131d
   src/models/operations/telemetrylistcapabilities.ts:
     id: df21ed3c4b5e
-    last_write_checksum: sha1:c0b5fa39f8dd3f71f74f04ebd0b98cf426e40e1a
-    pristine_git_object: e0963c228e955c88b30ea8ca0404ceeb274d4b24
+    last_write_checksum: sha1:109f0c881a3e701f9fb6283f17c96cff5c66c717
+    pristine_git_object: 7d2b4413191b51c89f594fefe53bbca20871426e
   src/models/operations/tracesevaluatespan.ts:
     id: ae7d3bce93eb
     last_write_checksum: sha1:8e91c7b3326f577babc879ff848d4ebfe601f88f
@@ -29106,8 +29106,8 @@ trackedFiles:
     pristine_git_object: c5986f398a15a370880cf07b552796be531cfa6e
   src/models/operations/updatetool.ts:
     id: f8c4ba69e202
-    last_write_checksum: sha1:f469a73731445c91e0d378057cc877e0b9a07848
-    pristine_git_object: b36ecdf5f8d425e46fedb59e0590c6c4046daeae
+    last_write_checksum: sha1:d595f83a94b9e47a1f1c10c39b86795947be4a1c
+    pristine_git_object: 3e4dab787dfae11ed4aeff1cb665567577fe1e61
   src/models/operations/usercreate.ts:
     id: ebf0df76f000
     last_write_checksum: sha1:3db5e3d4cd253ffd5ea5a9aff83f3edcbff83a32
@@ -29578,12 +29578,12 @@ trackedFiles:
     pristine_git_object: 34d1d1a4df70fc3ec9975146492bd08f59114a19
   src/sdk/monitors.lazy.ts:
     id: 3bc75f531bb9
-    last_write_checksum: sha1:3ca74c9c9aa3786b822e1efbb72fe3ac4e134d37
-    pristine_git_object: d9ef18f7a7203adf1ffeba639c288b576bd802d9
+    last_write_checksum: sha1:cafb6709d0bc305673b0b54d32fc171cc86eb146
+    pristine_git_object: 56690583a126748a09918fc4f7a10f54e1ab6c33
   src/sdk/monitors.ts:
     id: 2896db46369d
-    last_write_checksum: sha1:5bf67ad4b629ae56c4e093ab2d5d132c88df5414
-    pristine_git_object: 3f5283dc0bcac9f6cc76f9fbfad97a472a5b9f36
+    last_write_checksum: sha1:072be39d52e37479c8451b55cbea5b83b48e6321
+    pristine_git_object: d3ca45de2b5eb0d591d91948b5a8db8d9e6280e2
   src/sdk/notifiers.lazy.ts:
     id: 49b730158b57
     last_write_checksum: sha1:83cca8f9b28934a06e18aabd8b964353d21b3e24
@@ -36359,11 +36359,7 @@ examples:
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `orq.traces.query()`:  `response.search.data[]` **Changed**
-  * `orq.traces.search()`:  `response.data[]` **Changed**
-  * `orq.traces.get()`:  `response.trace` **Changed**
+releaseNotes: "## Typescript SDK Changes:\n* `orq.agents.create()`: \n  *  `request.model.union(2).parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n  *  `response.model.parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.agents.list()`:  `response.data[].model.parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.agents.retrieve()`:  `response.model.parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.agents.update()`: \n  *  `requestBody.model.union(2).parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n  *  `response.model.parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.agents.run()`: \n  *  `request.model.union(2).parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.agents.streamRun()`: \n  *  `request.model.union(2).parameters.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.prompts.list()`:  `response.data[].prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.prompts.create()`: \n  *  `request.prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n  *  `response.prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.prompts.retrieve()`:  `response.prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.prompts.update()`: \n  *  `request.requestBody.prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n  *  `response.prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.prompts.listVersions()`:  `response.data[].prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.prompts.getVersion()`:  `response.prompt.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.router.chat.completions.create()`: \n  *  `request.plugins[].union(pii_redaction).redactToolCalls` **Added**\n* `orq.router.rerank.create()`: \n  *  `request.plugins[].redactToolCalls` **Added**\n* `orq.router.completions.create()`: \n  *  `request.plugins[].redactToolCalls` **Added**\n* `orq.router.images.generations.create()`: \n  *  `request.plugins[].redactToolCalls` **Added**\n* `orq.router.embeddings.create()`: \n  *  `request.fallbacks[].integrationId` **Added**\n* `orq.router.classify.create()`: \n  *  `request.fallbacks[].integrationId` **Added**\n* `orq.router.decisions.create()`: \n  *  `request.fallbacks[].integrationId` **Added**\n* `orq.telemetry.listCapabilities()`: \n  *  `request.systemWide` **Added**\n  *  `response.sources[].metrics[].supportsCumulative` **Added**\n* `orq.telemetry.listFacetValues()`: \n  *  `request.systemWide` **Added**\n  *  `response.workspaceKeys` **Added**\n* `orq.telemetry.query()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `orq.monitors.list()`: \n  *  `request.systemWide` **Added**\n  *  `response.data[]` **Changed**\n* `orq.monitors.create()`: \n  *  `request` **Changed**\n  *  `response.monitor` **Changed**\n* `orq.monitors.listPresets()`:  `response.data[].widgets[].queries[]` **Changed**\n* `orq.monitors.get()`:  `response.monitor` **Changed**\n* `orq.monitors.update()`: \n  *  `request.updateMonitorRequest.widgets[].queries[]` **Changed**\n  *  `response.monitor` **Changed**\n* `orq.routingRules.list()`:  `response.data[].plugins[].redactToolCalls` **Added**\n* `orq.routingRules.create()`: \n  *  `request.plugins[].redactToolCalls` **Added**\n  *  `response.plugins[].redactToolCalls` **Added**\n* `orq.routingRules.retrieve()`:  `response.plugins[].redactToolCalls` **Added**\n* `orq.routingRules.update()`: \n  *  `request.updateRoutingRuleRequest.plugins[].redactToolCalls` **Added**\n  *  `response.plugins[].redactToolCalls` **Added**\n* `orq.workspaceSettings.get()`:  `response.settings.piiRedaction.config.redactToolCalls` **Added**\n* `orq.workspaceSettings.update()`: \n  *  `request.piiRedaction.config.redactToolCalls` **Added**\n  *  `response.settings.piiRedaction.config.redactToolCalls` **Added**\n* `orq.responses.create()`:  `request` **Changed**\n* `orq.anthropic.create()`: \n  *  `request.plugins[].redactToolCalls` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

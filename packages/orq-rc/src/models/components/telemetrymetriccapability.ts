@@ -40,6 +40,7 @@ export type TelemetryMetricCapability = {
   valueCardinality?: TelemetryValueCardinality | undefined;
   dimensions?: Array<TelemetryDimensionCapability> | undefined;
   dimensionSets?: Array<TelemetryDimensionSetCapability> | undefined;
+  supportsCumulative?: boolean | undefined;
 };
 
 /** @internal */
@@ -61,12 +62,14 @@ export const TelemetryMetricCapability$inboundSchema: z.ZodType<
     dimensions: z.array(TelemetryDimensionCapability$inboundSchema).optional(),
     dimension_sets: z.array(TelemetryDimensionSetCapability$inboundSchema)
       .optional(),
+    supports_cumulative: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "default_operation": "defaultOperation",
       "result_kinds": "resultKinds",
       "value_cardinality": "valueCardinality",
       "dimension_sets": "dimensionSets",
+      "supports_cumulative": "supportsCumulative",
     });
   })
 );

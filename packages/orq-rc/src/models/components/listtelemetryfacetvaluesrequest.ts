@@ -24,6 +24,10 @@ export type ListTelemetryFacetValuesRequest = {
   filters?: Array<TraceFilter> | undefined;
   filterOperator?: string | undefined;
   limit?: number | undefined;
+  /**
+   * Staff-only. Lists facet values across all workspaces without a single-tenant workspace filter.
+   */
+  systemWide?: boolean | undefined;
 };
 
 /** @internal */
@@ -36,6 +40,7 @@ export type ListTelemetryFacetValuesRequest$Outbound = {
   filters?: Array<TraceFilter$Outbound> | undefined;
   filter_operator?: string | undefined;
   limit?: number | undefined;
+  system_wide?: boolean | undefined;
 };
 
 /** @internal */
@@ -53,9 +58,11 @@ export const ListTelemetryFacetValuesRequest$outboundSchema: z.ZodType<
     filters: z.array(TraceFilter$outboundSchema).optional(),
     filterOperator: z.string().optional(),
     limit: z.number().int().optional(),
+    systemWide: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       filterOperator: "filter_operator",
+      systemWide: "system_wide",
     });
   })
 );

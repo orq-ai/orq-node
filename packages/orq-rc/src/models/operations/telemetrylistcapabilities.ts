@@ -23,6 +23,13 @@ export type TelemetryListCapabilitiesRequest = {
    *  project-attributed and projectless records. Workspace-admin only.
    */
   workspaceWide?: boolean | undefined;
+  /**
+   * Staff-only. Discovers telemetry capabilities across all workspaces and
+   *
+   * @remarks
+   *  exposes the workspace_id dimension.
+   */
+  systemWide?: boolean | undefined;
 };
 
 /** @internal */
@@ -30,6 +37,7 @@ export type TelemetryListCapabilitiesRequest$Outbound = {
   source?: string | undefined;
   project_id?: string | undefined;
   workspace_wide?: boolean | undefined;
+  system_wide?: boolean | undefined;
 };
 
 /** @internal */
@@ -42,10 +50,12 @@ export const TelemetryListCapabilitiesRequest$outboundSchema: z.ZodType<
     source: components.TelemetrySource$outboundSchema.optional(),
     projectId: z.string().optional(),
     workspaceWide: z.boolean().optional(),
+    systemWide: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       projectId: "project_id",
       workspaceWide: "workspace_wide",
+      systemWide: "system_wide",
     });
   })
 );

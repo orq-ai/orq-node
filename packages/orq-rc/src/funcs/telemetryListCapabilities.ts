@@ -97,6 +97,7 @@ async function $do(
   const query = encodeFormQuery({
     "project_id": payload?.project_id,
     "source": payload?.source,
+    "system_wide": payload?.system_wide,
     "workspace_wide": payload?.workspace_wide,
   });
 

@@ -16,6 +16,7 @@ export type ListTelemetryFacetValuesResponse = {
   field?: string | undefined;
   values?: Array<TraceFacetValue> | undefined;
   hasMore?: boolean | undefined;
+  workspaceKeys?: { [k: string]: string } | undefined;
 };
 
 /** @internal */
@@ -28,9 +29,11 @@ export const ListTelemetryFacetValuesResponse$inboundSchema: z.ZodType<
     field: z.string().optional(),
     values: z.array(TraceFacetValue$inboundSchema).optional(),
     has_more: z.boolean().optional(),
+    workspace_keys: z.record(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "has_more": "hasMore",
+      "workspace_keys": "workspaceKeys",
     });
   })
 );

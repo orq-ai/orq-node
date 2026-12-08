@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * List monitors
  *
  * @remarks
- * Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Use `starting_after` or `ending_before` to page.
+ * Returns the monitors visible to the caller, newest first. A human filtering by project sees that project's monitors plus workspace-wide monitors. A project-scoped API key sees only monitors in its strict project scope. Staff callers may pass `system_wide: true` to list system-wide monitors. Use `starting_after` or `ending_before` to page.
  */
 export function monitorsList(
   client: OrqCore,
@@ -99,6 +99,7 @@ async function $do(
     "project_id": payload?.project_id,
     "search": payload?.search,
     "starting_after": payload?.starting_after,
+    "system_wide": payload?.system_wide,
     "workspace_wide": payload?.workspace_wide,
   });
 

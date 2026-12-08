@@ -63,6 +63,10 @@ export type CreateMonitorRequest = {
    * Known preset used to create the monitor. Empty when built from scratch.
    */
   presetKey?: PresetKey | undefined;
+  /**
+   * Staff-only. Creates a system-wide monitor spanning all workspaces. Cannot be combined with project_id.
+   */
+  systemWide?: boolean | undefined;
 };
 
 /** @internal */
@@ -77,6 +81,7 @@ export type CreateMonitorRequest$Outbound = {
   widgets?: Array<MonitorWidget$Outbound> | undefined;
   default_range?: string | undefined;
   preset_key?: string | undefined;
+  system_wide?: boolean | undefined;
 };
 
 /** @internal */
@@ -92,12 +97,14 @@ export const CreateMonitorRequest$outboundSchema: z.ZodType<
     widgets: z.array(MonitorWidget$outboundSchema).optional(),
     defaultRange: z.string().optional(),
     presetKey: PresetKey$outboundSchema.optional(),
+    systemWide: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
       projectId: "project_id",
       defaultRange: "default_range",
       presetKey: "preset_key",
+      systemWide: "system_wide",
     });
   })
 );

@@ -14,6 +14,7 @@ export type QueryTelemetryMeta = {
   rowCount?: number | undefined;
   requestId?: string | undefined;
   currency?: string | undefined;
+  workspaceKeys?: { [k: string]: string } | undefined;
 };
 
 /** @internal */
@@ -28,11 +29,13 @@ export const QueryTelemetryMeta$inboundSchema: z.ZodType<
     row_count: z.number().int().optional(),
     request_id: z.string().optional(),
     currency: z.string().optional(),
+    workspace_keys: z.record(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "effective_grain": "effectiveGrain",
       "row_count": "rowCount",
       "request_id": "requestId",
+      "workspace_keys": "workspaceKeys",
     });
   })
 );

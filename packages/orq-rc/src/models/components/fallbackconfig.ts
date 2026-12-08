@@ -3,14 +3,17 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type FallbackConfig = {
+  integrationId?: string | undefined;
   model: string;
 };
 
 /** @internal */
 export type FallbackConfig$Outbound = {
+  integration_id?: string | undefined;
   model: string;
 };
 
@@ -21,7 +24,12 @@ export const FallbackConfig$outboundSchema: z.ZodType<
   FallbackConfig
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    integrationId: z.string().optional(),
     model: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      integrationId: "integration_id",
+    });
   })
 );
 

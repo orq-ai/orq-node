@@ -51,6 +51,10 @@ export type RoutingRulePlugin = {
   entityThresholds?: { [k: string]: number } | undefined;
   modelsConfig?: RoutingRuleModelsConfig | undefined;
   checks?: { [k: string]: SignalsCheck } | undefined;
+  /**
+   * pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false.
+   */
+  redactToolCalls?: boolean | undefined;
 };
 
 /** @internal */
@@ -70,11 +74,13 @@ export const RoutingRulePlugin$inboundSchema: z.ZodType<
     entity_thresholds: z.record(z.number()).optional(),
     models_config: RoutingRuleModelsConfig$inboundSchema.optional(),
     checks: z.record(SignalsCheck$inboundSchema).optional(),
+    redact_tool_calls: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "on_failure": "onFailure",
       "entity_thresholds": "entityThresholds",
       "models_config": "modelsConfig",
+      "redact_tool_calls": "redactToolCalls",
     });
   })
 );
@@ -90,6 +96,7 @@ export type RoutingRulePlugin$Outbound = {
   entity_thresholds?: { [k: string]: number } | undefined;
   models_config?: RoutingRuleModelsConfig$Outbound | undefined;
   checks?: { [k: string]: SignalsCheck$Outbound } | undefined;
+  redact_tool_calls?: boolean | undefined;
 };
 
 /** @internal */
@@ -109,11 +116,13 @@ export const RoutingRulePlugin$outboundSchema: z.ZodType<
     entityThresholds: z.record(z.number()).optional(),
     modelsConfig: RoutingRuleModelsConfig$outboundSchema.optional(),
     checks: z.record(SignalsCheck$outboundSchema).optional(),
+    redactToolCalls: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       onFailure: "on_failure",
       entityThresholds: "entity_thresholds",
       modelsConfig: "models_config",
+      redactToolCalls: "redact_tool_calls",
     });
   })
 );

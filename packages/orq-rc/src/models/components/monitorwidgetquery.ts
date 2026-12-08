@@ -76,13 +76,17 @@ export type MonitorWidgetQuery = {
    */
   limit?: number | undefined;
   /**
-   * Extra computes for breakdown widgets, rendered as columns after the
+   * Extra computes for breakdown widgets (up to 5, rendered as columns after
    *
    * @remarks
-   *  primary `metric`/`operation`, which drives sorting. They share the
-   *  query's source, grouping, and filters.
+   *  the primary compute) or ungrouped timeseries widgets (up to 4, rendered as
+   *  additional series). They share the query's source, grouping, and filters.
    */
   additionalComputes?: Array<MonitorWidgetCompute> | undefined;
+  /**
+   * When true on a timeseries widget, renders running cumulative values within the selected time window.
+   */
+  cumulative?: boolean | undefined;
 };
 
 /** @internal */
@@ -109,6 +113,7 @@ export const MonitorWidgetQuery$inboundSchema: z.ZodType<
     grain: MonitorWidgetQueryGrain$inboundSchema.optional(),
     limit: z.number().int().optional(),
     additional_computes: z.array(MonitorWidgetCompute$inboundSchema).optional(),
+    cumulative: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "group_by": "groupBy",
@@ -126,6 +131,7 @@ export type MonitorWidgetQuery$Outbound = {
   grain?: string | undefined;
   limit?: number | undefined;
   additional_computes?: Array<MonitorWidgetCompute$Outbound> | undefined;
+  cumulative?: boolean | undefined;
 };
 
 /** @internal */
@@ -143,6 +149,7 @@ export const MonitorWidgetQuery$outboundSchema: z.ZodType<
     grain: MonitorWidgetQueryGrain$outboundSchema.optional(),
     limit: z.number().int().optional(),
     additionalComputes: z.array(MonitorWidgetCompute$outboundSchema).optional(),
+    cumulative: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       groupBy: "group_by",

@@ -43,6 +43,13 @@ export type MonitorListRequest = {
    *  false for project-scoped monitors only; omit to return both.
    */
   workspaceWide?: boolean | undefined;
+  /**
+   * Staff-only. Set true to list system-wide monitors only; omit or set false
+   *
+   * @remarks
+   *  to list workspace monitors.
+   */
+  systemWide?: boolean | undefined;
 };
 
 /** @internal */
@@ -53,6 +60,7 @@ export type MonitorListRequest$Outbound = {
   project_id?: string | undefined;
   search?: string | undefined;
   workspace_wide?: boolean | undefined;
+  system_wide?: boolean | undefined;
 };
 
 /** @internal */
@@ -68,12 +76,14 @@ export const MonitorListRequest$outboundSchema: z.ZodType<
     projectId: z.string().optional(),
     search: z.string().optional(),
     workspaceWide: z.boolean().optional(),
+    systemWide: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       startingAfter: "starting_after",
       endingBefore: "ending_before",
       projectId: "project_id",
       workspaceWide: "workspace_wide",
+      systemWide: "system_wide",
     });
   })
 );

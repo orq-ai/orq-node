@@ -61,6 +61,10 @@ export type PIIRedactionPlugin = {
    * Behaviour when detection fails.
    */
   onFailure?: OnFailure | undefined;
+  /**
+   * When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false.
+   */
+  redactToolCalls?: boolean | undefined;
 };
 
 /** @internal */
@@ -90,10 +94,12 @@ export const PIIRedactionPlugin$inboundSchema: z.ZodType<
     entity_thresholds: z.record(z.number()).optional(),
     threshold: z.number().optional(),
     on_failure: OnFailure$inboundSchema.optional(),
+    redact_tool_calls: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "entity_thresholds": "entityThresholds",
       "on_failure": "onFailure",
+      "redact_tool_calls": "redactToolCalls",
     });
   })
 );
@@ -106,6 +112,7 @@ export type PIIRedactionPlugin$Outbound = {
   entity_thresholds?: { [k: string]: number } | undefined;
   threshold?: number | undefined;
   on_failure?: string | undefined;
+  redact_tool_calls?: boolean | undefined;
 };
 
 /** @internal */
@@ -122,10 +129,12 @@ export const PIIRedactionPlugin$outboundSchema: z.ZodType<
     entityThresholds: z.record(z.number()).optional(),
     threshold: z.number().optional(),
     onFailure: OnFailure$outboundSchema.optional(),
+    redactToolCalls: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       entityThresholds: "entity_thresholds",
       onFailure: "on_failure",
+      redactToolCalls: "redact_tool_calls",
     });
   })
 );

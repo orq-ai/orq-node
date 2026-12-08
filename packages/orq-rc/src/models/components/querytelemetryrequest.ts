@@ -106,6 +106,14 @@ export type QueryTelemetryRequest = {
    * OQL trace selection (`fetch traces | ...`), compiled to filters like the OQL trace query. Only for source `TRACES` with trace aggregate metrics; cannot be combined with `filters` or `query`.
    */
   oql?: string | undefined;
+  /**
+   * Staff-only. Queries telemetry across all workspaces without a single-tenant workspace filter.
+   */
+  systemWide?: boolean | undefined;
+  /**
+   * When true on a timeseries query, returns running cumulative values within [from, to) instead of per-bucket values.
+   */
+  cumulative?: boolean | undefined;
 };
 
 /** @internal */
@@ -153,6 +161,8 @@ export const QueryTelemetryRequest$inboundSchema: z.ZodType<
     project_id: z.string().optional(),
     query: z.string().optional(),
     oql: z.string().optional(),
+    system_wide: z.boolean().optional(),
+    cumulative: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "group_by": "groupBy",
@@ -162,6 +172,7 @@ export const QueryTelemetryRequest$inboundSchema: z.ZodType<
       "interval_seconds": "intervalSeconds",
       "selected_range_seconds": "selectedRangeSeconds",
       "project_id": "projectId",
+      "system_wide": "systemWide",
     });
   })
 );
@@ -185,6 +196,8 @@ export type QueryTelemetryRequest$Outbound = {
   project_id?: string | undefined;
   query?: string | undefined;
   oql?: string | undefined;
+  system_wide?: boolean | undefined;
+  cumulative?: boolean | undefined;
 };
 
 /** @internal */
@@ -212,6 +225,8 @@ export const QueryTelemetryRequest$outboundSchema: z.ZodType<
     projectId: z.string().optional(),
     query: z.string().optional(),
     oql: z.string().optional(),
+    systemWide: z.boolean().optional(),
+    cumulative: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       groupBy: "group_by",
@@ -221,6 +236,7 @@ export const QueryTelemetryRequest$outboundSchema: z.ZodType<
       intervalSeconds: "interval_seconds",
       selectedRangeSeconds: "selected_range_seconds",
       projectId: "project_id",
+      systemWide: "system_wide",
     });
   })
 );
