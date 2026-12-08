@@ -1938,7 +1938,7 @@ export const UpdateToolResponseBodyCodeExecutionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6QGATB7XMZV1J85W4C"),
+    _id: z.string().default("tool_01M99PS6XVD957E087XE62A0MN"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2193,7 +2193,7 @@ export const UpdateToolResponseBodyHTTPTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6PGYYP58QVCN8Y93KV"),
+    _id: z.string().default("tool_01M99PS6XT5AQ0DVD8Y5HZAJKQ"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2296,7 +2296,7 @@ export const UpdateToolResponseBodyJSONSchemaTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6PCEJTA8AWJEZHTWRT"),
+    _id: z.string().default("tool_01M99PS6XT7G761HK48J7G6ZAG"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2409,7 +2409,7 @@ export const UpdateToolResponseBodyFunctionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6P1Q0RXAEBA33DTSSY"),
+    _id: z.string().default("tool_01M99PS6XT55WQK3V8DJEZ81YR"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),

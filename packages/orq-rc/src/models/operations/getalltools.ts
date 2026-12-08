@@ -682,7 +682,7 @@ export const DataCodeExecutionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6HN8P64SB3PDMHSXTB"),
+    _id: z.string().default("tool_01M99PS6XN15HT2D435XNSZFKG"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -918,7 +918,7 @@ export const DataHTTPTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6G02C2FZJN8WARXC9F"),
+    _id: z.string().default("tool_01M99PS6XMDMBW9PFA3GZ4XCTJ"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1017,7 +1017,7 @@ export const DataJSONSchemaTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6G2VMDF2TPA7D1B56N"),
+    _id: z.string().default("tool_01M99PS6XMMBDTK3CCTZYP3DS9"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1123,7 +1123,7 @@ export const DataFunctionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M987TE6GKRWDMP3G1VF6CN8N"),
+    _id: z.string().default("tool_01M99PS6XGHWGEFM87WFJN7PAK"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),

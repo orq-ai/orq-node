@@ -30,6 +30,7 @@ export type WorkspaceFeatures = {
    */
   auditRetentionPeriod?: number | undefined;
   promptCaching?: boolean | undefined;
+  costSavingRecommendations?: boolean | undefined;
 };
 
 /** @internal */
@@ -54,6 +55,7 @@ export const WorkspaceFeatures$inboundSchema: z.ZodType<
     retention_period: z.number().int().optional(),
     audit_retention_period: z.number().int().optional(),
     prompt_caching: z.boolean().optional(),
+    cost_saving_recommendations: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "workspace_tier": "workspaceTier",
@@ -71,6 +73,7 @@ export const WorkspaceFeatures$inboundSchema: z.ZodType<
       "retention_period": "retentionPeriod",
       "audit_retention_period": "auditRetentionPeriod",
       "prompt_caching": "promptCaching",
+      "cost_saving_recommendations": "costSavingRecommendations",
     });
   })
 );

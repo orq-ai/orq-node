@@ -29,6 +29,7 @@ export type UpdateWorkspaceRequest = {
   tracingEnabled?: boolean | undefined;
   retentionPeriod?: number | undefined;
   promptCaching?: boolean | undefined;
+  costSavingRecommendations?: boolean | undefined;
 };
 
 /** @internal */
@@ -63,6 +64,7 @@ export type UpdateWorkspaceRequest$Outbound = {
   tracing_enabled?: boolean | undefined;
   retention_period?: number | undefined;
   prompt_caching?: boolean | undefined;
+  cost_saving_recommendations?: boolean | undefined;
 };
 
 /** @internal */
@@ -83,6 +85,7 @@ export const UpdateWorkspaceRequest$outboundSchema: z.ZodType<
     tracingEnabled: z.boolean().optional(),
     retentionPeriod: z.number().int().optional(),
     promptCaching: z.boolean().optional(),
+    costSavingRecommendations: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
@@ -92,6 +95,7 @@ export const UpdateWorkspaceRequest$outboundSchema: z.ZodType<
       tracingEnabled: "tracing_enabled",
       retentionPeriod: "retention_period",
       promptCaching: "prompt_caching",
+      costSavingRecommendations: "cost_saving_recommendations",
     });
   })
 );
