@@ -29,6 +29,9 @@ import { Result } from "../types/fp.js";
 
 /**
  * List virtual models
+ *
+ * @remarks
+ * Lists the workspace virtual models with cursor pagination and an optional search filter.
  */
 export function virtualModelsList(
   client: OrqCore,

@@ -28,6 +28,9 @@ import { Result } from "../types/fp.js";
 
 /**
  * Delete a virtual model
+ *
+ * @remarks
+ * Deletes a virtual model. Its workspace alias stops resolving; the target model is not changed.
  */
 export function virtualModelsDelete(
   client: OrqCore,

@@ -41,11 +41,12 @@ export type ListIdentitiesRequest = {
    */
   sortBy?: components.IdentitySortField | undefined;
   /**
-   * When true, embed each identity's identity-scoped budget (config and
+   * When true, embed the budget that applies to each identity (its own
    *
    * @remarks
-   *  limits only, no live usage) on the returned records. Adds one budget
-   *  lookup for the page; omit to skip it.
+   *  budget or the Identities budget profile; config and limits only, no
+   *  live usage) on the returned records. Adds up to two budget lookups for
+   *  the page; omit to skip them.
    */
   includeBudget?: boolean | undefined;
 };

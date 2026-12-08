@@ -1,6 +1,6 @@
 # DeploymentGetConfigType
 
-The type of the model. Current `chat`,`completion` and `image` are supported
+The type of the model.
 
 ## Example Usage
 

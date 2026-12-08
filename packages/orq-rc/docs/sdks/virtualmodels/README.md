@@ -12,7 +12,7 @@
 
 ## list
 
-List virtual models
+Lists the workspace virtual models with cursor pagination and an optional search filter.
 
 ### Example Usage
 
@@ -152,7 +152,7 @@ run();
 
 ## get
 
-Get a virtual model
+Returns one virtual model by its ID, including its slug, display name and target model.
 
 ### Example Usage
 
@@ -226,7 +226,7 @@ run();
 
 ## delete
 
-Delete a virtual model
+Deletes a virtual model. Its workspace alias stops resolving; the target model is not changed.
 
 ### Example Usage
 

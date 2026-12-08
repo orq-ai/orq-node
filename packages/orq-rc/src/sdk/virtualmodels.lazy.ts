@@ -97,6 +97,9 @@ const virtualModelsUpdate =
 export class VirtualModels extends ClientSDK {
   /**
    * List virtual models
+   *
+   * @remarks
+   * Lists the workspace virtual models with cursor pagination and an optional search filter.
    */
   async list(
     request?: operations.VirtualModelListRequest | undefined,
@@ -128,6 +131,9 @@ export class VirtualModels extends ClientSDK {
 
   /**
    * Get a virtual model
+   *
+   * @remarks
+   * Returns one virtual model by its ID, including its slug, display name and target model.
    */
   async get(
     request: operations.VirtualModelGetRequest,
@@ -142,6 +148,9 @@ export class VirtualModels extends ClientSDK {
 
   /**
    * Delete a virtual model
+   *
+   * @remarks
+   * Deletes a virtual model. Its workspace alias stops resolving; the target model is not changed.
    */
   async delete(
     request: operations.VirtualModelDeleteRequest,

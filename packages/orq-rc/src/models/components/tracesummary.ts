@@ -35,13 +35,25 @@ export type TraceSummary = {
    */
   object?: TraceSummaryObject | undefined;
   traceId?: string | undefined;
+  /**
+   * Root span ID, the preferred field. `id` and `span_id` repeat it for compatibility.
+   */
   rootSpanId?: string | undefined;
   leadingSpanId?: string | undefined;
   name?: string | undefined;
   operation?: string | undefined;
   status?: string | undefined;
+  /**
+   * Root span start time, the preferred field. `start_time` repeats it for compatibility.
+   */
   startedAt?: Date | undefined;
+  /**
+   * Root span end time, the preferred field. `end_time` repeats it for compatibility.
+   */
   endedAt?: Date | undefined;
+  /**
+   * Root span duration in milliseconds, the preferred field. `duration` repeats it for compatibility.
+   */
   durationMs?: number | undefined;
   projectId?: string | undefined;
   identityId?: string | undefined;
@@ -54,11 +66,15 @@ export type TraceSummary = {
   usage?: TraceUsage | undefined;
   cost?: TraceCost | undefined;
   /**
-   * Root span ID; same value as `root_span_id` and `span_id`.
+   * Alias of `root_span_id`, kept for compatibility.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   id?: string | undefined;
   /**
-   * Root span ID; same value as `root_span_id` and `id`.
+   * Alias of `root_span_id`, kept for compatibility.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   spanId?: string | undefined;
   /**
@@ -78,15 +94,21 @@ export type TraceSummary = {
    */
   attributes?: Attributes | undefined;
   /**
-   * Root span start time; same value as `started_at`.
+   * Alias of `started_at`, kept for compatibility.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   startTime?: Date | undefined;
   /**
-   * Root span end time; same value as `ended_at`.
+   * Alias of `ended_at`, kept for compatibility.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   endTime?: Date | undefined;
   /**
-   * Root span duration in milliseconds; same value as `duration_ms`.
+   * Alias of `duration_ms`, kept for compatibility.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   duration?: number | undefined;
 };

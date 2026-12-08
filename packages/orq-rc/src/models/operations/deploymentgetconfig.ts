@@ -1175,7 +1175,7 @@ export type DeploymentGetConfigRequestBody = {
 };
 
 /**
- * The type of the model. Current `chat`,`completion` and `image` are supported
+ * The type of the model.
  */
 export const DeploymentGetConfigType = {
   Chat: "chat",
@@ -1191,7 +1191,7 @@ export const DeploymentGetConfigType = {
   Vision: "vision",
 } as const;
 /**
- * The type of the model. Current `chat`,`completion` and `image` are supported
+ * The type of the model.
  */
 export type DeploymentGetConfigType = ClosedEnum<
   typeof DeploymentGetConfigType
@@ -1713,7 +1713,7 @@ export type DeploymentGetConfigResponseBody = {
    */
   model: string;
   /**
-   * The type of the model. Current `chat`,`completion` and `image` are supported
+   * The type of the model.
    */
   type?: DeploymentGetConfigType | undefined;
   /**

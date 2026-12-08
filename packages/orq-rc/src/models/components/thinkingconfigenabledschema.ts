@@ -41,7 +41,7 @@ export type Display = ClosedEnum<typeof Display>;
  */
 export type ThinkingConfigEnabledSchema = {
   /**
-   * Enables or disables the thinking mode capability
+   * Enables the thinking mode capability
    */
   type: "enabled";
   /**

@@ -19,13 +19,18 @@ import {
 import { RateLimit, RateLimit$inboundSchema } from "./ratelimit.js";
 
 /**
- * The budget scoped to this identity, if one exists. Read-only here:
+ * The budget for this identity, if any. Read-only here: budgets are
  *
  * @remarks
- *  budgets are created and managed through the Budgets API
- *  (scope.identity). Present only when requested with `include_budget`.
- *  Live consumption (`usage`) is not attached on this path — call the
- *  Budgets API for current spend.
+ *  created and managed through the Budgets API. This is the identity's own
+ *  budget (scope.identity) when it is active and unexpired. Otherwise it is
+ *  the active Identities budget profile (scope.category) if one exists, or
+ *  else the identity's inactive or expired own budget, which is not
+ *  enforced. A profile's `budget_id` is shared by every identity it
+ *  covers, so updating or deleting it affects all of them.
+ *  Present only when requested with `include_budget`. Live consumption
+ *  (`usage`) is not attached on this path. Call the Budgets API for
+ *  current spend.
  */
 export type Budget = {
   budgetId: string;
@@ -138,13 +143,18 @@ export type Identity = {
    */
   metrics?: IdentityMetrics | undefined;
   /**
-   * The budget scoped to this identity, if one exists. Read-only here:
+   * The budget for this identity, if any. Read-only here: budgets are
    *
    * @remarks
-   *  budgets are created and managed through the Budgets API
-   *  (scope.identity). Present only when requested with `include_budget`.
-   *  Live consumption (`usage`) is not attached on this path — call the
-   *  Budgets API for current spend.
+   *  created and managed through the Budgets API. This is the identity's own
+   *  budget (scope.identity) when it is active and unexpired. Otherwise it is
+   *  the active Identities budget profile (scope.category) if one exists, or
+   *  else the identity's inactive or expired own budget, which is not
+   *  enforced. A profile's `budget_id` is shared by every identity it
+   *  covers, so updating or deleting it affects all of them.
+   *  Present only when requested with `include_budget`. Live consumption
+   *  (`usage`) is not attached on this path. Call the Budgets API for
+   *  current spend.
    */
   budget?: Budget | undefined;
 };

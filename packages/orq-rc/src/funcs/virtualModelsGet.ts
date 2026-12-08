@@ -28,6 +28,9 @@ import { Result } from "../types/fp.js";
 
 /**
  * Get a virtual model
+ *
+ * @remarks
+ * Returns one virtual model by its ID, including its slug, display name and target model.
  */
 export function virtualModelsGet(
   client: OrqCore,

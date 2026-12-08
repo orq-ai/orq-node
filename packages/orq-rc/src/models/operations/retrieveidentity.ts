@@ -16,10 +16,11 @@ export type RetrieveIdentityRequest = {
    */
   includeMetrics?: boolean | undefined;
   /**
-   * When true, embed the identity-scoped budget (config and limits only,
+   * When true, embed the budget that applies to the identity (its own
    *
    * @remarks
-   *  no live usage) on the returned record.
+   *  budget or the Identities budget profile; config and limits only, no
+   *  live usage) on the returned record.
    */
   includeBudget?: boolean | undefined;
 };
