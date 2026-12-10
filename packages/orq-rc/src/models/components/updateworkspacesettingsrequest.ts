@@ -40,6 +40,13 @@ export type UpdateWorkspaceSettingsRequest = {
    *  config, `config` present replaces it wholesale, and `config: {}` clears it.
    */
   piiRedaction?: PiiRedaction | undefined;
+  /**
+   * New value for storing the provider organization name on coding
+   *
+   * @remarks
+   *  subscriptions. Omit to keep the current value.
+   */
+  storeCodingSubscriptionAccountLabel?: boolean | undefined;
 };
 
 /** @internal */
@@ -47,6 +54,7 @@ export type UpdateWorkspaceSettingsRequest$Outbound = {
   display_name?: string | undefined;
   enforce_enabled_models?: boolean | undefined;
   pii_redaction?: PiiRedaction$Outbound | undefined;
+  store_coding_subscription_account_label?: boolean | undefined;
 };
 
 /** @internal */
@@ -59,11 +67,14 @@ export const UpdateWorkspaceSettingsRequest$outboundSchema: z.ZodType<
     displayName: z.string().optional(),
     enforceEnabledModels: z.boolean().optional(),
     piiRedaction: PiiRedaction$outboundSchema.optional(),
+    storeCodingSubscriptionAccountLabel: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
       enforceEnabledModels: "enforce_enabled_models",
       piiRedaction: "pii_redaction",
+      storeCodingSubscriptionAccountLabel:
+        "store_coding_subscription_account_label",
     });
   })
 );

@@ -35,6 +35,13 @@ export type WorkspaceSettings = {
    *  workspace has never configured it.
    */
   piiRedaction?: PiiRedaction | undefined;
+  /**
+   * Whether coding subscriptions also store the organization name at the
+   *
+   * @remarks
+   *  provider. When off, only the provider's account id is stored.
+   */
+  storeCodingSubscriptionAccountLabel?: boolean | undefined;
 };
 
 /** @internal */
@@ -48,11 +55,14 @@ export const WorkspaceSettings$inboundSchema: z.ZodType<
     display_name: z.string(),
     enforce_enabled_models: z.boolean(),
     pii_redaction: PiiRedaction$inboundSchema.optional(),
+    store_coding_subscription_account_label: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "display_name": "displayName",
       "enforce_enabled_models": "enforceEnabledModels",
       "pii_redaction": "piiRedaction",
+      "store_coding_subscription_account_label":
+        "storeCodingSubscriptionAccountLabel",
     });
   })
 );

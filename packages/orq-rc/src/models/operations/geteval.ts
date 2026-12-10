@@ -196,7 +196,7 @@ export const ResponseBodyMethod = {
 } as const;
 export type ResponseBodyMethod = ClosedEnum<typeof ResponseBodyMethod>;
 
-export type GetEvalResponseBodyHTTP = {
+export type ResponseBodyHTTP = {
   enabled: boolean;
   metadata: GetEvalResponseBodyEvalsResponse200Metadata;
   id: string;
@@ -527,7 +527,7 @@ export type FunctionParams =
   | ThirtyOne
   | ThirtyTwo;
 
-export type GetEvalResponseBodyFunction = {
+export type ResponseBodyFunction = {
   enabled: boolean;
   metadata: GetEvalResponseBodyMetadata;
   id: string;
@@ -803,10 +803,10 @@ export type ResponseBodyLLM = {
  */
 export type GetEvalResponseBody =
   | ResponseBodyLLM
-  | GetEvalResponseBodyFunction
+  | ResponseBodyFunction
   | Ragas
   | Json
-  | GetEvalResponseBodyHTTP
+  | ResponseBodyHTTP
   | ResponseBodyPython
   | Typescript
   | BedrockGuardrail;
@@ -1196,8 +1196,8 @@ export const ResponseBodyMethod$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyMethod));
 
 /** @internal */
-export const GetEvalResponseBodyHTTP$inboundSchema: z.ZodType<
-  GetEvalResponseBodyHTTP,
+export const ResponseBodyHTTP$inboundSchema: z.ZodType<
+  ResponseBodyHTTP,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1239,13 +1239,13 @@ export const GetEvalResponseBodyHTTP$inboundSchema: z.ZodType<
   })
 );
 
-export function getEvalResponseBodyHTTPFromJSON(
+export function responseBodyHTTPFromJSON(
   jsonString: string,
-): SafeParseResult<GetEvalResponseBodyHTTP, SDKValidationError> {
+): SafeParseResult<ResponseBodyHTTP, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => GetEvalResponseBodyHTTP$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetEvalResponseBodyHTTP' from JSON`,
+    (x) => ResponseBodyHTTP$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyHTTP' from JSON`,
   );
 }
 
@@ -2213,8 +2213,8 @@ export function functionParamsFromJSON(
 }
 
 /** @internal */
-export const GetEvalResponseBodyFunction$inboundSchema: z.ZodType<
-  GetEvalResponseBodyFunction,
+export const ResponseBodyFunction$inboundSchema: z.ZodType<
+  ResponseBodyFunction,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2284,13 +2284,13 @@ export const GetEvalResponseBodyFunction$inboundSchema: z.ZodType<
   })
 );
 
-export function getEvalResponseBodyFunctionFromJSON(
+export function responseBodyFunctionFromJSON(
   jsonString: string,
-): SafeParseResult<GetEvalResponseBodyFunction, SDKValidationError> {
+): SafeParseResult<ResponseBodyFunction, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => GetEvalResponseBodyFunction$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetEvalResponseBodyFunction' from JSON`,
+    (x) => ResponseBodyFunction$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyFunction' from JSON`,
   );
 }
 
@@ -2981,10 +2981,10 @@ export const GetEvalResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
     z.lazy(() => ResponseBodyLLM$inboundSchema),
-    z.lazy(() => GetEvalResponseBodyFunction$inboundSchema),
+    z.lazy(() => ResponseBodyFunction$inboundSchema),
     z.lazy(() => Ragas$inboundSchema),
     z.lazy(() => Json$inboundSchema),
-    z.lazy(() => GetEvalResponseBodyHTTP$inboundSchema),
+    z.lazy(() => ResponseBodyHTTP$inboundSchema),
     z.lazy(() => ResponseBodyPython$inboundSchema),
     z.lazy(() => Typescript$inboundSchema),
     z.lazy(() => BedrockGuardrail$inboundSchema),

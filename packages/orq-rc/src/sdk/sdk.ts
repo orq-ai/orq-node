@@ -78,11 +78,6 @@ export class Orq extends ClientSDK {
     return (this._prompts ??= new Prompts(this._options));
   }
 
-  private _tools?: Tools;
-  get tools(): Tools {
-    return (this._tools ??= new Tools(this._options));
-  }
-
   private _router?: Router;
   get router(): Router {
     return (this._router ??= new Router(this._options));
@@ -295,6 +290,11 @@ export class Orq extends ClientSDK {
   private _smartRouters?: SmartRouters;
   get smartRouters(): SmartRouters {
     return (this._smartRouters ??= new SmartRouters(this._options));
+  }
+
+  private _tools?: Tools;
+  get tools(): Tools {
+    return (this._tools ??= new Tools(this._options));
   }
 
   private _users?: Users;

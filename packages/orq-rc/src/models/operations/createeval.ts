@@ -16,12 +16,10 @@ export const OutputType = {
 } as const;
 export type OutputType = ClosedEnum<typeof OutputType>;
 
-export const CreateEvalRequestBodyType = {
+export const RequestBodyType = {
   PythonEval: "python_eval",
 } as const;
-export type CreateEvalRequestBodyType = ClosedEnum<
-  typeof CreateEvalRequestBodyType
->;
+export type RequestBodyType = ClosedEnum<typeof RequestBodyType>;
 
 export type Python = {
   /**
@@ -31,7 +29,7 @@ export type Python = {
   guardrailConfig?: any | undefined;
   outputType?: OutputType | undefined;
   code: string;
-  type: CreateEvalRequestBodyType;
+  type: RequestBodyType;
   /**
    * Legacy alternative to `project_id`. Storage path whose first segment names the project that owns the evaluator. Mutually exclusive with `project_id`.
    */
@@ -243,9 +241,9 @@ export const OutputType$outboundSchema: z.ZodNativeEnum<typeof OutputType> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OutputType));
 
 /** @internal */
-export const CreateEvalRequestBodyType$outboundSchema: z.ZodNativeEnum<
-  typeof CreateEvalRequestBodyType
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateEvalRequestBodyType));
+export const RequestBodyType$outboundSchema: z.ZodNativeEnum<
+  typeof RequestBodyType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RequestBodyType));
 
 /** @internal */
 export type Python$Outbound = {
@@ -271,7 +269,7 @@ export const Python$outboundSchema: z.ZodType<
     guardrailConfig: z.any().optional(),
     outputType: OutputType$outboundSchema.optional(),
     code: z.string(),
-    type: CreateEvalRequestBodyType$outboundSchema,
+    type: RequestBodyType$outboundSchema,
     path: z.string().optional(),
     projectId: z.string().optional(),
     description: z.string().default(""),

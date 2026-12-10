@@ -16,7 +16,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export const CreateToolRequestBodyToolsStatus = {
+export const CreateToolRequestBodyToolsRequestStatus = {
   Live: "live",
   Draft: "draft",
   Pending: "pending",
@@ -25,21 +25,21 @@ export const CreateToolRequestBodyToolsStatus = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export type CreateToolRequestBodyToolsStatus = ClosedEnum<
-  typeof CreateToolRequestBodyToolsStatus
+export type CreateToolRequestBodyToolsRequestStatus = ClosedEnum<
+  typeof CreateToolRequestBodyToolsRequestStatus
 >;
 
 /**
  * The type must be "object"
  */
-export const CreateToolRequestBodyToolsRequest4Type = {
+export const CreateToolRequestBodyToolsRequest4CodeToolType = {
   Object: "object",
 } as const;
 /**
  * The type must be "object"
  */
-export type CreateToolRequestBodyToolsRequest4Type = ClosedEnum<
-  typeof CreateToolRequestBodyToolsRequest4Type
+export type CreateToolRequestBodyToolsRequest4CodeToolType = ClosedEnum<
+  typeof CreateToolRequestBodyToolsRequest4CodeToolType
 >;
 
 /**
@@ -49,7 +49,7 @@ export type CreateToolRequestBodyParameters = {
   /**
    * The type must be "object"
    */
-  type: CreateToolRequestBodyToolsRequest4Type;
+  type: CreateToolRequestBodyToolsRequest4CodeToolType;
   /**
    * The properties of the function parameters
    */
@@ -107,7 +107,7 @@ export type CodeExecutionTool = {
   /**
    * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
    */
-  status?: CreateToolRequestBodyToolsStatus | undefined;
+  status?: CreateToolRequestBodyToolsRequestStatus | undefined;
   type: "code";
   codeTool: RequestBodyCodeTool;
 };
@@ -115,7 +115,7 @@ export type CodeExecutionTool = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export const CreateToolRequestBodyStatus = {
+export const CreateToolRequestBodyToolsStatus = {
   Live: "live",
   Draft: "draft",
   Pending: "pending",
@@ -124,8 +124,8 @@ export const CreateToolRequestBodyStatus = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export type CreateToolRequestBodyStatus = ClosedEnum<
-  typeof CreateToolRequestBodyStatus
+export type CreateToolRequestBodyToolsStatus = ClosedEnum<
+  typeof CreateToolRequestBodyToolsStatus
 >;
 
 /**
@@ -285,7 +285,7 @@ export type HTTPTool = {
   /**
    * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
    */
-  status?: CreateToolRequestBodyStatus | undefined;
+  status?: CreateToolRequestBodyToolsStatus | undefined;
   type: "http";
   http: RequestBodyHttp;
 };
@@ -293,7 +293,7 @@ export type HTTPTool = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export const RequestBodyStatus = {
+export const CreateToolRequestBodyStatus = {
   Live: "live",
   Draft: "draft",
   Pending: "pending",
@@ -302,7 +302,9 @@ export const RequestBodyStatus = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export type RequestBodyStatus = ClosedEnum<typeof RequestBodyStatus>;
+export type CreateToolRequestBodyStatus = ClosedEnum<
+  typeof CreateToolRequestBodyStatus
+>;
 
 /**
  * The schema for the response format, described as a JSON Schema object. See the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.
@@ -371,7 +373,7 @@ export type JSONSchemaTool = {
   /**
    * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
    */
-  status?: RequestBodyStatus | undefined;
+  status?: CreateToolRequestBodyStatus | undefined;
   type: "json_schema";
   jsonSchema: RequestBodyJsonSchema;
 };
@@ -379,7 +381,7 @@ export type JSONSchemaTool = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export const CreateToolRequestBodyToolsRequestStatus = {
+export const RequestBodyStatus = {
   Live: "live",
   Draft: "draft",
   Pending: "pending",
@@ -388,9 +390,7 @@ export const CreateToolRequestBodyToolsRequestStatus = {
 /**
  * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
  */
-export type CreateToolRequestBodyToolsRequestStatus = ClosedEnum<
-  typeof CreateToolRequestBodyToolsRequestStatus
->;
+export type RequestBodyStatus = ClosedEnum<typeof RequestBodyStatus>;
 
 /**
  * The type must be "object"
@@ -472,7 +472,7 @@ export type FunctionTool = {
   /**
    * The status of the tool. `Live` is the latest version of the tool. `Draft` is a version that is not yet published. `Pending` is a version that is pending approval. `Published` is a version that was live and has been replaced by a new version.
    */
-  status?: CreateToolRequestBodyToolsRequestStatus | undefined;
+  status?: RequestBodyStatus | undefined;
   type: "function";
   function: RequestBodyFunction;
 };
@@ -695,7 +695,7 @@ export type ResponseBodyBlueprint = {
 /**
  * The type of the argument.
  */
-export const CreateToolResponseBodyToolsResponse200Type = {
+export const CreateToolResponseBodyToolsResponse200ApplicationJSONType = {
   String: "string",
   Number: "number",
   Boolean: "boolean",
@@ -703,9 +703,8 @@ export const CreateToolResponseBodyToolsResponse200Type = {
 /**
  * The type of the argument.
  */
-export type CreateToolResponseBodyToolsResponse200Type = ClosedEnum<
-  typeof CreateToolResponseBodyToolsResponse200Type
->;
+export type CreateToolResponseBodyToolsResponse200ApplicationJSONType =
+  ClosedEnum<typeof CreateToolResponseBodyToolsResponse200ApplicationJSONType>;
 
 /**
  * The default value of the argument.
@@ -716,7 +715,7 @@ export type ResponseBodyArguments = {
   /**
    * The type of the argument.
    */
-  type: CreateToolResponseBodyToolsResponse200Type;
+  type: CreateToolResponseBodyToolsResponse200ApplicationJSONType;
   /**
    * A description of the argument.
    */
@@ -731,7 +730,7 @@ export type ResponseBodyArguments = {
   defaultValue?: string | number | boolean | undefined;
 };
 
-export type ResponseBodyHttp = {
+export type CreateToolResponseBodyHttp = {
   /**
    * The blueprint for the HTTP request. The `arguments` field will be used to replace the placeholders in the `url`, `headers`, `body`, and `arguments` fields.
    */
@@ -786,7 +785,7 @@ export type ResponseBodyHTTPTool = {
    */
   status: CreateToolResponseBodyToolsStatus;
   type: "http";
-  http: ResponseBodyHttp;
+  http: CreateToolResponseBodyHttp;
 };
 
 /**
@@ -907,14 +906,14 @@ export type ResponseBodyStatus = ClosedEnum<typeof ResponseBodyStatus>;
 /**
  * The type must be "object"
  */
-export const CreateToolResponseBodyToolsResponse200ApplicationJSONType = {
+export const CreateToolResponseBodyToolsResponse200ApplicationJson1Type = {
   Object: "object",
 } as const;
 /**
  * The type must be "object"
  */
-export type CreateToolResponseBodyToolsResponse200ApplicationJSONType =
-  ClosedEnum<typeof CreateToolResponseBodyToolsResponse200ApplicationJSONType>;
+export type CreateToolResponseBodyToolsResponse200ApplicationJson1Type =
+  ClosedEnum<typeof CreateToolResponseBodyToolsResponse200ApplicationJson1Type>;
 
 /**
  * The parameters the functions accepts, described as a JSON Schema object. See the `OpenAI` [guide](https://platform.openai.com/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.
@@ -923,7 +922,7 @@ export type ResponseBodyParameters = {
   /**
    * The type must be "object"
    */
-  type: CreateToolResponseBodyToolsResponse200ApplicationJSONType;
+  type: CreateToolResponseBodyToolsResponse200ApplicationJson1Type;
   /**
    * The properties of the function parameters
    */
@@ -935,7 +934,7 @@ export type ResponseBodyParameters = {
   additionalProperties?: { [k: string]: any } | undefined;
 };
 
-export type ResponseBodyFunction = {
+export type CreateToolResponseBodyFunction = {
   /**
    * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
    */
@@ -998,7 +997,7 @@ export type ResponseBodyFunctionTool = {
    */
   status: ResponseBodyStatus;
   type: "function";
-  function: ResponseBodyFunction;
+  function: CreateToolResponseBodyFunction;
 };
 
 /**
@@ -1011,17 +1010,17 @@ export type CreateToolResponseBody =
   | ResponseBodyCodeExecutionTool;
 
 /** @internal */
-export const CreateToolRequestBodyToolsStatus$outboundSchema: z.ZodNativeEnum<
-  typeof CreateToolRequestBodyToolsStatus
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(CreateToolRequestBodyToolsStatus)
-);
+export const CreateToolRequestBodyToolsRequestStatus$outboundSchema:
+  z.ZodNativeEnum<typeof CreateToolRequestBodyToolsRequestStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateToolRequestBodyToolsRequestStatus)
+    );
 
 /** @internal */
-export const CreateToolRequestBodyToolsRequest4Type$outboundSchema:
-  z.ZodNativeEnum<typeof CreateToolRequestBodyToolsRequest4Type> =
+export const CreateToolRequestBodyToolsRequest4CodeToolType$outboundSchema:
+  z.ZodNativeEnum<typeof CreateToolRequestBodyToolsRequest4CodeToolType> =
     /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateToolRequestBodyToolsRequest4Type)
+      z.nativeEnum(CreateToolRequestBodyToolsRequest4CodeToolType)
     );
 
 /** @internal */
@@ -1039,7 +1038,7 @@ export const CreateToolRequestBodyParameters$outboundSchema: z.ZodType<
   CreateToolRequestBodyParameters
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: CreateToolRequestBodyToolsRequest4Type$outboundSchema,
+    type: CreateToolRequestBodyToolsRequest4CodeToolType$outboundSchema,
     properties: z.record(z.any()),
     required: z.array(z.string()),
     additionalProperties: z.record(z.any()).optional(),
@@ -1119,7 +1118,9 @@ export const CodeExecutionTool$outboundSchema: z.ZodType<
     key: z.string(),
     displayName: z.string().optional(),
     description: z.string(),
-    status: CreateToolRequestBodyToolsStatus$outboundSchema.default("live"),
+    status: CreateToolRequestBodyToolsRequestStatus$outboundSchema.default(
+      "live",
+    ),
     type: z.literal("code"),
     codeTool: z.lazy(() => RequestBodyCodeTool$outboundSchema),
   }).transform((v) => {
@@ -1139,10 +1140,10 @@ export function codeExecutionToolToJSON(
 }
 
 /** @internal */
-export const CreateToolRequestBodyStatus$outboundSchema: z.ZodNativeEnum<
-  typeof CreateToolRequestBodyStatus
+export const CreateToolRequestBodyToolsStatus$outboundSchema: z.ZodNativeEnum<
+  typeof CreateToolRequestBodyToolsStatus
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(CreateToolRequestBodyStatus)
+  z.nativeEnum(CreateToolRequestBodyToolsStatus)
 );
 
 /** @internal */
@@ -1376,7 +1377,7 @@ export const HTTPTool$outboundSchema: z.ZodType<
     key: z.string(),
     displayName: z.string().optional(),
     description: z.string(),
-    status: CreateToolRequestBodyStatus$outboundSchema.default("live"),
+    status: CreateToolRequestBodyToolsStatus$outboundSchema.default("live"),
     type: z.literal("http"),
     http: z.lazy(() => RequestBodyHttp$outboundSchema),
   }).transform((v) => {
@@ -1391,9 +1392,11 @@ export function httpToolToJSON(httpTool: HTTPTool): string {
 }
 
 /** @internal */
-export const RequestBodyStatus$outboundSchema: z.ZodNativeEnum<
-  typeof RequestBodyStatus
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RequestBodyStatus));
+export const CreateToolRequestBodyStatus$outboundSchema: z.ZodNativeEnum<
+  typeof CreateToolRequestBodyStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateToolRequestBodyStatus)
+);
 
 /** @internal */
 export type RequestBodySchema$Outbound = {
@@ -1484,7 +1487,7 @@ export const JSONSchemaTool$outboundSchema: z.ZodType<
     key: z.string(),
     displayName: z.string().optional(),
     description: z.string(),
-    status: RequestBodyStatus$outboundSchema.default("live"),
+    status: CreateToolRequestBodyStatus$outboundSchema.default("live"),
     type: z.literal("json_schema"),
     jsonSchema: z.lazy(() => RequestBodyJsonSchema$outboundSchema),
   }).transform((v) => {
@@ -1500,11 +1503,9 @@ export function jsonSchemaToolToJSON(jsonSchemaTool: JSONSchemaTool): string {
 }
 
 /** @internal */
-export const CreateToolRequestBodyToolsRequestStatus$outboundSchema:
-  z.ZodNativeEnum<typeof CreateToolRequestBodyToolsRequestStatus> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateToolRequestBodyToolsRequestStatus)
-    );
+export const RequestBodyStatus$outboundSchema: z.ZodNativeEnum<
+  typeof RequestBodyStatus
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RequestBodyStatus));
 
 /** @internal */
 export const CreateToolRequestBodyToolsRequest1Type$outboundSchema:
@@ -1602,9 +1603,7 @@ export const FunctionTool$outboundSchema: z.ZodType<
     key: z.string(),
     displayName: z.string().optional(),
     description: z.string(),
-    status: CreateToolRequestBodyToolsRequestStatus$outboundSchema.default(
-      "live",
-    ),
+    status: RequestBodyStatus$outboundSchema.default("live"),
     type: z.literal("function"),
     function: z.lazy(() => RequestBodyFunction$outboundSchema),
   }).transform((v) => {
@@ -1726,7 +1725,7 @@ export const ResponseBodyCodeExecutionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M9DJ2855Z2DMTR83SDEHW59J"),
+    _id: z.string().default("tool_01M7SZT7FC5ZB6YKV1FK2C5X2R"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1887,11 +1886,12 @@ export function responseBodyBlueprintFromJSON(
 }
 
 /** @internal */
-export const CreateToolResponseBodyToolsResponse200Type$inboundSchema:
-  z.ZodNativeEnum<typeof CreateToolResponseBodyToolsResponse200Type> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateToolResponseBodyToolsResponse200Type)
-    );
+export const CreateToolResponseBodyToolsResponse200ApplicationJSONType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CreateToolResponseBodyToolsResponse200ApplicationJSONType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(CreateToolResponseBodyToolsResponse200ApplicationJSONType)
+  );
 
 /** @internal */
 export const ResponseBodyDefaultValue$inboundSchema: z.ZodType<
@@ -1919,7 +1919,8 @@ export const ResponseBodyArguments$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: CreateToolResponseBodyToolsResponse200Type$inboundSchema,
+    type:
+      CreateToolResponseBodyToolsResponse200ApplicationJSONType$inboundSchema,
     description: z.string(),
     send_to_model: z.boolean().default(true),
     default_value: z.union([z.string(), z.number(), z.boolean()]).optional(),
@@ -1942,8 +1943,8 @@ export function responseBodyArgumentsFromJSON(
 }
 
 /** @internal */
-export const ResponseBodyHttp$inboundSchema: z.ZodType<
-  ResponseBodyHttp,
+export const CreateToolResponseBodyHttp$inboundSchema: z.ZodType<
+  CreateToolResponseBodyHttp,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1954,13 +1955,13 @@ export const ResponseBodyHttp$inboundSchema: z.ZodType<
   })
 );
 
-export function responseBodyHttpFromJSON(
+export function createToolResponseBodyHttpFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyHttp, SDKValidationError> {
+): SafeParseResult<CreateToolResponseBodyHttp, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyHttp$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyHttp' from JSON`,
+    (x) => CreateToolResponseBodyHttp$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateToolResponseBodyHttp' from JSON`,
   );
 }
 
@@ -1971,7 +1972,7 @@ export const ResponseBodyHTTPTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M9DJ2855J8Q8YN6ZV2NK10T7"),
+    _id: z.string().default("tool_01M7SZT7FBC1TSW2XS3J3YPBWJ"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -1984,7 +1985,7 @@ export const ResponseBodyHTTPTool$inboundSchema: z.ZodType<
     updated: z.string(),
     status: CreateToolResponseBodyToolsStatus$inboundSchema.default("live"),
     type: z.literal("http"),
-    http: z.lazy(() => ResponseBodyHttp$inboundSchema),
+    http: z.lazy(() => CreateToolResponseBodyHttp$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",
@@ -2072,7 +2073,7 @@ export const ResponseBodyJSONSchemaTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M9DJ2855HK9CB4YPF94X5VN6"),
+    _id: z.string().default("tool_01M7SZT7FBS3A8RPQ52Y2C5GHY"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2115,11 +2116,11 @@ export const ResponseBodyStatus$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyStatus));
 
 /** @internal */
-export const CreateToolResponseBodyToolsResponse200ApplicationJSONType$inboundSchema:
+export const CreateToolResponseBodyToolsResponse200ApplicationJson1Type$inboundSchema:
   z.ZodNativeEnum<
-    typeof CreateToolResponseBodyToolsResponse200ApplicationJSONType
+    typeof CreateToolResponseBodyToolsResponse200ApplicationJson1Type
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(CreateToolResponseBodyToolsResponse200ApplicationJSONType)
+    z.nativeEnum(CreateToolResponseBodyToolsResponse200ApplicationJson1Type)
   );
 
 /** @internal */
@@ -2131,7 +2132,7 @@ export const ResponseBodyParameters$inboundSchema: z.ZodType<
   collectExtraKeys$(
     z.object({
       type:
-        CreateToolResponseBodyToolsResponse200ApplicationJSONType$inboundSchema,
+        CreateToolResponseBodyToolsResponse200ApplicationJson1Type$inboundSchema,
       properties: z.record(z.any()),
       required: z.array(z.string()),
     }).catchall(z.any()),
@@ -2151,8 +2152,8 @@ export function responseBodyParametersFromJSON(
 }
 
 /** @internal */
-export const ResponseBodyFunction$inboundSchema: z.ZodType<
-  ResponseBodyFunction,
+export const CreateToolResponseBodyFunction$inboundSchema: z.ZodType<
+  CreateToolResponseBodyFunction,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2164,13 +2165,13 @@ export const ResponseBodyFunction$inboundSchema: z.ZodType<
   })
 );
 
-export function responseBodyFunctionFromJSON(
+export function createToolResponseBodyFunctionFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyFunction, SDKValidationError> {
+): SafeParseResult<CreateToolResponseBodyFunction, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyFunction$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyFunction' from JSON`,
+    (x) => CreateToolResponseBodyFunction$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateToolResponseBodyFunction' from JSON`,
   );
 }
 
@@ -2181,7 +2182,7 @@ export const ResponseBodyFunctionTool$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("tool_01M9DJ2854PJTWT83W0Y96SBH7"),
+    _id: z.string().default("tool_01M7SZT7FAPG8PHXYR17R55J7D"),
     path: z.string(),
     key: z.string(),
     display_name: z.string().optional(),
@@ -2194,7 +2195,7 @@ export const ResponseBodyFunctionTool$inboundSchema: z.ZodType<
     updated: z.string(),
     status: ResponseBodyStatus$inboundSchema.default("live"),
     type: z.literal("function"),
-    function: z.lazy(() => ResponseBodyFunction$inboundSchema),
+    function: z.lazy(() => CreateToolResponseBodyFunction$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",
