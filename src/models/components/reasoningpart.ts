@@ -41,7 +41,7 @@ export const ReasoningPart$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    _id: z.string().default("reasoning_01m98x2xmc4m6bjstf6chm3qg5"),
+    _id: z.string().default("reasoning_01m9h3yj1kzy7kn6ztjdybb5pw"),
     metadata: z.record(z.any()).optional(),
     kind: z.literal("reasoning"),
     reasoning: z.string(),

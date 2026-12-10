@@ -2,8 +2,8 @@ speakeasyVersion: 1.814.2
 sources:
     orq-ai-node:
         sourceNamespace: orq-ai-node
-        sourceRevisionDigest: sha256:2acca36a923e2011e7dfda217c10f4e9ad7c2ba2b959e57ff4e7385d22b1d2fc
-        sourceBlobDigest: sha256:6291071a975410d295181d7f1ea4b60032d20c2906d3d080a9cb135df0746a93
+        sourceRevisionDigest: sha256:affc21603dd5cde914a84f340c1ab2d81fa9bbbd8375034cff83ef757eabfacf
+        sourceBlobDigest: sha256:86f0456549dff29bb3311d0f901fc0052ac97b13da3007f1db85a032566604fc
         tags:
             - latest
             - "2.0"
@@ -18,10 +18,10 @@ targets:
     orq-ai-node:
         source: orq-ai-node
         sourceNamespace: orq-ai-node
-        sourceRevisionDigest: sha256:2acca36a923e2011e7dfda217c10f4e9ad7c2ba2b959e57ff4e7385d22b1d2fc
-        sourceBlobDigest: sha256:6291071a975410d295181d7f1ea4b60032d20c2906d3d080a9cb135df0746a93
+        sourceRevisionDigest: sha256:affc21603dd5cde914a84f340c1ab2d81fa9bbbd8375034cff83ef757eabfacf
+        sourceBlobDigest: sha256:86f0456549dff29bb3311d0f901fc0052ac97b13da3007f1db85a032566604fc
         codeSamplesNamespace: orq-ai-node-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:5193ece2b77de058ea728178d1398c90a8cc55daadc6f42be7f56449d21db464
+        codeSamplesRevisionDigest: sha256:0afeaf0c103aef433558a9698c608749930b7fbfbc0a07a776f0ad7e9b14246a
     orq-ai-prerelease-node:
         source: orq-ai-prerelease-node
         sourceNamespace: orq-ai-prerelease-node
