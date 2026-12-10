@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9fg10fzxavhwempcjnrq1rc"
+              default: "reasoning_01m9fmgver62426d5jm54k8jn2"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -5405,6 +5405,7 @@ components:
           description: "The description of the datasource"
         file_id:
           type: "string"
+          description: "The `file_id` of a file in the Files API (`/v2/files`)."
         chunking_options:
           $ref: "#/components/schemas/DatasourceChunkingOptions"
         id:
@@ -5488,6 +5489,7 @@ components:
       properties:
         file_id:
           type: "string"
+          description: "The `file_id` of a file in the Files API (`/v2/files`)."
         chunking_options:
           $ref: "#/components/schemas/DatasourceChunkingOptions"
     DatasourcesServicePreviewChunksResponse:
@@ -41111,7 +41113,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9FG10F3GX6K5J97SK890S8H"
+                                default: "01M9FMGVDY2HNZNZ7MMQ8KPFKD"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50649,7 +50651,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9FG10H5H3SSWSBDAXZ1EYJE"
+                                          default: "01M9FMGVFYG3MC384WFY7F49YM"
                                         name:
                                           type: "string"
                                         description:
@@ -52302,7 +52304,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9FG10HH29APDWFANANR7TXA"
+                                          default: "01M9FMGVGAPGPKH45FGK5BBNJB"
                                         name:
                                           type: "string"
                                         description:
