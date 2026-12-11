@@ -155,6 +155,13 @@ export type GetPromptVersionPromptsResponseFormat =
   | GetPromptVersionResponseFormat5
   | GetPromptVersionResponseFormat6;
 
+export const GetPromptVersionBreakpoint = {
+  System: "system",
+} as const;
+export type GetPromptVersionBreakpoint = ClosedEnum<
+  typeof GetPromptVersionBreakpoint
+>;
+
 /**
  * Create a cache control breakpoint. Accepts only the value "ephemeral".
  */
@@ -200,6 +207,7 @@ export type GetPromptVersionPromptsTtl = ClosedEnum<
  * Provider-level prompt caching configuration applied to the request. Creates a cache control breakpoint covering the request content. Only supported by `Anthropic` Claude models.
  */
 export type GetPromptVersionPromptsCacheControl = {
+  breakpoint?: GetPromptVersionBreakpoint | undefined;
   /**
    * Create a cache control breakpoint. Accepts only the value "ephemeral".
    */
@@ -1828,6 +1836,11 @@ export function getPromptVersionPromptsResponseFormatFromJSON(
 }
 
 /** @internal */
+export const GetPromptVersionBreakpoint$inboundSchema: z.ZodNativeEnum<
+  typeof GetPromptVersionBreakpoint
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetPromptVersionBreakpoint));
+
+/** @internal */
 export const GetPromptVersionPromptsResponseType$inboundSchema: z.ZodNativeEnum<
   typeof GetPromptVersionPromptsResponseType
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1846,6 +1859,7 @@ export const GetPromptVersionPromptsCacheControl$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    breakpoint: GetPromptVersionBreakpoint$inboundSchema.optional(),
     type: GetPromptVersionPromptsResponseType$inboundSchema,
     ttl: GetPromptVersionPromptsTtl$inboundSchema.default("5m"),
   })

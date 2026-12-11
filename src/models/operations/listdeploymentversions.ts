@@ -174,6 +174,13 @@ export type ListDeploymentVersionsResponseFormat =
   | ListDeploymentVersionsResponseFormatDeployments5
   | ListDeploymentVersionsResponseFormatDeployments6;
 
+export const ListDeploymentVersionsBreakpoint = {
+  System: "system",
+} as const;
+export type ListDeploymentVersionsBreakpoint = ClosedEnum<
+  typeof ListDeploymentVersionsBreakpoint
+>;
+
 /**
  * Create a cache control breakpoint. Accepts only the value "ephemeral".
  */
@@ -219,6 +226,7 @@ export type ListDeploymentVersionsTtl = ClosedEnum<
  * Provider-level prompt caching configuration applied to the request. Creates a cache control breakpoint covering the request content. Only supported by `Anthropic` Claude models.
  */
 export type ListDeploymentVersionsCacheControl = {
+  breakpoint?: ListDeploymentVersionsBreakpoint | undefined;
   /**
    * Create a cache control breakpoint. Accepts only the value "ephemeral".
    */
@@ -771,6 +779,13 @@ export type ListDeploymentVersionsDeploymentsResponseFormat =
   | ListDeploymentVersionsResponseFormat5
   | ListDeploymentVersionsResponseFormat6;
 
+export const ListDeploymentVersionsDeploymentsBreakpoint = {
+  System: "system",
+} as const;
+export type ListDeploymentVersionsDeploymentsBreakpoint = ClosedEnum<
+  typeof ListDeploymentVersionsDeploymentsBreakpoint
+>;
+
 /**
  * Create a cache control breakpoint. Accepts only the value "ephemeral".
  */
@@ -816,6 +831,7 @@ export type ListDeploymentVersionsDeploymentsTtl = ClosedEnum<
  * Provider-level prompt caching configuration applied to the request. Creates a cache control breakpoint covering the request content. Only supported by `Anthropic` Claude models.
  */
 export type ListDeploymentVersionsDeploymentsCacheControl = {
+  breakpoint?: ListDeploymentVersionsDeploymentsBreakpoint | undefined;
   /**
    * Create a cache control breakpoint. Accepts only the value "ephemeral".
    */
@@ -1594,6 +1610,13 @@ export function listDeploymentVersionsResponseFormatFromJSON(
 }
 
 /** @internal */
+export const ListDeploymentVersionsBreakpoint$inboundSchema: z.ZodNativeEnum<
+  typeof ListDeploymentVersionsBreakpoint
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListDeploymentVersionsBreakpoint)
+);
+
+/** @internal */
 export const ListDeploymentVersionsDeploymentsResponse200Type$inboundSchema:
   z.ZodNativeEnum<typeof ListDeploymentVersionsDeploymentsResponse200Type> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -1612,6 +1635,7 @@ export const ListDeploymentVersionsCacheControl$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    breakpoint: ListDeploymentVersionsBreakpoint$inboundSchema.optional(),
     type: ListDeploymentVersionsDeploymentsResponse200Type$inboundSchema,
     ttl: ListDeploymentVersionsTtl$inboundSchema.default("5m"),
   })
@@ -2274,6 +2298,13 @@ export function listDeploymentVersionsDeploymentsResponseFormatFromJSON(
 }
 
 /** @internal */
+export const ListDeploymentVersionsDeploymentsBreakpoint$inboundSchema:
+  z.ZodNativeEnum<typeof ListDeploymentVersionsDeploymentsBreakpoint> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ListDeploymentVersionsDeploymentsBreakpoint)
+    );
+
+/** @internal */
 export const ListDeploymentVersionsDeploymentsResponseType$inboundSchema:
   z.ZodNativeEnum<typeof ListDeploymentVersionsDeploymentsResponseType> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -2295,6 +2326,8 @@ export const ListDeploymentVersionsDeploymentsCacheControl$inboundSchema:
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      breakpoint: ListDeploymentVersionsDeploymentsBreakpoint$inboundSchema
+        .optional(),
       type: ListDeploymentVersionsDeploymentsResponseType$inboundSchema,
       ttl: ListDeploymentVersionsDeploymentsTtl$inboundSchema.default("5m"),
     })
@@ -2667,7 +2700,7 @@ export const ListDeploymentVersionsKnowledgeBases$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().default("01M9H3YJ0NA8HB89R050YP66CZ"),
+    id: z.string().default("01M9JRWPX5R1T1R483Z7Q0MTQ7"),
     knowledge_id: z.string(),
     configuration: z.union([
       z.lazy(() => KnowledgeBaseLastUserMessage$inboundSchema),

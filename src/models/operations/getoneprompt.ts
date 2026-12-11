@@ -153,6 +153,11 @@ export type GetOnePromptPromptsResponseFormat =
   | GetOnePromptResponseFormat5
   | GetOnePromptResponseFormat6;
 
+export const GetOnePromptBreakpoint = {
+  System: "system",
+} as const;
+export type GetOnePromptBreakpoint = ClosedEnum<typeof GetOnePromptBreakpoint>;
+
 /**
  * Create a cache control breakpoint. Accepts only the value "ephemeral".
  */
@@ -196,6 +201,7 @@ export type GetOnePromptPromptsTtl = ClosedEnum<typeof GetOnePromptPromptsTtl>;
  * Provider-level prompt caching configuration applied to the request. Creates a cache control breakpoint covering the request content. Only supported by `Anthropic` Claude models.
  */
 export type GetOnePromptPromptsCacheControl = {
+  breakpoint?: GetOnePromptBreakpoint | undefined;
   /**
    * Create a cache control breakpoint. Accepts only the value "ephemeral".
    */
@@ -1817,6 +1823,11 @@ export function getOnePromptPromptsResponseFormatFromJSON(
 }
 
 /** @internal */
+export const GetOnePromptBreakpoint$inboundSchema: z.ZodNativeEnum<
+  typeof GetOnePromptBreakpoint
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetOnePromptBreakpoint));
+
+/** @internal */
 export const GetOnePromptPromptsResponse200Type$inboundSchema: z.ZodNativeEnum<
   typeof GetOnePromptPromptsResponse200Type
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1835,6 +1846,7 @@ export const GetOnePromptPromptsCacheControl$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    breakpoint: GetOnePromptBreakpoint$inboundSchema.optional(),
     type: GetOnePromptPromptsResponse200Type$inboundSchema,
     ttl: GetOnePromptPromptsTtl$inboundSchema.default("5m"),
   })
