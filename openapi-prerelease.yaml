@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9hsjhtwexarepxjwtg9tawq"
+              default: "reasoning_01m9j87cqbv88m6j37vc5rm6kk"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -41113,7 +41113,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9HSJHT4A7S14A9PB5Z0M6EG"
+                                default: "01M9J87CPCTGXRKCF07XCBRRXS"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50651,7 +50651,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9HSJHVWKC8AMSVZEGQB36CS"
+                                          default: "01M9J87CRM5YTVJ8Q9SZZP53AC"
                                         name:
                                           type: "string"
                                         description:
@@ -52304,7 +52304,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9HSJHW657JFTZBZD2NDWQ8X"
+                                          default: "01M9J87CS2T778D9Y9RY8KFAK1"
                                         name:
                                           type: "string"
                                         description:
@@ -74193,7 +74193,7 @@ paths:
       x-speakeasy-group: "annotations"
       x-speakeasy-name-override: "create"
       x-cli-group: "traces"
-      x-cli-name: "create"
+      x-cli-name: "annotate"
       x-cli-help-section: "Observability"
       x-code-samples:
         - lang: "curl"
@@ -74261,7 +74261,7 @@ paths:
       x-speakeasy-group: "annotations"
       x-speakeasy-name-override: "delete"
       x-cli-group: "traces"
-      x-cli-name: "delete"
+      x-cli-name: "remove-annotation"
       x-cli-help-section: "Observability"
       x-code-samples:
         - lang: "curl"
