@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9s1cgbd5pdrsrj8n9898wjc"
+              default: "reasoning_01m9vbaadccctedrxc9n3an182"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -6251,15 +6251,6 @@ components:
     KnowledgeMetadata:
       type: "object"
       properties:
-        word_count:
-          type: "integer"
-          format: "int32"
-        document_count:
-          type: "integer"
-          format: "int32"
-        sentences_count:
-          type: "integer"
-          format: "int32"
         support_enabled:
           type: "boolean"
         unique_metadata_fields:
@@ -14294,9 +14285,6 @@ components:
         cost_per_image:
           format: "double"
           type: "number"
-        default_max_output_tokens:
-          format: "int64"
-          type: "integer"
         default_speech_response_format:
           type: "string"
         deprecation_date:
@@ -20992,6 +20980,8 @@ components:
           type: "integer"
           description: "Every billed model call in the thread, side calls included. Set for coding-agent threads."
           format: "int32"
+        git_links:
+          $ref: "#/components/schemas/ThreadGitLinks"
     ThreadFilters:
       required:
         - "interval"
@@ -21023,6 +21013,40 @@ components:
         mine:
           type: "boolean"
           description: "Only threads owned by the caller: their private coding-agent threads."
+    ThreadGitLinks:
+      required:
+        - "commits"
+        - "merges"
+        - "pushes"
+        - "pull_requests"
+        - "tickets"
+      type: "object"
+      properties:
+        commits:
+          type: "integer"
+          description: "Distinct commits, merge commits included."
+          format: "int32"
+        merges:
+          type: "integer"
+          description: "Distinct merge commits."
+          format: "int32"
+        pushes:
+          type: "integer"
+          description: "Distinct branches pushed."
+          format: "int32"
+        pull_requests:
+          type: "integer"
+          description: "Distinct pull requests opened or referenced."
+          format: "int32"
+        tickets:
+          type: "integer"
+          description: "Distinct tickets referenced."
+          format: "int32"
+        pull_request_urls:
+          type: "array"
+          items:
+            type: "string"
+          description: "Up to five pull request URLs, newest first."
     SessionInterval:
       type: "string"
       enum:
@@ -41062,7 +41086,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9S1CGAP7JFMQDNCPXVH1G6V"
+                                default: "01M9VBAACEMRC1A43FFJAD1SR5"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50604,7 +50628,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9S1CGCDFP84AXVXS2ZAPZ96"
+                                          default: "01M9VBAAEN8QSYCWWSETTWQAYC"
                                         name:
                                           type: "string"
                                         description:
@@ -52257,7 +52281,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9S1CGCRRZZ9KD2XBNENMQVC"
+                                          default: "01M9VBAAF2JGZSAMV5MVJPW7DE"
                                         name:
                                           type: "string"
                                         description:
