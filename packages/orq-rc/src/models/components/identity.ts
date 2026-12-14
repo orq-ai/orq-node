@@ -68,6 +68,9 @@ export type Budget = {
    *  matches.
    */
   rateLimit?: RateLimit | undefined;
+  /**
+   * Whether the budget is active. An omitted `isActive` in a REST response means false. Creating a budget without `is_active` sets it to true.
+   */
   isActive?: boolean | undefined;
   expiresAt?: Date | undefined;
   createdAt: Date;

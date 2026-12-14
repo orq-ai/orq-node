@@ -36,8 +36,6 @@ import {
   AgentDeploymentTrigger$inboundSchema,
 } from "./agentdeploymenttrigger.js";
 
-export type AgentDeploymentMetadata = {};
-
 export type AgentDeployment = {
   id?: string | undefined;
   workspaceId?: string | undefined;
@@ -63,7 +61,7 @@ export type AgentDeployment = {
    */
   limits?: AgentDeploymentLimits | null | undefined;
   stats?: AgentDeploymentStats | undefined;
-  metadata?: AgentDeploymentMetadata | null | undefined;
+  metadata?: { [k: string]: any } | null | undefined;
   createdById?: string | undefined;
   updatedById?: string | undefined;
   created?: Date | undefined;
@@ -73,23 +71,6 @@ export type AgentDeployment = {
    */
   key?: string | undefined;
 };
-
-/** @internal */
-export const AgentDeploymentMetadata$inboundSchema: z.ZodType<
-  AgentDeploymentMetadata,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function agentDeploymentMetadataFromJSON(
-  jsonString: string,
-): SafeParseResult<AgentDeploymentMetadata, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => AgentDeploymentMetadata$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'AgentDeploymentMetadata' from JSON`,
-  );
-}
 
 /** @internal */
 export const AgentDeployment$inboundSchema: z.ZodType<
@@ -114,8 +95,7 @@ export const AgentDeployment$inboundSchema: z.ZodType<
     budget: z.nullable(AgentDeploymentBudget$inboundSchema).optional(),
     limits: z.nullable(AgentDeploymentLimits$inboundSchema).optional(),
     stats: AgentDeploymentStats$inboundSchema.optional(),
-    metadata: z.nullable(z.lazy(() => AgentDeploymentMetadata$inboundSchema))
-      .optional(),
+    metadata: z.nullable(z.record(z.any())).optional(),
     created_by_id: z.string().optional(),
     updated_by_id: z.string().optional(),
     created: z.string().datetime({ offset: true }).transform(v => new Date(v))

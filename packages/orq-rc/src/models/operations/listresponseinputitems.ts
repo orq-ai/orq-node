@@ -35,7 +35,7 @@ export type QueryParamInclude = ClosedEnum<typeof QueryParamInclude>;
 
 export type ListResponseInputItemsRequest = {
   /**
-   * The ID of the response to retrieve
+   * The ID of the stored response
    */
   responseId: string;
   /**

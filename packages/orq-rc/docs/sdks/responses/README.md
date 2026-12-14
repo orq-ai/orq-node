@@ -175,10 +175,13 @@ run();
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| errors.APIErrorResponse | 400, 401                | application/json        |
-| errors.APIError         | 4XX, 5XX                | \*/\*                   |
+| Error Type                                                  | Status Code                                                 | Content Type                                                |
+| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
+| errors.CreateRouterResponseResponseBody                     | 400                                                         | application/json                                            |
+| errors.CreateRouterResponseResponsesResponseBody            | 401                                                         | application/json                                            |
+| errors.CreateRouterResponseResponsesResponseResponseBody    | 404                                                         | application/json                                            |
+| errors.CreateRouterResponseResponsesResponse429ResponseBody | 429                                                         | application/json                                            |
+| errors.APIError                                             | 4XX, 5XX                                                    | \*/\*                                                       |
 
 ## delete
 

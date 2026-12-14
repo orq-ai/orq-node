@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
- * Calls custom function tools defined in the agent configuration. Must reference a pre-created function tool by key or id.
+ * Calls a custom function tool. Reference an existing function tool by `key` or `id`.
  */
 export type FunctionToolInput = {
   /**

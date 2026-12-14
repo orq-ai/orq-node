@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create a notifier
  *
  * @remarks
- * Creates a notifier destination in a project. Choose `NOTIFIER_TYPE_EMAIL`, `NOTIFIER_TYPE_SLACK_WEBHOOK`, or `NOTIFIER_TYPE_WEBHOOK` and provide the matching destination fields.
+ * Creates a notifier destination for a project or the entire workspace. Choose `NOTIFIER_TYPE_EMAIL`, `NOTIFIER_TYPE_SLACK_WEBHOOK`, or `NOTIFIER_TYPE_WEBHOOK` and provide the matching destination fields.
  */
 export function notifiersCreate(
   client: OrqCore,
@@ -159,7 +159,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.CreateNotifierResponse$inboundSchema),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.jsonErr([400, 401, 403, 409], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

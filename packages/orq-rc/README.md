@@ -1731,7 +1731,7 @@ run();
 **Primary error:**
 * [`OrqError`](./src/models/errors/orqerror.ts): The base class for HTTP error responses.
 
-<details><summary>Less common errors (124)</summary>
+<details><summary>Less common errors (128)</summary>
 
 <br />
 
@@ -1745,10 +1745,11 @@ run();
 
 **Inherit from [`OrqError`](./src/models/errors/orqerror.ts)**:
 * [`ErrorResponse`](./src/models/errors/errorresponse.ts): Applicable to 320 of 430 methods.*
-* [`APIErrorResponse`](./src/models/errors/apierrorresponse.ts): Applicable to 11 of 430 methods.*
+* [`APIErrorResponse`](./src/models/errors/apierrorresponse.ts): Applicable to 10 of 430 methods.*
 * [`HonoApiError`](./src/models/errors/honoapierror.ts): Applicable to 5 of 430 methods.*
 * [`PostV2FeedbackResponseBody`](./src/models/errors/postv2feedbackresponsebody.ts): Bad Request. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CompactResponseResponseBody`](./src/models/errors/compactresponseresponsebody.ts): Model is required or request is invalid. Status code `400`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponseBody`](./src/models/errors/createrouterresponseresponsebody.ts): The request is invalid or previous_response_id does not identify a stored response. See https://docs.orq.ai/reference/errors for the error codes. Status code `400`. Applicable to 1 of 430 methods.*
 * [`RetrieveResponseResponseBody`](./src/models/errors/retrieveresponseresponsebody.ts): Invalid include value. Status code `400`. Applicable to 1 of 430 methods.*
 * [`ListResponseInputItemsResponseBody`](./src/models/errors/listresponseinputitemsresponsebody.ts): Invalid limit, order, after or include value. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CreateAgentScheduleResponseBody`](./src/models/errors/createagentscheduleresponsebody.ts): Invalid schedule type, expression, or sub-hour cadence. Status code `400`. Applicable to 1 of 430 methods.*
@@ -1769,6 +1770,7 @@ run();
 * [`CreateClassifyResponseBody`](./src/models/errors/createclassifyresponsebody.ts): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CreateDecisionsResponseBody`](./src/models/errors/createdecisionsresponsebody.ts): Malformed JSON, missing or unsupported model, or invalid retry, timeout, or fallback fields. Status code `400`. Applicable to 1 of 430 methods.*
 * [`CompactResponseResponsesResponseBody`](./src/models/errors/compactresponseresponsesresponsebody.ts): Unauthorized. Status code `401`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponseBody`](./src/models/errors/createrouterresponseresponsesresponsebody.ts): Authentication required. See https://docs.orq.ai/reference/errors for the error codes. Status code `401`. Applicable to 1 of 430 methods.*
 * [`DeleteResponseResponseBody`](./src/models/errors/deleteresponseresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
 * [`RetrieveResponseResponsesResponseBody`](./src/models/errors/retrieveresponseresponsesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
 * [`ListResponseInputItemsResponsesResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponsebody.ts): Missing, invalid, expired or revoked API key. Status code `401`. Applicable to 1 of 430 methods.*
@@ -1814,6 +1816,7 @@ run();
 * [`UpdateToolResponseBody`](./src/models/errors/updatetoolresponsebody.ts): Tool not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`GetV2ToolsToolIdVersionsResponseBody`](./src/models/errors/getv2toolstoolidversionsresponsebody.ts): Tool not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`GetV2ToolsToolIdVersionsVersionIdResponseBody`](./src/models/errors/getv2toolstoolidversionsversionidresponsebody.ts): Tool or version not found. Status code `404`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponseResponseBody`](./src/models/errors/createrouterresponseresponsesresponseresponsebody.ts): The requested model, integration, conversation, agent, agent version or tool was not found. See https://docs.orq.ai/reference/errors for the error codes. Status code `404`. Applicable to 1 of 430 methods.*
 * [`DeleteResponseResponsesResponseResponseBody`](./src/models/errors/deleteresponseresponsesresponseresponsebody.ts): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`RetrieveResponseResponsesResponse404ResponseBody`](./src/models/errors/retrieveresponseresponsesresponse404responsebody.ts): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
 * [`ListResponseInputItemsResponsesResponse404ResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponse404responsebody.ts): Response not found. Status code `404`. Applicable to 1 of 430 methods.*
@@ -1839,6 +1842,7 @@ run();
 * [`CreateDecisionsRouterDecisionsResponse422ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse422responsebody.ts): The state or a question violates the classification contract. Status code `422`. Applicable to 1 of 430 methods.*
 * [`CreateTranscriptionResponseBody`](./src/models/errors/createtranscriptionresponsebody.ts): Returns validation error. Status code `422`. Applicable to 1 of 430 methods.*
 * [`CreateTranslationResponseBody`](./src/models/errors/createtranslationresponsebody.ts): Returns validation error. Status code `422`. Applicable to 1 of 430 methods.*
+* [`CreateRouterResponseResponsesResponse429ResponseBody`](./src/models/errors/createrouterresponseresponsesresponse429responsebody.ts): Rate limit or budget exceeded. See https://docs.orq.ai/ai-gateway/features/rate-limits for the error codes. Status code `429`. Applicable to 1 of 430 methods.*
 * [`CreateAnthropicMessageAnthropicResponseResponseBody`](./src/models/errors/createanthropicmessageanthropicresponseresponsebody.ts): Rate limit reached. Status code `429`. Applicable to 1 of 430 methods.*
 * [`CreateLiveSessionLiveResponse429ResponseBody`](./src/models/errors/createlivesessionliveresponse429responsebody.ts): A rate limit or budget was reached. Status code `429`. Applicable to 1 of 430 methods.*
 * [`SearchWebWebsearchResponse429ResponseBody`](./src/models/errors/searchwebwebsearchresponse429responsebody.ts): A workspace or provider rate limit, or a matching budget, was reached. Wait before retrying or raise the budget. Status code `429`. Applicable to 1 of 430 methods.*

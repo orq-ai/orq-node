@@ -1113,6 +1113,11 @@ export type CreatePromptPromptsResponseResponseFormat =
   | ResponseFormat5
   | ResponseFormat6;
 
+export const CreatePromptBreakpoint = {
+  System: "system",
+} as const;
+export type CreatePromptBreakpoint = ClosedEnum<typeof CreatePromptBreakpoint>;
+
 /**
  * Create a cache control breakpoint. Accepts only the value "ephemeral".
  */
@@ -1159,6 +1164,7 @@ export type CreatePromptPromptsResponseTtl = ClosedEnum<
  * Provider-level prompt caching configuration applied to the request. Creates a cache control breakpoint covering the request content. Only supported by `Anthropic` Claude models.
  */
 export type CreatePromptPromptsResponseCacheControl = {
+  breakpoint?: CreatePromptBreakpoint | undefined;
   /**
    * Create a cache control breakpoint. Accepts only the value "ephemeral".
    */
@@ -4361,6 +4367,11 @@ export function createPromptPromptsResponseResponseFormatFromJSON(
 }
 
 /** @internal */
+export const CreatePromptBreakpoint$inboundSchema: z.ZodNativeEnum<
+  typeof CreatePromptBreakpoint
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreatePromptBreakpoint));
+
+/** @internal */
 export const CreatePromptPromptsResponse200ApplicationJSONResponseBodyType$inboundSchema:
   z.ZodNativeEnum<
     typeof CreatePromptPromptsResponse200ApplicationJSONResponseBodyType
@@ -4382,6 +4393,7 @@ export const CreatePromptPromptsResponseCacheControl$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    breakpoint: CreatePromptBreakpoint$inboundSchema.optional(),
     type:
       CreatePromptPromptsResponse200ApplicationJSONResponseBodyType$inboundSchema,
     ttl: CreatePromptPromptsResponseTtl$inboundSchema.default("5m"),

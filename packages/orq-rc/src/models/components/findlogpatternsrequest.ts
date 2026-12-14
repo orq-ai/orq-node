@@ -14,7 +14,13 @@ import {
 export type FindLogPatternsRequest = {
   from: Date;
   to: Date;
+  /**
+   * Case-insensitive text search in the log body. Maximum 512 characters.
+   */
   query?: string | undefined;
+  /**
+   * Combine filters with `and` or `or`. Defaults to `and`.
+   */
   filterOperator?: string | undefined;
   filters?: Array<TraceFilter> | undefined;
   /**

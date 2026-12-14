@@ -14,7 +14,13 @@ import {
 export type GetLogContextRequest = {
   from: Date;
   to: Date;
+  /**
+   * Case-insensitive text search in the log body. Maximum 512 characters.
+   */
   query?: string | undefined;
+  /**
+   * Combine filters with `and` or `or`. Defaults to `and`.
+   */
   filterOperator?: string | undefined;
   filters?: Array<TraceFilter> | undefined;
   /**
@@ -26,7 +32,7 @@ export type GetLogContextRequest = {
    */
   after?: number | undefined;
   /**
-   * Optional OQL pipeline. It cannot be combined with query or filters.
+   * Optional [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters. Cannot be combined with `query` or `filters`.
    */
   oql?: string | undefined;
 };

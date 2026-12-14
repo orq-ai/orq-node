@@ -14,9 +14,21 @@ import {
 export type ListLogFacetsRequest = {
   from?: Date | undefined;
   to?: Date | undefined;
+  /**
+   * Maximum keys per attribute family. Defaults to 50. Accepts 1 to 1000.
+   */
   keyLimit?: number | undefined;
+  /**
+   * Maximum top values per key. Defaults to 10. Accepts 1 to 20.
+   */
   valueLimit?: number | undefined;
+  /**
+   * Case-insensitive text search in the log body. Maximum 512 characters.
+   */
   query?: string | undefined;
+  /**
+   * Combine filters with `and` or `or`. Defaults to `and`.
+   */
   filterOperator?: string | undefined;
   filters?: Array<TraceFilter> | undefined;
 };

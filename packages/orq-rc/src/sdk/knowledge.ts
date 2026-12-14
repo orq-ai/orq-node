@@ -205,7 +205,7 @@ export class Knowledge extends ClientSDK {
    * Update a datasource
    *
    * @remarks
-   * Updates the display name of a datasource.
+   * Updates the display name and description of a datasource.
    */
   async updateDatasource(
     request: operations.UpdateDatasourceRequest,

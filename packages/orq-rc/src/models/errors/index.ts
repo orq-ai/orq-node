@@ -16,6 +16,7 @@ export * from "./createembedding.js";
 export * from "./createeval.js";
 export * from "./createlivesession.js";
 export * from "./createmoderation.js";
+export * from "./createrouterresponse.js";
 export * from "./createtranscription.js";
 export * from "./createtranslation.js";
 export * from "./deleteagent.js";

@@ -36,17 +36,11 @@ export type Sharing = {
    */
   selected?: SharingSelectedProjects | undefined;
   /**
-   * Consuming projects may pin a specific version instead of tracking
-   *
-   * @remarks
-   *  the latest version.
+   * Allows projects to pin a version where supported. This setting has no effect on MCP gateways.
    */
   allowVersionPin?: boolean | undefined;
   /**
-   * Projects may duplicate this entity into a detached project-owned
-   *
-   * @remarks
-   *  copy.
+   * Allows projects to create a detached copy where supported. This setting has no effect on MCP gateways.
    */
   allowFork?: boolean | undefined;
   /**

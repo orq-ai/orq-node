@@ -24,7 +24,7 @@ export type Include = ClosedEnum<typeof Include>;
 
 export type RetrieveResponseRequest = {
   /**
-   * The ID of the response to retrieve
+   * The ID of the stored response
    */
   responseId: string;
   /**

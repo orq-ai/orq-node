@@ -45,7 +45,7 @@ export type ApiKeyUpdateRequestBody = {
    */
   access?: { [k: string]: string } | undefined;
   /**
-   * Legacy toggle mirrored onto status: false disables, true re-enables.
+   * Deprecated. Use status instead. If both fields are sent, status takes precedence. Otherwise, false disables the key and true re-enables it.
    */
   active?: boolean | undefined;
   constraints?: components.Constraints | undefined;

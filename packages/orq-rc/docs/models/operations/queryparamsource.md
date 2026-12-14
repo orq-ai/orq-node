@@ -1,6 +1,6 @@
 # QueryParamSource
 
-Only return keys of this source.
+The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys.
 
 ## Example Usage
 

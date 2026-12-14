@@ -11,7 +11,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type DeleteResponseRequest = {
   /**
-   * The ID of the response to retrieve
+   * The ID of the stored response
    */
   responseId: string;
 };

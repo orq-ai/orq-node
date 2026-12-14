@@ -13,7 +13,7 @@ import {
 
 export type ResetBudgetConsumptionResponse = {
   /**
-   * Budget after reset; category-wide resets advance its internal counter generation.
+   * Budget defines limits and matching rules used to govern consumption.
    */
   budget?: BudgetRestResponse | undefined;
 };

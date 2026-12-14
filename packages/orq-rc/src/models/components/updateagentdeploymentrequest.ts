@@ -30,8 +30,6 @@ import {
   AgentDeploymentTrigger$outboundSchema,
 } from "./agentdeploymenttrigger.js";
 
-export type UpdateAgentDeploymentRequestMetadata = {};
-
 export type UpdateAgentDeploymentRequest = {
   displayName?: string | undefined;
   description?: string | undefined;
@@ -41,28 +39,8 @@ export type UpdateAgentDeploymentRequest = {
   payload?: AgentDeploymentPayload | undefined;
   budget?: AgentDeploymentBudget | undefined;
   limits?: AgentDeploymentLimits | undefined;
-  metadata?: UpdateAgentDeploymentRequestMetadata | undefined;
+  metadata?: { [k: string]: any } | undefined;
 };
-
-/** @internal */
-export type UpdateAgentDeploymentRequestMetadata$Outbound = {};
-
-/** @internal */
-export const UpdateAgentDeploymentRequestMetadata$outboundSchema: z.ZodType<
-  UpdateAgentDeploymentRequestMetadata$Outbound,
-  z.ZodTypeDef,
-  UpdateAgentDeploymentRequestMetadata
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function updateAgentDeploymentRequestMetadataToJSON(
-  updateAgentDeploymentRequestMetadata: UpdateAgentDeploymentRequestMetadata,
-): string {
-  return JSON.stringify(
-    UpdateAgentDeploymentRequestMetadata$outboundSchema.parse(
-      updateAgentDeploymentRequestMetadata,
-    ),
-  );
-}
 
 /** @internal */
 export type UpdateAgentDeploymentRequest$Outbound = {
@@ -74,7 +52,7 @@ export type UpdateAgentDeploymentRequest$Outbound = {
   payload?: AgentDeploymentPayload$Outbound | undefined;
   budget?: AgentDeploymentBudget$Outbound | undefined;
   limits?: AgentDeploymentLimits$Outbound | undefined;
-  metadata?: UpdateAgentDeploymentRequestMetadata$Outbound | undefined;
+  metadata?: { [k: string]: any } | undefined;
 };
 
 /** @internal */
@@ -92,8 +70,7 @@ export const UpdateAgentDeploymentRequest$outboundSchema: z.ZodType<
     payload: AgentDeploymentPayload$outboundSchema.optional(),
     budget: AgentDeploymentBudget$outboundSchema.optional(),
     limits: AgentDeploymentLimits$outboundSchema.optional(),
-    metadata: z.lazy(() => UpdateAgentDeploymentRequestMetadata$outboundSchema)
-      .optional(),
+    metadata: z.record(z.any()).optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",

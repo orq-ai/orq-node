@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Update a datasource
  *
  * @remarks
- * Updates the display name of a datasource.
+ * Updates the display name and description of a datasource.
  */
 export function knowledgeUpdateDatasource(
   client: OrqCore,

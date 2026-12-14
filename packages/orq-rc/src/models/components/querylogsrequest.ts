@@ -8,10 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type QueryLogsRequest = {
   /**
-   * OQL query string, e.g.
-   *
-   * @remarks
-   *  `fetch logs | filter severity_number > 10 | filter body contains "error"`.
+   * [OQL](https://docs.orq.ai/ai-studio/observability/oql) pipeline of up to 4096 characters, such as `fetch logs | filter severity_number > 10 | filter body contains "error"`.
    */
   oql: string;
   /**

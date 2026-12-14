@@ -30,8 +30,6 @@ import {
   AgentDeploymentTrigger$outboundSchema,
 } from "./agentdeploymenttrigger.js";
 
-export type CreateAgentDeploymentRequestMetadata = {};
-
 export type CreateAgentDeploymentRequest = {
   agentVersion?: string | undefined;
   displayName?: string | undefined;
@@ -40,33 +38,13 @@ export type CreateAgentDeploymentRequest = {
   payload?: AgentDeploymentPayload | undefined;
   budget?: AgentDeploymentBudget | undefined;
   limits?: AgentDeploymentLimits | undefined;
-  metadata?: CreateAgentDeploymentRequestMetadata | undefined;
+  metadata?: { [k: string]: any } | undefined;
   status?: AgentDeploymentStatus | undefined;
   /**
    * Defaults to one derived from display_name.
    */
   key?: string | undefined;
 };
-
-/** @internal */
-export type CreateAgentDeploymentRequestMetadata$Outbound = {};
-
-/** @internal */
-export const CreateAgentDeploymentRequestMetadata$outboundSchema: z.ZodType<
-  CreateAgentDeploymentRequestMetadata$Outbound,
-  z.ZodTypeDef,
-  CreateAgentDeploymentRequestMetadata
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function createAgentDeploymentRequestMetadataToJSON(
-  createAgentDeploymentRequestMetadata: CreateAgentDeploymentRequestMetadata,
-): string {
-  return JSON.stringify(
-    CreateAgentDeploymentRequestMetadata$outboundSchema.parse(
-      createAgentDeploymentRequestMetadata,
-    ),
-  );
-}
 
 /** @internal */
 export type CreateAgentDeploymentRequest$Outbound = {
@@ -77,7 +55,7 @@ export type CreateAgentDeploymentRequest$Outbound = {
   payload?: AgentDeploymentPayload$Outbound | undefined;
   budget?: AgentDeploymentBudget$Outbound | undefined;
   limits?: AgentDeploymentLimits$Outbound | undefined;
-  metadata?: CreateAgentDeploymentRequestMetadata$Outbound | undefined;
+  metadata?: { [k: string]: any } | undefined;
   status?: string | undefined;
   key?: string | undefined;
 };
@@ -96,8 +74,7 @@ export const CreateAgentDeploymentRequest$outboundSchema: z.ZodType<
     payload: AgentDeploymentPayload$outboundSchema.optional(),
     budget: AgentDeploymentBudget$outboundSchema.optional(),
     limits: AgentDeploymentLimits$outboundSchema.optional(),
-    metadata: z.lazy(() => CreateAgentDeploymentRequestMetadata$outboundSchema)
-      .optional(),
+    metadata: z.record(z.any()).optional(),
     status: AgentDeploymentStatus$outboundSchema.optional(),
     key: z.string().optional(),
   }).transform((v) => {

@@ -9,6 +9,9 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 export type GuardrailRuleListRequest = {
   limit?: number | undefined;
   startingAfter?: string | undefined;
+  /**
+   * To fetch the previous page, pass the `_id` of the first rule on the current page. Mutually exclusive with `starting_after`.
+   */
   endingBefore?: string | undefined;
   projectId?: string | undefined;
   search?: string | undefined;

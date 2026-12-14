@@ -12,6 +12,6 @@ let value: DeleteResponseRequest = {
 
 ## Fields
 
-| Field                              | Type                               | Required                           | Description                        |
-| ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| `responseId`                       | *string*                           | :heavy_check_mark:                 | The ID of the response to retrieve |
+| Field                         | Type                          | Required                      | Description                   |
+| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
+| `responseId`                  | *string*                      | :heavy_check_mark:            | The ID of the stored response |

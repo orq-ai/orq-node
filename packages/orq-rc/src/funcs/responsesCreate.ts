@@ -44,7 +44,10 @@ export function responsesCreate(
 ): APIPromise<
   Result<
     operations.CreateRouterResponseResponse,
-    | errors.APIErrorResponse
+    | errors.CreateRouterResponseResponseBody
+    | errors.CreateRouterResponseResponsesResponseBody
+    | errors.CreateRouterResponseResponsesResponseResponseBody
+    | errors.CreateRouterResponseResponsesResponse429ResponseBody
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -70,7 +73,10 @@ async function $do(
   [
     Result<
       operations.CreateRouterResponseResponse,
-      | errors.APIErrorResponse
+      | errors.CreateRouterResponseResponseBody
+      | errors.CreateRouterResponseResponsesResponseBody
+      | errors.CreateRouterResponseResponsesResponseResponseBody
+      | errors.CreateRouterResponseResponsesResponse429ResponseBody
       | OrqError
       | ResponseValidationError
       | ConnectionError
@@ -155,7 +161,10 @@ async function $do(
 
   const [result] = await M.match<
     operations.CreateRouterResponseResponse,
-    | errors.APIErrorResponse
+    | errors.CreateRouterResponseResponseBody
+    | errors.CreateRouterResponseResponsesResponseBody
+    | errors.CreateRouterResponseResponsesResponseResponseBody
+    | errors.CreateRouterResponseResponsesResponse429ResponseBody
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -167,7 +176,19 @@ async function $do(
   >(
     M.json(200, operations.CreateRouterResponseResponse$inboundSchema),
     M.sse(200, operations.CreateRouterResponseResponse$inboundSchema),
-    M.jsonErr([400, 401], errors.APIErrorResponse$inboundSchema),
+    M.jsonErr(400, errors.CreateRouterResponseResponseBody$inboundSchema),
+    M.jsonErr(
+      401,
+      errors.CreateRouterResponseResponsesResponseBody$inboundSchema,
+    ),
+    M.jsonErr(
+      404,
+      errors.CreateRouterResponseResponsesResponseResponseBody$inboundSchema,
+    ),
+    M.jsonErr(
+      429,
+      errors.CreateRouterResponseResponsesResponse429ResponseBody$inboundSchema,
+    ),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

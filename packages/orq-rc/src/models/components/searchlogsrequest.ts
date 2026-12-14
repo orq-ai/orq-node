@@ -20,14 +20,11 @@ export type SearchLogsRequest = {
   from?: Date | undefined;
   to?: Date | undefined;
   /**
-   * Free-text query matched against the body field (case-insensitive).
+   * Case-insensitive text search in the log body. Maximum 512 characters.
    */
   query?: string | undefined;
   /**
-   * How to combine multiple filters: "and" (default) or "or", mirroring
-   *
-   * @remarks
-   *  the traces filter_operator.
+   * Combine filters with `and` or `or`. Defaults to `and`.
    */
   filterOperator?: string | undefined;
   filters?: Array<TraceFilter> | undefined;

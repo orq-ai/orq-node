@@ -60,11 +60,7 @@ export type MonitorWidget = {
    */
   title: string;
   /**
-   * The one query feeding the widget. It maps onto QueryTelemetry; the
-   *
-   * @remarks
-   *  viewer's time range, time zone, and the query mode derived from the
-   *  widget type are supplied at render time.
+   * Supply exactly one query. The widget builds the [Query telemetry](https://docs.orq.ai/reference/telemetry/query-telemetry) request at render time using the viewer's time range, time zone, and the query mode for the widget type.
    */
   queries: Array<MonitorWidgetQuery>;
   /**

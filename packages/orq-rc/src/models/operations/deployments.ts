@@ -218,6 +218,11 @@ export type DeploymentsResponseFormat =
   | DeploymentsResponseFormat5
   | DeploymentsResponseFormat6;
 
+export const DeploymentsBreakpoint = {
+  System: "system",
+} as const;
+export type DeploymentsBreakpoint = ClosedEnum<typeof DeploymentsBreakpoint>;
+
 /**
  * Create a cache control breakpoint. Accepts only the value "ephemeral".
  */
@@ -261,6 +266,7 @@ export type DeploymentsTtl = ClosedEnum<typeof DeploymentsTtl>;
  * Provider-level prompt caching configuration applied to the request. Creates a cache control breakpoint covering the request content. Only supported by `Anthropic` Claude models.
  */
 export type DeploymentsCacheControl = {
+  breakpoint?: DeploymentsBreakpoint | undefined;
   /**
    * Create a cache control breakpoint. Accepts only the value "ephemeral".
    */
@@ -979,6 +985,11 @@ export function deploymentsResponseFormatFromJSON(
 }
 
 /** @internal */
+export const DeploymentsBreakpoint$inboundSchema: z.ZodNativeEnum<
+  typeof DeploymentsBreakpoint
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DeploymentsBreakpoint));
+
+/** @internal */
 export const DeploymentsDeploymentsType$inboundSchema: z.ZodNativeEnum<
   typeof DeploymentsDeploymentsType
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DeploymentsDeploymentsType));
@@ -995,6 +1006,7 @@ export const DeploymentsCacheControl$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    breakpoint: DeploymentsBreakpoint$inboundSchema.optional(),
     type: DeploymentsDeploymentsType$inboundSchema,
     ttl: DeploymentsTtl$inboundSchema.default("5m"),
   })

@@ -8,10 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type CreateAnnotationColumnRequest = {
   /**
-   * ID of the annotation definition. Each row gets one annotation cell per task
-   *
-   * @remarks
-   *  column.
+   * ID of the annotation definition. In [Annotations](https://docs.orq.ai/ai-studio/observability/annotations#create-annotations), select **Edit** on the saved definition and copy the `id` query parameter from the URL. Each row gets one annotation cell per task column.
    */
   annotationId: string;
   /**

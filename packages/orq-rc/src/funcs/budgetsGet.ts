@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Retrieve a budget
  *
  * @remarks
- * Retrieves the metadata for an existing budget by its unique identifier. Returns `NotFound` when the budget does not exist in the caller's workspace. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
+ * Retrieves the metadata for an existing budget by its unique identifier. Returns HTTP 404 when the budget does not exist in the caller's workspace. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets.
  */
 export function budgetsGet(
   client: OrqCore,
@@ -168,7 +168,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.GetBudgetResponse$inboundSchema),
-    M.jsonErr([401, 403], errors.ErrorResponse$inboundSchema),
+    M.jsonErr([401, 403, 404], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

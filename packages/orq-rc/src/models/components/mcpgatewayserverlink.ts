@@ -42,7 +42,7 @@ export type McpGatewayServerLink = {
    */
   alias: string;
   /**
-   * Whether this link contributes tools to the gateway.
+   * Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled.
    */
   enabled?: boolean | undefined;
   /**

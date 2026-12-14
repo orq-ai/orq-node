@@ -8,83 +8,15 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export type Variables = {};
-
-export type AgentDeploymentPayloadMetadata = {};
-
 export type AgentDeploymentPayload = {
   /**
    * Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values.
    */
   input?: any | undefined;
-  variables?: Variables | null | undefined;
+  variables?: { [k: string]: any } | null | undefined;
   memoryEntityId?: string | undefined;
-  metadata?: AgentDeploymentPayloadMetadata | null | undefined;
+  metadata?: { [k: string]: any } | null | undefined;
 };
-
-/** @internal */
-export const Variables$inboundSchema: z.ZodType<
-  Variables,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type Variables$Outbound = {};
-
-/** @internal */
-export const Variables$outboundSchema: z.ZodType<
-  Variables$Outbound,
-  z.ZodTypeDef,
-  Variables
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function variablesToJSON(variables: Variables): string {
-  return JSON.stringify(Variables$outboundSchema.parse(variables));
-}
-export function variablesFromJSON(
-  jsonString: string,
-): SafeParseResult<Variables, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Variables$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Variables' from JSON`,
-  );
-}
-
-/** @internal */
-export const AgentDeploymentPayloadMetadata$inboundSchema: z.ZodType<
-  AgentDeploymentPayloadMetadata,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type AgentDeploymentPayloadMetadata$Outbound = {};
-
-/** @internal */
-export const AgentDeploymentPayloadMetadata$outboundSchema: z.ZodType<
-  AgentDeploymentPayloadMetadata$Outbound,
-  z.ZodTypeDef,
-  AgentDeploymentPayloadMetadata
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function agentDeploymentPayloadMetadataToJSON(
-  agentDeploymentPayloadMetadata: AgentDeploymentPayloadMetadata,
-): string {
-  return JSON.stringify(
-    AgentDeploymentPayloadMetadata$outboundSchema.parse(
-      agentDeploymentPayloadMetadata,
-    ),
-  );
-}
-export function agentDeploymentPayloadMetadataFromJSON(
-  jsonString: string,
-): SafeParseResult<AgentDeploymentPayloadMetadata, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => AgentDeploymentPayloadMetadata$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'AgentDeploymentPayloadMetadata' from JSON`,
-  );
-}
 
 /** @internal */
 export const AgentDeploymentPayload$inboundSchema: z.ZodType<
@@ -94,11 +26,9 @@ export const AgentDeploymentPayload$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     input: z.any().optional(),
-    variables: z.nullable(z.lazy(() => Variables$inboundSchema)).optional(),
+    variables: z.nullable(z.record(z.any())).optional(),
     memory_entity_id: z.string().optional(),
-    metadata: z.nullable(
-      z.lazy(() => AgentDeploymentPayloadMetadata$inboundSchema),
-    ).optional(),
+    metadata: z.nullable(z.record(z.any())).optional(),
   }).transform((v) => {
     return remap$(v, {
       "memory_entity_id": "memoryEntityId",
@@ -108,9 +38,9 @@ export const AgentDeploymentPayload$inboundSchema: z.ZodType<
 /** @internal */
 export type AgentDeploymentPayload$Outbound = {
   input?: any | undefined;
-  variables?: Variables$Outbound | null | undefined;
+  variables?: { [k: string]: any } | null | undefined;
   memory_entity_id?: string | undefined;
-  metadata?: AgentDeploymentPayloadMetadata$Outbound | null | undefined;
+  metadata?: { [k: string]: any } | null | undefined;
 };
 
 /** @internal */
@@ -121,11 +51,9 @@ export const AgentDeploymentPayload$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     input: z.any().optional(),
-    variables: z.nullable(z.lazy(() => Variables$outboundSchema)).optional(),
+    variables: z.nullable(z.record(z.any())).optional(),
     memoryEntityId: z.string().optional(),
-    metadata: z.nullable(
-      z.lazy(() => AgentDeploymentPayloadMetadata$outboundSchema),
-    ).optional(),
+    metadata: z.nullable(z.record(z.any())).optional(),
   }).transform((v) => {
     return remap$(v, {
       memoryEntityId: "memory_entity_id",

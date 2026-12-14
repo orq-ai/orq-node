@@ -8,14 +8,14 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
- * Only return keys of this source.
+ * The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys.
  */
 export const QueryParamSource = {
   Workspace: "workspace",
   Router: "router",
 } as const;
 /**
- * Only return keys of this source.
+ * The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys.
  */
 export type QueryParamSource = ClosedEnum<typeof QueryParamSource>;
 
@@ -25,7 +25,7 @@ export type ApiKeyListRequest = {
    */
   projectId?: string | undefined;
   /**
-   * Only return keys of this source.
+   * The 'workspace' filter includes workspace keys and keys with no recorded source. The 'router' filter selects legacy Router keys.
    */
   source?: QueryParamSource | undefined;
 };

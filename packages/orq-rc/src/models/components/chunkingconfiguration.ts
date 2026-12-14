@@ -217,7 +217,7 @@ export type ChunkingConfiguration1 = {
 };
 
 /**
- * The chunking configuration settings for the datasource. Defaults to the system's standard chunking configuration if not specified.
+ * Omitting this configuration selects the legacy `default` strategy. It splits each page into chunks of up to 500 characters with a 50-character overlap.
  */
 export type ChunkingConfiguration =
   | ChunkingConfiguration1

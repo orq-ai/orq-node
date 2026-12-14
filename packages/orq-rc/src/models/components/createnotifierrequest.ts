@@ -13,7 +13,7 @@ import { NotifierType, NotifierType$outboundSchema } from "./notifiertype.js";
 export type CreateNotifierRequest3Metadata = {};
 
 /**
- * Optional generic webhook headers. Each value may be a string or `{ "secret": true, "value": "..." }`.
+ * Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ "secret": true, "value": "..." }`.
  */
 export type CreateNotifierRequest3Headers = {};
 
@@ -23,7 +23,7 @@ export type CreateNotifierRequest3Headers = {};
 export type GenericWebhookNotifierCreateRequest = {
   type: NotifierType;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types.
+   * Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types.
    */
   webhookUrl: string;
   /**
@@ -31,7 +31,7 @@ export type GenericWebhookNotifierCreateRequest = {
    */
   projectId?: string | undefined;
   /**
-   * Required. Human-readable notifier name.
+   * Required. A nonblank notifier name of up to 255 bytes.
    */
   displayName: string;
   /**
@@ -39,15 +39,15 @@ export type GenericWebhookNotifierCreateRequest = {
    */
   metadata?: CreateNotifierRequest3Metadata | undefined;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types.
+   * Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types.
    */
   emails?: Array<string> | undefined;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types.
+   * Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types.
    */
   incomingWebhookUrl?: string | undefined;
   /**
-   * Optional generic webhook headers. Each value may be a string or `{ "secret": true, "value": "..." }`.
+   * Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ "secret": true, "value": "..." }`.
    */
   headers?: CreateNotifierRequest3Headers | undefined;
 };
@@ -58,7 +58,7 @@ export type GenericWebhookNotifierCreateRequest = {
 export type CreateNotifierRequest2Metadata = {};
 
 /**
- * Optional generic webhook headers. Each value may be a string or `{ "secret": true, "value": "..." }`.
+ * Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ "secret": true, "value": "..." }`.
  */
 export type CreateNotifierRequest2Headers = {};
 
@@ -68,7 +68,7 @@ export type CreateNotifierRequest2Headers = {};
 export type SlackWebhookNotifierCreateRequest = {
   type: NotifierType;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types.
+   * Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types.
    */
   incomingWebhookUrl: string;
   /**
@@ -76,7 +76,7 @@ export type SlackWebhookNotifierCreateRequest = {
    */
   projectId?: string | undefined;
   /**
-   * Required. Human-readable notifier name.
+   * Required. A nonblank notifier name of up to 255 bytes.
    */
   displayName: string;
   /**
@@ -84,15 +84,15 @@ export type SlackWebhookNotifierCreateRequest = {
    */
   metadata?: CreateNotifierRequest2Metadata | undefined;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types.
+   * Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types.
    */
   emails?: Array<string> | undefined;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types.
+   * Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types.
    */
   webhookUrl?: string | undefined;
   /**
-   * Optional generic webhook headers. Each value may be a string or `{ "secret": true, "value": "..." }`.
+   * Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ "secret": true, "value": "..." }`.
    */
   headers?: CreateNotifierRequest2Headers | undefined;
 };
@@ -103,7 +103,7 @@ export type SlackWebhookNotifierCreateRequest = {
 export type CreateNotifierRequestMetadata = {};
 
 /**
- * Optional generic webhook headers. Each value may be a string or `{ "secret": true, "value": "..." }`.
+ * Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ "secret": true, "value": "..." }`.
  */
 export type CreateNotifierRequestHeaders = {};
 
@@ -113,7 +113,7 @@ export type CreateNotifierRequestHeaders = {};
 export type EmailNotifierCreateRequest = {
   type: NotifierType;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_EMAIL`. Omit for other notifier types.
+   * Provide at least one valid email address for `NOTIFIER_TYPE_EMAIL`. Duplicate addresses are removed. Omit for other notifier types.
    */
   emails: Array<string>;
   /**
@@ -121,7 +121,7 @@ export type EmailNotifierCreateRequest = {
    */
   projectId?: string | undefined;
   /**
-   * Required. Human-readable notifier name.
+   * Required. A nonblank notifier name of up to 255 bytes.
    */
   displayName: string;
   /**
@@ -129,15 +129,15 @@ export type EmailNotifierCreateRequest = {
    */
   metadata?: CreateNotifierRequestMetadata | undefined;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types.
+   * Provide an HTTPS URL with a host for `NOTIFIER_TYPE_SLACK_WEBHOOK`. Omit for other notifier types.
    */
   incomingWebhookUrl?: string | undefined;
   /**
-   * Required when `type` is `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types.
+   * Provide an HTTPS URL with a host for `NOTIFIER_TYPE_WEBHOOK`. Omit for other notifier types.
    */
   webhookUrl?: string | undefined;
   /**
-   * Optional generic webhook headers. Each value may be a string or `{ "secret": true, "value": "..." }`.
+   * Optional generic webhook headers. Use nonblank names. Each value must be a string or an object with a boolean `secret` and a nonempty string `value`, such as `{ "secret": true, "value": "..." }`.
    */
   headers?: CreateNotifierRequestHeaders | undefined;
 };

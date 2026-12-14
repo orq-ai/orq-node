@@ -1,6 +1,6 @@
 # FactoryBudgetScope
 
-Per-factory cap. Matches requests from the factory's work units.
+Caps requests from the factory's work units. Available to workspaces with access to the Factories preview. The Node.js SDK includes this scope starting with the 4.20 prerelease.
 
 ## Example Usage
 

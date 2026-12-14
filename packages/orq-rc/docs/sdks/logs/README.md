@@ -82,7 +82,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## listFacets
@@ -152,7 +152,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## listFacetValues
@@ -226,7 +226,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 400, 401             | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## listFields
@@ -295,7 +295,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 401, 403             | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## findPatterns
@@ -371,7 +371,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## query
@@ -449,7 +449,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## search
@@ -519,7 +519,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -593,7 +593,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401, 404             | application/json     |
+| errors.ErrorResponse | 400, 401, 403, 404   | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## context
@@ -675,7 +675,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403, 404   | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## listTraceLogs
@@ -749,5 +749,5 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403        | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
