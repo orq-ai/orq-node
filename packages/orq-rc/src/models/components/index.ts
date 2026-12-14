@@ -923,6 +923,7 @@ export * from "./thinkingparam.js";
 export * from "./thread.js";
 export * from "./threadbilling.js";
 export * from "./threadfilters.js";
+export * from "./threadgitlinks.js";
 export * from "./threadkind.js";
 export * from "./threadusage.js";
 export * from "./timeoutconfig.js";

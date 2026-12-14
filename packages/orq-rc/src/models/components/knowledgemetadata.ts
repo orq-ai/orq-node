@@ -9,9 +9,6 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type KnowledgeMetadata = {
-  wordCount?: number | undefined;
-  documentCount?: number | undefined;
-  sentencesCount?: number | undefined;
   supportEnabled?: boolean | undefined;
   uniqueMetadataFields?: Array<string> | undefined;
 };
@@ -23,16 +20,10 @@ export const KnowledgeMetadata$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    word_count: z.number().int().optional(),
-    document_count: z.number().int().optional(),
-    sentences_count: z.number().int().optional(),
     support_enabled: z.boolean().optional(),
     unique_metadata_fields: z.array(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
-      "word_count": "wordCount",
-      "document_count": "documentCount",
-      "sentences_count": "sentencesCount",
       "support_enabled": "supportEnabled",
       "unique_metadata_fields": "uniqueMetadataFields",
     });

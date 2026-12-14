@@ -8,6 +8,10 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ThreadBilling, ThreadBilling$inboundSchema } from "./threadbilling.js";
+import {
+  ThreadGitLinks,
+  ThreadGitLinks$inboundSchema,
+} from "./threadgitlinks.js";
 import { ThreadKind, ThreadKind$inboundSchema } from "./threadkind.js";
 import { ThreadUsage, ThreadUsage$inboundSchema } from "./threadusage.js";
 
@@ -78,6 +82,7 @@ export type Thread = {
    * Every billed model call in the thread, side calls included. Set for coding-agent threads.
    */
   callsCount?: number | undefined;
+  gitLinks?: ThreadGitLinks | undefined;
 };
 
 /** @internal */
@@ -109,6 +114,7 @@ export const Thread$inboundSchema: z.ZodType<Thread, z.ZodTypeDef, unknown> =
       title_source: z.string().optional(),
       turns_count: z.number().int().optional(),
       calls_count: z.number().int().optional(),
+      git_links: ThreadGitLinks$inboundSchema.optional(),
     }).transform((v) => {
       return remap$(v, {
         "_id": "id",
@@ -122,6 +128,7 @@ export const Thread$inboundSchema: z.ZodType<Thread, z.ZodTypeDef, unknown> =
         "title_source": "titleSource",
         "turns_count": "turnsCount",
         "calls_count": "callsCount",
+        "git_links": "gitLinks",
       });
     })
   );
