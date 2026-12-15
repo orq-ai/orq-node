@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9vbaadccctedrxc9n3an182"
+              default: "reasoning_01m9w2etn9djpnmgxhyxvdf52y"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -41086,7 +41086,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9VBAACEMRC1A43FFJAD1SR5"
+                                default: "01M9W2ETM9MMJ5M22AV2HBEFTY"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50628,7 +50628,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9VBAAEN8QSYCWWSETTWQAYC"
+                                          default: "01M9W2ETPK70SBZJ2EQ67W7MH4"
                                         name:
                                           type: "string"
                                         description:
@@ -52281,7 +52281,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9VBAAF2JGZSAMV5MVJPW7DE"
+                                          default: "01M9W2ETQ1AV3GTJ0SYETM0NV5"
                                         name:
                                           type: "string"
                                         description:
@@ -74771,8 +74771,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "listRuns"
-      x-cli-group: "insights"
-      x-cli-name: "list-runs"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "list"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-cli-list-fields:
@@ -74820,8 +74822,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "runAnalysis"
-      x-cli-group: "insights"
-      x-cli-name: "run"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "start"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-code-samples:
@@ -74862,8 +74866,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "getRun"
-      x-cli-group: "insights"
-      x-cli-name: "get-run"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "get"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-code-samples:
@@ -74903,8 +74909,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "deleteRun"
-      x-cli-group: "insights"
-      x-cli-name: "delete-run"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "delete"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-code-samples:
@@ -74945,8 +74953,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "getRunArtifacts"
-      x-cli-group: "insights"
-      x-cli-name: "get-run-artifacts"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "artifacts"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-code-samples:
@@ -75010,8 +75020,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "listClusters"
-      x-cli-group: "insights"
-      x-cli-name: "list-clusters"
+      x-cli-group:
+        - "insights"
+        - "clusters"
+      x-cli-name: "list"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-cli-list-fields:
@@ -75063,8 +75075,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "getCluster"
-      x-cli-group: "insights"
-      x-cli-name: "get-cluster"
+      x-cli-group:
+        - "insights"
+        - "clusters"
+      x-cli-name: "get"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-code-samples:
@@ -75123,8 +75137,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "listClusterConversations"
-      x-cli-group: "insights"
-      x-cli-name: "list-cluster-conversations"
+      x-cli-group:
+        - "insights"
+        - "clusters"
+      x-cli-name: "conversations"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-cli-list-fields:
@@ -75176,8 +75192,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "cancelRun"
-      x-cli-group: "insights"
-      x-cli-name: "cancel-run"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "cancel"
       x-cli-beta: true
       x-cli-help-section: "Observability"
       x-code-samples:
@@ -75224,14 +75242,18 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "insights"
       x-speakeasy-name-override: "reEvaluateRun"
-      x-cli-group: "insights"
-      x-cli-name: "re-evaluate-run"
+      x-cli-group:
+        - "insights"
+        - "runs"
+      x-cli-name: "re-evaluate"
       x-cli-beta: true
       x-cli-help-section: "Observability"
+      x-cli-hidden: true
+      x-mcp-ignore: true
       x-code-samples:
         - lang: "typescript"
           label: "Node.js (@orq-ai/node 4.20 RC)"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'v2' } });\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await orq.insights.reEvaluateRun({ insightId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V', runId: '01HZXW3A1B2C3D4E5F6G7H8J9K', reEvaluateRunRequest: { judgeModel: 'openai/gpt-5.4-mini', judgeVersion: 'insights-judge-v1' } });\n"
       security:
         - ApiKey: []
   /v2/traces/insights:previewCandidates:
