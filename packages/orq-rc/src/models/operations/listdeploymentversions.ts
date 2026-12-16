@@ -2700,7 +2700,7 @@ export const ListDeploymentVersionsKnowledgeBases$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().default("01M9YA95TPTPBKQ4NB3CEHBF1N"),
+    id: z.string().default("01M9YX167CCJY3WRJK0YQ37YRM"),
     knowledge_id: z.string(),
     configuration: z.union([
       z.lazy(() => KnowledgeBaseLastUserMessage$inboundSchema),
