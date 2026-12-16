@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9zme7dnr158ycdkzn7b4aq4"
+              default: "reasoning_01m9zvd5gp6wxyv78cqf9k7sns"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -4160,6 +4160,7 @@ components:
                     - "otel"
                     - "ai-chat"
                     - "mcp_gateway"
+                    - "factory"
                   description: "orq.ai product"
                 memory:
                   type: "object"
@@ -4252,6 +4253,7 @@ components:
                     - "otel"
                     - "ai-chat"
                     - "mcp_gateway"
+                    - "factory"
                   description: "orq.ai product"
                 memory:
                   type: "object"
@@ -4350,6 +4352,7 @@ components:
                     - "otel"
                     - "ai-chat"
                     - "mcp_gateway"
+                    - "factory"
                   description: "orq.ai product"
                 memory:
                   type: "object"
@@ -41130,7 +41133,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9ZME7D50AQPYHGT477SZQ63"
+                                default: "01M9ZVD5FS68688M82MQYWN5Q7"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50672,7 +50675,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9ZME7EB68WHC55M4GRF8Z7C"
+                                          default: "01M9ZVD5HV24JYYP2EQ84X78W5"
                                         name:
                                           type: "string"
                                         description:
@@ -52325,7 +52328,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9ZME7EJMXJ1FV0VB5FB6YRR"
+                                          default: "01M9ZVD5J6YASSCDTWMZJ5VEQQ"
                                         name:
                                           type: "string"
                                         description:
