@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9yyg3c95nee0dvm0a63ajnt"
+              default: "reasoning_01m9zme7dnr158ycdkzn7b4aq4"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -18148,6 +18148,11 @@ components:
           items:
             $ref: "#/components/schemas/GuardrailRuleGuardrail"
           description: "Guardrails run on the arguments and result of every tool call this gateway serves."
+        workspace_tools:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpWorkspaceTool"
+          description: "Agents and deployments of the workspace served as MCP tools."
     CreateMcpGatewayResponse:
       type: "object"
       properties:
@@ -18239,6 +18244,14 @@ components:
         expected_updated:
           type: "string"
           description: "Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."
+        workspace_tools:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpWorkspaceTool"
+          description: "Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all."
+        clear_workspace_tools:
+          type: "boolean"
+          description: "Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`."
     UpdateMcpGatewayResponse:
       type: "object"
       properties:
@@ -18314,6 +18327,11 @@ components:
           readOnly: true
           type: "string"
           description: "Account that created the gateway."
+        workspace_tools:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpWorkspaceTool"
+          description: "Agents and deployments of the workspace this gateway serves as MCP tools."
     McpGatewayServerLink:
       required:
         - "mcp_server_id"
@@ -18402,6 +18420,22 @@ components:
         theme:
           type: "string"
           description: "Optional background theme this icon was designed for."
+    McpWorkspaceTool:
+      required:
+        - "type"
+        - "id"
+      type: "object"
+      properties:
+        type:
+          $ref: "#/components/schemas/McpWorkspaceToolType"
+        id:
+          type: "string"
+          description: "ID of the agent or deployment. Its latest version always runs."
+        key:
+          readOnly: true
+          type: "string"
+          description: "Key of the agent or deployment when it was added."
+      description: "An agent or deployment a gateway serves as an MCP tool. Anyone who can use the gateway can run it."
     McpGatewayTool:
       type: "object"
       properties:
@@ -18422,7 +18456,7 @@ components:
           description: "JSON Schema for the tool arguments, as advertised upstream."
         mcp_server_id:
           type: "string"
-          description: "Upstream server the exposed tool resolves to."
+          description: "Upstream server the exposed tool resolves to, or `workspace` for an agent or deployment."
         upstream_tool_name:
           type: "string"
           description: "Bare tool name on the upstream server, before namespacing."
@@ -18438,6 +18472,11 @@ components:
           items:
             $ref: "#/components/schemas/McpIcon"
           description: "Icons advertised by the upstream tool."
+        workspace_tool:
+          readOnly: true
+          allOf:
+            - $ref: "#/components/schemas/McpWorkspaceTool"
+          description: "The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."
     McpToolExposure:
       required:
         - "mode"
@@ -18501,6 +18540,11 @@ components:
           type: "array"
           items:
             type: "string"
+    McpWorkspaceToolType:
+      type: "string"
+      enum:
+        - "MCP_WORKSPACE_TOOL_TYPE_AGENT"
+        - "MCP_WORKSPACE_TOOL_TYPE_DEPLOYMENT"
     McpToolAnnotations:
       type: "object"
       properties:
@@ -41086,7 +41130,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9YYG3BBQ1YFC111V003HH44"
+                                default: "01M9ZME7D50AQPYHGT477SZQ63"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50628,7 +50672,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9YYG3DH4WMXNX39QN33GYWB"
+                                          default: "01M9ZME7EB68WHC55M4GRF8Z7C"
                                         name:
                                           type: "string"
                                         description:
@@ -52281,7 +52325,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9YYG3DXTPEDFTRZ4SZR81NP"
+                                          default: "01M9ZME7EJMXJ1FV0VB5FB6YRR"
                                         name:
                                           type: "string"
                                         description:
@@ -84783,7 +84827,7 @@ paths:
             type: "string"
         - name: "mcp_server_id"
           in: "query"
-          description: "Returns only tools contributed by this upstream server."
+          description: "Returns only tools contributed by this upstream server. `workspace` returns only the agents and deployments the gateway serves."
           schema:
             type: "string"
       responses:
