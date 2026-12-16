@@ -31,6 +31,7 @@ export const ToolExecutionFinishedStreamingEventProduct = {
   Otel: "otel",
   AiChat: "ai-chat",
   McpGateway: "mcp_gateway",
+  Factory: "factory",
 } as const;
 /**
  * orq.ai product

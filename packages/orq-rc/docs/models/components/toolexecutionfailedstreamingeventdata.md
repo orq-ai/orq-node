@@ -16,7 +16,7 @@ let value: ToolExecutionFailedStreamingEventData = {
     workspaceId: "<id>",
     agentManifestId: "<id>",
     agentExecutionId: "<id>",
-    product: "memory-stores",
+    product: "generic",
   },
   workflowRunId: "<id>",
 };

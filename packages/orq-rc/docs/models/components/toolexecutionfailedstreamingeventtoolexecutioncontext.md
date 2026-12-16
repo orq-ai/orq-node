@@ -11,7 +11,7 @@ let value: ToolExecutionFailedStreamingEventToolExecutionContext = {
   workspaceId: "<id>",
   agentManifestId: "<id>",
   agentExecutionId: "<id>",
-  product: "spreadsheet_run",
+  product: "llm_evaluator",
 };
 ```
 
