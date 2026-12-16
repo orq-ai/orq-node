@@ -49,7 +49,7 @@ export class Anthropic extends ClientSDK {
    * List models
    *
    * @remarks
-   * Lists the Anthropic-format models available to the workspace, in the Anthropic models list shape.
+   * Lists the Anthropic-format models available to the workspace. Only models shared with the caller's **Project** are returned, in the Anthropic models list shape.
    */
   async list(
     request?: operations.ListAnthropicModelsRequest | undefined,

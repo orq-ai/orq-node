@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List models
  *
  * @remarks
- * Lists the Anthropic-format models available to the workspace, in the Anthropic models list shape.
+ * Lists the Anthropic-format models available to the workspace. Only models shared with the caller's **Project** are returned, in the Anthropic models list shape.
  */
 export function anthropicList(
   client: OrqCore,

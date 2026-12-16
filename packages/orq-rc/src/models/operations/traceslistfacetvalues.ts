@@ -7,10 +7,19 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type TracesListFacetValuesRequest = {
+  /**
+   * Facet field name returned by [List trace facets](/reference/traces/list-trace-facets).
+   */
   field: string;
   from?: Date | undefined;
   to?: Date | undefined;
+  /**
+   * Maximum facet values to return. Defaults to 100; the maximum is 1000.
+   */
   limit?: number | undefined;
+  /**
+   * Combine filters with `and` or `or`. Defaults to `and`.
+   */
   filterOperator?: string | undefined;
   /**
    * Spans every project the caller belongs to instead of the active one.
