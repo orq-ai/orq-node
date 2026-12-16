@@ -34,6 +34,11 @@ import {
   McpToolNaming$outboundSchema,
 } from "./mcptoolnaming.js";
 import {
+  McpWorkspaceToolInput,
+  McpWorkspaceToolInput$Outbound,
+  McpWorkspaceToolInput$outboundSchema,
+} from "./mcpworkspacetoolinput.js";
+import {
   Sharing,
   Sharing$Outbound,
   Sharing$outboundSchema,
@@ -82,6 +87,10 @@ export type CreateMcpGatewayRequest = {
    * Guardrails run on the arguments and result of every tool call this gateway serves.
    */
   guardrails?: Array<GuardrailRuleGuardrail> | undefined;
+  /**
+   * Agents and deployments of the workspace served as MCP tools.
+   */
+  workspaceTools?: Array<McpWorkspaceToolInput> | undefined;
 };
 
 /** @internal */
@@ -98,6 +107,7 @@ export type CreateMcpGatewayRequest$Outbound = {
   icons?: Array<McpIcon$Outbound> | undefined;
   website_url?: string | undefined;
   guardrails?: Array<GuardrailRuleGuardrail$Outbound> | undefined;
+  workspace_tools?: Array<McpWorkspaceToolInput$Outbound> | undefined;
 };
 
 /** @internal */
@@ -119,6 +129,7 @@ export const CreateMcpGatewayRequest$outboundSchema: z.ZodType<
     icons: z.array(McpIcon$outboundSchema).optional(),
     websiteUrl: z.string().optional(),
     guardrails: z.array(GuardrailRuleGuardrail$outboundSchema).optional(),
+    workspaceTools: z.array(McpWorkspaceToolInput$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
@@ -126,6 +137,7 @@ export const CreateMcpGatewayRequest$outboundSchema: z.ZodType<
       toolNaming: "tool_naming",
       skillIds: "skill_ids",
       websiteUrl: "website_url",
+      workspaceTools: "workspace_tools",
     });
   })
 );

@@ -34,6 +34,11 @@ import {
   McpToolNaming$outboundSchema,
 } from "./mcptoolnaming.js";
 import {
+  McpWorkspaceToolInput,
+  McpWorkspaceToolInput$Outbound,
+  McpWorkspaceToolInput$outboundSchema,
+} from "./mcpworkspacetoolinput.js";
+import {
   Sharing,
   Sharing$Outbound,
   Sharing$outboundSchema,
@@ -109,6 +114,14 @@ export type UpdateMcpGatewayRequest = {
    * Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources.
    */
   expectedUpdated?: string | undefined;
+  /**
+   * Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all.
+   */
+  workspaceTools?: Array<McpWorkspaceToolInput> | undefined;
+  /**
+   * Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
+   */
+  clearWorkspaceTools?: boolean | undefined;
 };
 
 /** @internal */
@@ -129,6 +142,8 @@ export type UpdateMcpGatewayRequest$Outbound = {
   website_url?: string | undefined;
   guardrails?: Array<GuardrailRuleGuardrail$Outbound> | undefined;
   expected_updated?: string | undefined;
+  workspace_tools?: Array<McpWorkspaceToolInput$Outbound> | undefined;
+  clear_workspace_tools?: boolean | undefined;
 };
 
 /** @internal */
@@ -154,6 +169,8 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
     websiteUrl: z.string().optional(),
     guardrails: z.array(GuardrailRuleGuardrail$outboundSchema).optional(),
     expectedUpdated: z.string().optional(),
+    workspaceTools: z.array(McpWorkspaceToolInput$outboundSchema).optional(),
+    clearWorkspaceTools: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
@@ -165,6 +182,8 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
       replaceIcons: "replace_icons",
       websiteUrl: "website_url",
       expectedUpdated: "expected_updated",
+      workspaceTools: "workspace_tools",
+      clearWorkspaceTools: "clear_workspace_tools",
     });
   })
 );

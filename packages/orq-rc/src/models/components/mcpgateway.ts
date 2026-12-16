@@ -25,6 +25,10 @@ import {
 } from "./mcpgatewayserverlink.js";
 import { McpIcon, McpIcon$inboundSchema } from "./mcpicon.js";
 import { McpToolNaming, McpToolNaming$inboundSchema } from "./mcptoolnaming.js";
+import {
+  McpWorkspaceTool,
+  McpWorkspaceTool$inboundSchema,
+} from "./mcpworkspacetool.js";
 import { Sharing, Sharing$inboundSchema } from "./sharing.js";
 
 export type McpGateway = {
@@ -94,6 +98,10 @@ export type McpGateway = {
    * Account that created the gateway.
    */
   createdById?: string | undefined;
+  /**
+   * Agents and deployments of the workspace this gateway serves as MCP tools.
+   */
+  workspaceTools?: Array<McpWorkspaceTool> | undefined;
 };
 
 /** @internal */
@@ -121,6 +129,7 @@ export const McpGateway$inboundSchema: z.ZodType<
     website_url: z.string().optional(),
     guardrails: z.array(GuardrailRuleGuardrail$inboundSchema).optional(),
     created_by_id: z.string().optional(),
+    workspace_tools: z.array(McpWorkspaceTool$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "display_name": "displayName",
@@ -131,6 +140,7 @@ export const McpGateway$inboundSchema: z.ZodType<
       "skill_ids": "skillIds",
       "website_url": "websiteUrl",
       "created_by_id": "createdById",
+      "workspace_tools": "workspaceTools",
     });
   })
 );

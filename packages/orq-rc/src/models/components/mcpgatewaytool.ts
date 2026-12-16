@@ -12,11 +12,30 @@ import {
   McpToolAnnotations,
   McpToolAnnotations$inboundSchema,
 } from "./mcptoolannotations.js";
+import {
+  McpWorkspaceToolType,
+  McpWorkspaceToolType$inboundSchema,
+} from "./mcpworkspacetooltype.js";
 
 /**
  * JSON Schema for the tool arguments, as advertised upstream.
  */
 export type InputSchema = {};
+
+/**
+ * The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server.
+ */
+export type WorkspaceTool = {
+  type: McpWorkspaceToolType;
+  /**
+   * ID of the agent or deployment. Its latest version always runs.
+   */
+  id: string;
+  /**
+   * Key of the agent or deployment when it was added.
+   */
+  key?: string | undefined;
+};
 
 export type McpGatewayTool = {
   /**
@@ -40,7 +59,7 @@ export type McpGatewayTool = {
    */
   inputSchema?: InputSchema | undefined;
   /**
-   * Upstream server the exposed tool resolves to.
+   * Upstream server the exposed tool resolves to, or `workspace` for an agent or deployment.
    */
   mcpServerId?: string | undefined;
   /**
@@ -59,6 +78,10 @@ export type McpGatewayTool = {
    * Icons advertised by the upstream tool.
    */
   icons?: Array<McpIcon> | undefined;
+  /**
+   * The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server.
+   */
+  workspaceTool?: WorkspaceTool | undefined;
 };
 
 /** @internal */
@@ -79,6 +102,29 @@ export function inputSchemaFromJSON(
 }
 
 /** @internal */
+export const WorkspaceTool$inboundSchema: z.ZodType<
+  WorkspaceTool,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: McpWorkspaceToolType$inboundSchema,
+    id: z.string(),
+    key: z.string().optional(),
+  })
+);
+
+export function workspaceToolFromJSON(
+  jsonString: string,
+): SafeParseResult<WorkspaceTool, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => WorkspaceTool$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'WorkspaceTool' from JSON`,
+  );
+}
+
+/** @internal */
 export const McpGatewayTool$inboundSchema: z.ZodType<
   McpGatewayTool,
   z.ZodTypeDef,
@@ -95,6 +141,7 @@ export const McpGatewayTool$inboundSchema: z.ZodType<
     title: z.string().optional(),
     annotations: McpToolAnnotations$inboundSchema.optional(),
     icons: z.array(McpIcon$inboundSchema).optional(),
+    workspace_tool: z.lazy(() => WorkspaceTool$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_key": "serverKey",
@@ -102,6 +149,7 @@ export const McpGatewayTool$inboundSchema: z.ZodType<
       "input_schema": "inputSchema",
       "mcp_server_id": "mcpServerId",
       "upstream_tool_name": "upstreamToolName",
+      "workspace_tool": "workspaceTool",
     });
   })
 );

@@ -24,7 +24,7 @@ export type McpGatewayListToolsRequest = {
    */
   endingBefore?: string | undefined;
   /**
-   * Returns only tools contributed by this upstream server.
+   * Returns only tools contributed by this upstream server. `workspace` returns only the agents and deployments the gateway serves.
    */
   mcpServerId?: string | undefined;
 };
