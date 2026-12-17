@@ -27,6 +27,13 @@ go build -C "$bartolo" -o "$work/bartolo" .
 npm_args=(--ignore-scripts --no-audit --no-fund --no-save --no-package-lock --silent)
 npm install --prefix compiler "${npm_args[@]}" typescript@5.9.3
 if [[ "$phase" == generate ]]; then
+  # The root npm package includes .ts and .mjs files recursively.
+  (cd "$repo" && npm pack --ignore-scripts --dry-run --json) > stable.json
+  node <<'JS'
+const [stable] = require("./stable.json");
+const leaked = stable.files.filter(file => file.path.startsWith("scripts/bartolo-rc/"));
+require("node:assert/strict").deepEqual(leaked, [], "RC tooling leaked into the stable package");
+JS
   NODE_PATH="$work/compiler/node_modules" python3 "$tests/rc.py" generate typescript "$repo" "$artifacts" --baseline "$baseline"
   cd sdk
   node "$scripts/stage.mjs" "$rc"
@@ -71,6 +78,19 @@ cd candidate
 cp "$tests"/{typescript.cjs,node_requests.cjs} .
 original="$work/published/node_modules/@orq-ai/node"
 target="$work/candidate/node_modules/@orq-ai/node"
+node - "$original/package.json" "$target/package.json" <<'JS'
+const assert = require("node:assert/strict");
+const [before, after] = process.argv.slice(2).map(file => require(file));
+for (const key of ["name", "version", "type", "main", "types", "engines", "sideEffects", "dependencies",
+  "peerDependencies", "peerDependenciesMeta", "optionalDependencies", "typesVersions"]) {
+  assert.deepEqual(after[key], before[key], "package.json: " + key);
+}
+for (const [path, entry] of Object.entries(before.exports)) {
+  // LangChain has separate types for ESM and CommonJS, exercised above.
+  if (path !== "./langchain") assert.deepEqual(after.exports[path], entry, "exports: " + path);
+}
+console.log("Node · package requirements and existing entry points matched");
+JS
 # Without separate declarations TypeScript can collapse both identical package IDs.
 mkdir reference
 (cd "$original" && find . -name '*.d.ts' ! -path './packages/*' -print0 | tar --null -cf - -T -) | tar -xf - -C reference

@@ -76,24 +76,25 @@ jobs:
           retention-days: 14
           overwrite: true
 
+      # Replays exercise the same artifact handoff as prerelease runs.
       - uses: actions/download-artifact@v8
-        if: inputs.phase == 'compare'
+        if: inputs.phase != 'generate'
         with:
           name: bartolo-node-rc
-          path: candidate
+          path: restored
       - name: Compare installed packages against the exact npm RC
         id: compare
         if: inputs.phase != 'generate'
         shell: bash
         run: |
           set -o pipefail
-          bash sdk/scripts/bartolo-rc/run.sh compare bartolo candidate 2>&1 | tee parity.log
+          bash sdk/scripts/bartolo-rc/run.sh compare bartolo restored 2>&1 | tee parity.log
       - name: Summarize the comparison
         if: always() && (steps.compare.outcome == 'success' || steps.compare.outcome == 'failure')
         run: |
           {
             echo "### Bartolo vs npm · ${{ steps.compare.outcome }}"
-            jq -r '"RC " + .node + " · naming baseline " + .baseline.node + " · OpenAPI SHA-256 " + .schema_sha256' candidate/candidate.json
+            jq -r '"RC " + .node + " · naming baseline " + .baseline.node + " · OpenAPI SHA-256 " + .schema_sha256' restored/candidate.json
             echo
             echo 'Review schema.diff in the candidate artifact before changing generators.'
             if [[ -f parity.log ]]; then
