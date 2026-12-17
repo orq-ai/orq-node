@@ -1,6 +1,6 @@
 # CreateLiveSessionLiveResponse502ResponseBody
 
-OpenAI could not create the session or the gateway could not connect to its usage events.
+The upstream provider could not establish the session.
 
 ## Example Usage
 

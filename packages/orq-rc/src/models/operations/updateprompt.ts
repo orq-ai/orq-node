@@ -1003,6 +1003,7 @@ export const UpdatePromptModelType = {
   Completion: "completion",
   Embedding: "embedding",
   Image: "image",
+  Video: "video",
   Tts: "tts",
   Stt: "stt",
   Rerank: "rerank",

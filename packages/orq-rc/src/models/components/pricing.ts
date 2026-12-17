@@ -21,10 +21,12 @@ import {
 } from "./pricingvariant.js";
 
 export type Pricing = {
+  audioCacheRead?: Price | undefined;
   audioInput?: Price | undefined;
   audioOutput?: Price | undefined;
   audioSession?: Price | undefined;
   audioSessionStandby?: Price | undefined;
+  audioVideoSession?: Price | undefined;
   cacheRead?: Price | undefined;
   cacheWrite12h?: Price | undefined;
   cacheWrite1h?: Price | undefined;
@@ -39,16 +41,21 @@ export type Pricing = {
   search?: Price | undefined;
   textInput?: Price | undefined;
   variants?: Array<PricingVariant> | null | undefined;
+  video?: Price | undefined;
+  videoCacheRead?: Price | undefined;
+  videoInput?: Price | undefined;
 };
 
 /** @internal */
 export const Pricing$inboundSchema: z.ZodType<Pricing, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      audio_cache_read: Price$inboundSchema.optional(),
       audio_input: Price$inboundSchema.optional(),
       audio_output: Price$inboundSchema.optional(),
       audio_session: Price$inboundSchema.optional(),
       audio_session_standby: Price$inboundSchema.optional(),
+      audio_video_session: Price$inboundSchema.optional(),
       cache_read: Price$inboundSchema.optional(),
       cache_write_12h: Price$inboundSchema.optional(),
       cache_write_1h: Price$inboundSchema.optional(),
@@ -63,12 +70,17 @@ export const Pricing$inboundSchema: z.ZodType<Pricing, z.ZodTypeDef, unknown> =
       search: Price$inboundSchema.optional(),
       text_input: Price$inboundSchema.optional(),
       variants: z.nullable(z.array(PricingVariant$inboundSchema)).optional(),
+      video: Price$inboundSchema.optional(),
+      video_cache_read: Price$inboundSchema.optional(),
+      video_input: Price$inboundSchema.optional(),
     }).transform((v) => {
       return remap$(v, {
+        "audio_cache_read": "audioCacheRead",
         "audio_input": "audioInput",
         "audio_output": "audioOutput",
         "audio_session": "audioSession",
         "audio_session_standby": "audioSessionStandby",
+        "audio_video_session": "audioVideoSession",
         "cache_read": "cacheRead",
         "cache_write_12h": "cacheWrite12h",
         "cache_write_1h": "cacheWrite1h",
@@ -77,15 +89,19 @@ export const Pricing$inboundSchema: z.ZodType<Pricing, z.ZodTypeDef, unknown> =
         "image_cache_read": "imageCacheRead",
         "image_input": "imageInput",
         "text_input": "textInput",
+        "video_cache_read": "videoCacheRead",
+        "video_input": "videoInput",
       });
     })
   );
 /** @internal */
 export type Pricing$Outbound = {
+  audio_cache_read?: Price$Outbound | undefined;
   audio_input?: Price$Outbound | undefined;
   audio_output?: Price$Outbound | undefined;
   audio_session?: Price$Outbound | undefined;
   audio_session_standby?: Price$Outbound | undefined;
+  audio_video_session?: Price$Outbound | undefined;
   cache_read?: Price$Outbound | undefined;
   cache_write_12h?: Price$Outbound | undefined;
   cache_write_1h?: Price$Outbound | undefined;
@@ -100,6 +116,9 @@ export type Pricing$Outbound = {
   search?: Price$Outbound | undefined;
   text_input?: Price$Outbound | undefined;
   variants?: Array<PricingVariant$Outbound> | null | undefined;
+  video?: Price$Outbound | undefined;
+  video_cache_read?: Price$Outbound | undefined;
+  video_input?: Price$Outbound | undefined;
 };
 
 /** @internal */
@@ -109,10 +128,12 @@ export const Pricing$outboundSchema: z.ZodType<
   Pricing
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    audioCacheRead: Price$outboundSchema.optional(),
     audioInput: Price$outboundSchema.optional(),
     audioOutput: Price$outboundSchema.optional(),
     audioSession: Price$outboundSchema.optional(),
     audioSessionStandby: Price$outboundSchema.optional(),
+    audioVideoSession: Price$outboundSchema.optional(),
     cacheRead: Price$outboundSchema.optional(),
     cacheWrite12h: Price$outboundSchema.optional(),
     cacheWrite1h: Price$outboundSchema.optional(),
@@ -127,12 +148,17 @@ export const Pricing$outboundSchema: z.ZodType<
     search: Price$outboundSchema.optional(),
     textInput: Price$outboundSchema.optional(),
     variants: z.nullable(z.array(PricingVariant$outboundSchema)).optional(),
+    video: Price$outboundSchema.optional(),
+    videoCacheRead: Price$outboundSchema.optional(),
+    videoInput: Price$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
+      audioCacheRead: "audio_cache_read",
       audioInput: "audio_input",
       audioOutput: "audio_output",
       audioSession: "audio_session",
       audioSessionStandby: "audio_session_standby",
+      audioVideoSession: "audio_video_session",
       cacheRead: "cache_read",
       cacheWrite12h: "cache_write_12h",
       cacheWrite1h: "cache_write_1h",
@@ -141,6 +167,8 @@ export const Pricing$outboundSchema: z.ZodType<
       imageCacheRead: "image_cache_read",
       imageInput: "image_input",
       textInput: "text_input",
+      videoCacheRead: "video_cache_read",
+      videoInput: "video_input",
     });
   })
 );

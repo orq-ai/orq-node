@@ -13,5 +13,5 @@ let value: ModelType = "image";
 ## Values
 
 ```typescript
-"chat" | "completion" | "embedding" | "image" | "tts" | "stt" | "rerank" | "ocr" | "moderation" | "classify" | "vision"
+"chat" | "completion" | "embedding" | "image" | "video" | "tts" | "stt" | "rerank" | "ocr" | "moderation" | "classify" | "vision"
 ```
