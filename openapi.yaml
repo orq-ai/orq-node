@@ -2595,7 +2595,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01m9zvd5gp6wxyv78cqf9k7sns"
+              default: "reasoning_01ma0xwkfx7e6kb1bxjcvm2yfe"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -14498,6 +14498,8 @@ components:
           type: "boolean"
         supports_fine_tuning:
           type: "boolean"
+        supports_google_live_interactions_api:
+          type: "boolean"
         supports_google_realtime_api:
           type: "boolean"
         supports_image_edit:
@@ -14688,6 +14690,8 @@ components:
     Pricing:
       additionalProperties: false
       properties:
+        audio_cache_read:
+          $ref: "#/components/schemas/Price"
         audio_input:
           $ref: "#/components/schemas/Price"
         audio_output:
@@ -14695,6 +14699,8 @@ components:
         audio_session:
           $ref: "#/components/schemas/Price"
         audio_session_standby:
+          $ref: "#/components/schemas/Price"
+        audio_video_session:
           $ref: "#/components/schemas/Price"
         cache_read:
           $ref: "#/components/schemas/Price"
@@ -14728,10 +14734,18 @@ components:
           type:
             - "array"
             - "null"
+        video:
+          $ref: "#/components/schemas/Price"
+        video_cache_read:
+          $ref: "#/components/schemas/Price"
+        video_input:
+          $ref: "#/components/schemas/Price"
       type: "object"
     PricingVariant:
       additionalProperties: false
       properties:
+        audio_cache_read:
+          $ref: "#/components/schemas/Price"
         audio_input:
           $ref: "#/components/schemas/Price"
         audio_output:
@@ -14739,6 +14753,8 @@ components:
         audio_session:
           $ref: "#/components/schemas/Price"
         audio_session_standby:
+          $ref: "#/components/schemas/Price"
+        audio_video_session:
           $ref: "#/components/schemas/Price"
         cache_read:
           $ref: "#/components/schemas/Price"
@@ -14765,6 +14781,12 @@ components:
         search:
           $ref: "#/components/schemas/Price"
         text_input:
+          $ref: "#/components/schemas/Price"
+        video:
+          $ref: "#/components/schemas/Price"
+        video_cache_read:
+          $ref: "#/components/schemas/Price"
+        video_input:
           $ref: "#/components/schemas/Price"
         when:
           type: "string"
@@ -39891,6 +39913,7 @@ paths:
                                 - "completion"
                                 - "embedding"
                                 - "image"
+                                - "video"
                                 - "tts"
                                 - "stt"
                                 - "rerank"
@@ -40398,6 +40421,7 @@ paths:
                                 - "completion"
                                 - "embedding"
                                 - "image"
+                                - "video"
                                 - "tts"
                                 - "stt"
                                 - "rerank"
@@ -40804,6 +40828,7 @@ paths:
                                   - "completion"
                                   - "embedding"
                                   - "image"
+                                  - "video"
                                   - "tts"
                                   - "stt"
                                   - "rerank"
@@ -41162,7 +41187,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01M9ZVD5FS68688M82MQYWN5Q7"
+                                default: "01MA0XWKF78VZDKWEA9CNWQ28W"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -42302,6 +42327,7 @@ paths:
                       - "completion"
                       - "embedding"
                       - "image"
+                      - "video"
                       - "tts"
                       - "stt"
                       - "rerank"
@@ -50708,7 +50734,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9ZVD5HV24JYYP2EQ84X78W5"
+                                          default: "01MA0XWKGSNHBNBP9G4S22E0WA"
                                         name:
                                           type: "string"
                                         description:
@@ -52362,7 +52388,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01M9ZVD5J6YASSCDTWMZJ5VEQQ"
+                                          default: "01MA0XWKH25QZ55GYG38ZS8WT2"
                                         name:
                                           type: "string"
                                         description:
@@ -53015,6 +53041,7 @@ paths:
                                 - "completion"
                                 - "embedding"
                                 - "image"
+                                - "video"
                                 - "tts"
                                 - "stt"
                                 - "rerank"
@@ -54890,6 +54917,7 @@ paths:
                           - "completion"
                           - "embedding"
                           - "image"
+                          - "video"
                           - "tts"
                           - "stt"
                           - "rerank"
@@ -56054,6 +56082,7 @@ paths:
                           - "completion"
                           - "embedding"
                           - "image"
+                          - "video"
                           - "tts"
                           - "stt"
                           - "rerank"
@@ -57950,6 +57979,7 @@ paths:
                           - "completion"
                           - "embedding"
                           - "image"
+                          - "video"
                           - "tts"
                           - "stt"
                           - "rerank"
@@ -59169,6 +59199,7 @@ paths:
                                     - "completion"
                                     - "embedding"
                                     - "image"
+                                    - "video"
                                     - "tts"
                                     - "stt"
                                     - "rerank"
@@ -60334,6 +60365,7 @@ paths:
                               - "completion"
                               - "embedding"
                               - "image"
+                              - "video"
                               - "tts"
                               - "stt"
                               - "rerank"
@@ -101561,7 +101593,7 @@ paths:
         - ApiKey: []
   /v3/router/live/sessions:
     post:
-      description: "Exchanges a WebRTC SDP offer for an answer and starts a GPT-Live session. Apply the returned answer to the peer connection and send Live events over the data channel. Requires an API key with `realtime.execute`.\n\nVoice usage is billed by the second at the active or standby rate. Set `wake_policy.type` to `speech` to start inference on speech. Set `idle_timeout_s` to return the session to standby after inactivity. Use client delegation to run backend work in your application."
+      description: "Exchanges a WebRTC SDP offer for an answer and starts an OpenAI or Google Live session. Apply the returned answer to the peer connection and send Live events over the data channel. Requires an API key with `realtime.execute`.\n\nGoogle Live sessions use the workspace Google AI integration and accept native Google session configuration. For OpenAI Live, voice usage is billed by the second at the active or standby rate. Set `wake_policy.type` to `speech` to start inference on speech. Set `idle_timeout_s` to return the session to standby after inactivity. Use client delegation to run backend work in your application."
       operationId: "create-live-session"
       requestBody:
         content:
@@ -101754,7 +101786,7 @@ paths:
                 required:
                   - "error"
                 type: "object"
-          description: "OpenAI could not create the session or the gateway could not connect to its usage events."
+          description: "The upstream provider could not establish the session."
         "503":
           content:
             application/json:
