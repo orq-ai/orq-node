@@ -16,7 +16,6 @@ import { Budgets } from "./budgets.lazy.js";
 import { Chunking } from "./chunking.lazy.js";
 import { Datasets } from "./datasets.lazy.js";
 import { Deployments } from "./deployments.lazy.js";
-import { Environments } from "./environments.lazy.js";
 import { Evals } from "./evals.lazy.js";
 import { Experiments } from "./experiments.lazy.js";
 import { Feedback } from "./feedback.lazy.js";
@@ -205,11 +204,6 @@ export class Orq extends ClientSDK {
   private _budgets?: Budgets;
   get budgets(): Budgets {
     return (this._budgets ??= new Budgets(this._options));
-  }
-
-  private _environments?: Environments;
-  get environments(): Environments {
-    return (this._environments ??= new Environments(this._options));
   }
 
   private _files?: Files;
