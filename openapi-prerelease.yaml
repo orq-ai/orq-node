@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01ma0xwkfx7e6kb1bxjcvm2yfe"
+              default: "reasoning_01ma3w3f1czfaqhbgr9b9t4khq"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -41158,7 +41158,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MA0XWKF78VZDKWEA9CNWQ28W"
+                                default: "01MA3W3F0SKSHVY0B25TGX6RQ6"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50701,7 +50701,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA0XWKGSNHBNBP9G4S22E0WA"
+                                          default: "01MA3W3F24J6FRP6GT0CNJWVXF"
                                         name:
                                           type: "string"
                                         description:
@@ -52354,7 +52354,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA0XWKH25QZ55GYG38ZS8WT2"
+                                          default: "01MA3W3F2BFVM7TC5XW8GVZY9T"
                                         name:
                                           type: "string"
                                         description:
@@ -83269,16 +83269,11 @@ paths:
       x-cli-group: "environments"
       x-cli-name: "list"
       x-cli-help-section: "Administration"
+      x-speakeasy-ignore: true
       x-code-samples:
         - lang: "curl"
           label: "Core - List project environments"
           source: "curl --get 'https://my.orq.ai/v3/environments' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'project_id=proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V' \\\n  --data-urlencode 'limit=25'\n"
-        - lang: "python"
-          label: "Python - List project environments"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.environments.list(\n    project_id=\"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n    limit=25,\n)\n\nfor environment in page.data:\n    print(environment.environment_id, environment.display_name)\n"
-        - lang: "typescript"
-          label: "Node.js - List project environments"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await client.environments.list({\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  limit: 25,\n});\nconsole.log(result.data);\n"
       security:
         - ApiKey: []
     post:
@@ -83311,16 +83306,11 @@ paths:
       x-cli-group: "environments"
       x-cli-name: "create"
       x-cli-help-section: "Administration"
+      x-speakeasy-ignore: true
       x-code-samples:
         - lang: "curl"
           label: "Core - Create a project environment"
           source: "curl --request POST \\\n  --url 'https://my.orq.ai/v3/environments' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"slug\": \"production\",\n    \"display_name\": \"Production\",\n    \"description\": \"Customer-facing production workloads\",\n    \"project_id\": \"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\"\n  }'\n"
-        - lang: "python"
-          label: "Python - Create a project environment"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.environments.create(\n    slug=\"production\",\n    display_name=\"Production\",\n    description=\"Customer-facing production workloads\",\n    project_id=\"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n)\n\nprint(result.environment.environment_id)\n"
-        - lang: "typescript"
-          label: "Node.js - Create a project environment"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await client.environments.create({\n  slug: 'production',\n  displayName: 'Production',\n  description: 'Customer-facing production workloads',\n  projectId: 'proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n});\nconsole.log(result.environment.id);\n"
       security:
         - ApiKey: []
   /v3/environments/{environment_id}:
@@ -83354,16 +83344,11 @@ paths:
       x-cli-group: "environments"
       x-cli-name: "get"
       x-cli-help-section: "Administration"
+      x-speakeasy-ignore: true
       x-code-samples:
         - lang: "curl"
           label: "Core - Retrieve an environment"
           source: "curl --request GET \\\n  --url 'https://my.orq.ai/v3/environments/env_01jz2r3s4t5v6w7x8y9z0abcde' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-        - lang: "python"
-          label: "Python - Retrieve an environment"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.environments.get(\n    environment_id=\"env_01jz2r3s4t5v6w7x8y9z0abcde\",\n)\n\nprint(result.environment)\n"
-        - lang: "typescript"
-          label: "Node.js - Retrieve an environment"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await client.environments.get({\n  environmentId: 'env_01jz2r3s4t5v6w7x8y9z0abcde',\n});\nconsole.log(result.environment);\n"
       security:
         - ApiKey: []
     delete:
@@ -83396,16 +83381,11 @@ paths:
       x-cli-group: "environments"
       x-cli-name: "delete"
       x-cli-help-section: "Administration"
+      x-speakeasy-ignore: true
       x-code-samples:
         - lang: "curl"
           label: "Core - Delete an environment"
           source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v3/environments/env_01jz2r3s4t5v6w7x8y9z0abcde' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-        - lang: "python"
-          label: "Python - Delete an environment"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclient.environments.delete(\n    environment_id=\"env_01jz2r3s4t5v6w7x8y9z0abcde\",\n)\n"
-        - lang: "typescript"
-          label: "Node.js - Delete an environment"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait client.environments.delete({\n  environmentId: 'env_01jz2r3s4t5v6w7x8y9z0abcde',\n});\n"
       security:
         - ApiKey: []
     patch:
@@ -83444,16 +83424,11 @@ paths:
       x-cli-group: "environments"
       x-cli-name: "update"
       x-cli-help-section: "Administration"
+      x-speakeasy-ignore: true
       x-code-samples:
         - lang: "curl"
           label: "Core - Update an environment"
           source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v3/environments/env_01jz2r3s4t5v6w7x8y9z0abcde' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Production EU\"\n  }'\n"
-        - lang: "python"
-          label: "Python - Update an environment"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.environments.update(\n    environment_id=\"env_01jz2r3s4t5v6w7x8y9z0abcde\",\n    display_name=\"Production EU\",\n)\n\nprint(result.environment)\n"
-        - lang: "typescript"
-          label: "Node.js - Update an environment"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst result = await client.environments.update({\n  environmentId: 'env_01jz2r3s4t5v6w7x8y9z0abcde',\n  updateEnvironmentRequest: {\n    displayName: 'Production EU',\n  },\n});\nconsole.log(result.environment);\n"
       security:
         - ApiKey: []
   /v3/submit-feedback:
