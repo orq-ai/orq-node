@@ -2595,7 +2595,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01ma4xw5pynpwmjxvje4fd9qmd"
+              default: "reasoning_01ma5q9d06w5fjc4evdekr3dj5"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -13917,6 +13917,9 @@ components:
           type: "string"
         supports_image_edit:
           type: "boolean"
+        supports_responses_api:
+          description: "Use the OpenAI Responses API when validating this model and mark it as supporting the Responses API."
+          type: "boolean"
         supports_strict_tool:
           type: "boolean"
         supports_tool_calling:
@@ -14992,6 +14995,8 @@ components:
         region:
           type: "string"
         supports_image_edit:
+          type: "boolean"
+        supports_responses_api:
           type: "boolean"
         supports_strict_tool:
           type: "boolean"
@@ -18122,6 +18127,110 @@ components:
       type: "string"
       enum:
         - "DOMAIN_GROUP_WORKSPACE_ADMIN"
+    ListMcpGatewayPoliciesResponse:
+      type: "object"
+      properties:
+        object:
+          type: "string"
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpGatewayPolicy"
+    CreateMcpGatewayPolicyRequest:
+      required:
+        - "display_name"
+        - "action"
+        - "condition"
+      type: "object"
+      properties:
+        display_name:
+          type: "string"
+        description:
+          type: "string"
+        action:
+          $ref: "#/components/schemas/McpGatewayPolicyAction"
+        condition:
+          type: "string"
+          description: "CEL expression that decides when the policy matches. It must compile and return a boolean."
+        condition_config:
+          type: "object"
+          description: "Policy builder state that produced `condition`."
+    CreateMcpGatewayPolicyResponse:
+      type: "object"
+      properties:
+        policy:
+          $ref: "#/components/schemas/McpGatewayPolicy"
+    DeleteMcpGatewayPolicyResponse:
+      type: "object"
+      properties: {}
+      description: "The response body is empty when the delete succeeds."
+    UpdateMcpGatewayPolicyRequest:
+      required: []
+      type: "object"
+      properties:
+        display_name:
+          type: "string"
+        description:
+          type: "string"
+        action:
+          $ref: "#/components/schemas/McpGatewayPolicyAction"
+        condition:
+          type: "string"
+          description: "Replaces the condition. It must compile and return a boolean."
+        condition_config:
+          type: "object"
+          description: "Replaces the policy builder state; sent together with `condition`."
+    UpdateMcpGatewayPolicyResponse:
+      type: "object"
+      properties:
+        policy:
+          $ref: "#/components/schemas/McpGatewayPolicy"
+    McpGatewayPolicy:
+      type: "object"
+      properties:
+        id:
+          readOnly: true
+          type: "string"
+          description: "Unique identifier of the policy."
+        workspace_id:
+          readOnly: true
+          type: "string"
+        gateway_id:
+          readOnly: true
+          type: "string"
+          description: "Gateway the policy belongs to."
+        display_name:
+          type: "string"
+        description:
+          type: "string"
+        action:
+          $ref: "#/components/schemas/McpGatewayPolicyAction"
+        condition:
+          type: "string"
+          description: "CEL expression that decides when the policy matches. It reads `caller.principals`, `caller.claims`, `item.id`, `item.refs`, `item.name`, `item.kind`, `item.server`, `item.annotations`, `args` and `project`."
+        condition_config:
+          type: "object"
+          description: "Policy builder state that produced `condition`, kept so Studio can edit it again."
+        created_at:
+          readOnly: true
+          type: "string"
+          format: "date-time"
+        updated_at:
+          readOnly: true
+          type: "string"
+          format: "date-time"
+        created_by_id:
+          readOnly: true
+          type: "string"
+        updated_by_id:
+          readOnly: true
+          type: "string"
+      description: "McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches."
+    McpGatewayPolicyAction:
+      type: "string"
+      enum:
+        - "MCP_GATEWAY_POLICY_ACTION_BLOCK"
+        - "MCP_GATEWAY_POLICY_ACTION_MONITOR"
     ListMcpGatewaysResponse:
       type: "object"
       properties:
@@ -18404,6 +18513,10 @@ components:
           description: "Which upstream resources and templates this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link."
         prompt_exposure:
           $ref: "#/components/schemas/McpPromptExposure"
+        caller_context:
+          allOf:
+            - $ref: "#/components/schemas/McpCallerContext"
+          description: "What this server learns about the caller of each request. Omission preserves an existing link's setting and sends nothing on a new link."
     McpToolNaming:
       type: "string"
       enum:
@@ -18584,6 +18697,18 @@ components:
           type: "array"
           items:
             type: "string"
+    McpCallerContext:
+      type: "object"
+      properties:
+        signed_token:
+          type: "boolean"
+          description: "Sends a JWT signed by orq.ai in the X-Orq-Context header, with the caller's workspace, kind, IDs, Teams and groups. The upstream verifies it with the workspace federation JWKS."
+        headers:
+          type: "object"
+          additionalProperties:
+            type: "string"
+          description: "Headers whose values are templates over the caller, such as {{caller.claims.region}}. A header whose value renders empty is not sent."
+      description: "Caller context the gateway forwards to an upstream server."
     McpWorkspaceToolType:
       type: "string"
       enum:
@@ -41200,7 +41325,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MA4XW5P0MNXAWPVAQ2V5X174"
+                                default: "01MA5Q9CZFE7M0A30C63B5E01G"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50747,7 +50872,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA4XW5R5ERMEQNR9EE4QVNTW"
+                                          default: "01MA5Q9D15RQK3H858828R6JF1"
                                         name:
                                           type: "string"
                                         description:
@@ -52401,7 +52526,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA4XW5RHEEJ4CZ8HV74SG4DZ"
+                                          default: "01MA5Q9D1FYV8PP531THPMGC5X"
                                         name:
                                           type: "string"
                                         description:
@@ -80139,6 +80264,9 @@ paths:
                   type: "string"
                 supports_image_edit:
                   type: "boolean"
+                supports_responses_api:
+                  description: "Use the OpenAI Responses API when validating this model and mark it as supporting the Responses API."
+                  type: "boolean"
                 supports_strict_tool:
                   type: "boolean"
                 supports_tool_calling:
@@ -80359,6 +80487,8 @@ paths:
                 region:
                   type: "string"
                 supports_image_edit:
+                  type: "boolean"
+                supports_responses_api:
                   type: "boolean"
                 supports_strict_tool:
                   type: "boolean"
@@ -84747,6 +84877,204 @@ paths:
       x-cli-group: "management-keys"
       x-cli-name: "update"
       x-cli-help-section: "Administration"
+      security:
+        - ApiKey: []
+  /v2/mcp-gateways/{gateway_id}/policies:
+    get:
+      tags:
+        - "MCP Gateway"
+      summary: "List MCP gateway policies"
+      description: "Returns the policies that block or monitor what callers use inside a gateway."
+      operationId: "McpGatewayPolicyList"
+      parameters:
+        - name: "gateway_id"
+          in: "path"
+          description: "Unique identifier of the MCP gateway."
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListMcpGatewayPoliciesResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "mcpGatewayPolicies"
+      x-speakeasy-name-override: "list"
+      x-cli-group: "mcpGatewayPolicies"
+      x-cli-name: "list"
+      x-cli-help-section: "AI Gateway"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - List MCP gateway policies"
+          source: "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "python"
+          label: "Python - List MCP gateway policies"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npolicies = client.mcp_gateway_policies.list(gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor policy in policies.data:\n    print(policy.display_name, policy.action)\n"
+        - lang: "typescript"
+          label: "Node.js - List MCP gateway policies"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst policies = await client.mcpGatewayPolicies.list({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const policy of policies.data) {\n  console.log(policy.displayName, policy.action);\n}\n"
+      security:
+        - ApiKey: []
+    post:
+      tags:
+        - "MCP Gateway"
+      summary: "Create an MCP gateway policy"
+      description: "Creates a policy that blocks or monitors calls to a gateway when its condition matches. The change applies to the next call."
+      operationId: "McpGatewayPolicyCreate"
+      parameters:
+        - name: "gateway_id"
+          in: "path"
+          description: "Unique identifier of the MCP gateway."
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMcpGatewayPolicyRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateMcpGatewayPolicyResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "mcpGatewayPolicies"
+      x-speakeasy-name-override: "create"
+      x-cli-group: "mcpGatewayPolicies"
+      x-cli-name: "create"
+      x-cli-help-section: "AI Gateway"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Create MCP gateway policy"
+          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Only Core Team deletes issues\",\n    \"action\": \"MCP_GATEWAY_POLICY_ACTION_BLOCK\",\n    \"condition\": \"\\\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\\\" in item.refs && !(\\\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\\\" in caller.principals)\"\n  }'\n"
+        - lang: "python"
+          label: "Python - Create MCP gateway policy"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_gateway_policies.create(\n    display_name=\"Only Core Team deletes issues\",\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    action=\"MCP_GATEWAY_POLICY_ACTION_BLOCK\",\n    condition='\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\" in item.refs && !(\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\" in caller.principals)',\n)\n\nprint(result.policy.id)\n"
+        - lang: "typescript"
+          label: "Node.js - Create MCP gateway policy"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.create({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  createMcpGatewayPolicyRequest: {\n    displayName: 'Only Core Team deletes issues',\n    action: 'MCP_GATEWAY_POLICY_ACTION_BLOCK',\n    condition: '\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\" in item.refs && !(\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\" in caller.principals)',\n  },\n});\n\nconsole.log(result.policy?.id);\n"
+      security:
+        - ApiKey: []
+  /v2/mcp-gateways/{gateway_id}/policies/{id}:
+    delete:
+      tags:
+        - "MCP Gateway"
+      summary: "Delete an MCP gateway policy"
+      description: "Deletes a policy. The response body is empty when the delete succeeds."
+      operationId: "McpGatewayPolicyDelete"
+      parameters:
+        - name: "gateway_id"
+          in: "path"
+          description: "Unique identifier of the MCP gateway."
+          required: true
+          schema:
+            type: "string"
+        - name: "id"
+          in: "path"
+          description: "Unique identifier of the policy."
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteMcpGatewayPolicyResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "mcpGatewayPolicies"
+      x-speakeasy-name-override: "delete"
+      x-cli-group: "mcpGatewayPolicies"
+      x-cli-name: "delete"
+      x-cli-help-section: "AI Gateway"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Delete MCP gateway policy"
+          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies/mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "python"
+          label: "Python - Delete MCP gateway policy"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclient.mcp_gateway_policies.delete(\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ\",\n)\n"
+        - lang: "typescript"
+          label: "Node.js - Delete MCP gateway policy"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nawait client.mcpGatewayPolicies.delete({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: 'mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ',\n});\n"
+      security:
+        - ApiKey: []
+    patch:
+      tags:
+        - "MCP Gateway"
+      summary: "Update an MCP gateway policy"
+      description: "Updates a policy. Omitted fields keep their current values."
+      operationId: "McpGatewayPolicyUpdate"
+      parameters:
+        - name: "gateway_id"
+          in: "path"
+          description: "Unique identifier of the MCP gateway."
+          required: true
+          schema:
+            type: "string"
+        - name: "id"
+          in: "path"
+          description: "Unique identifier of the policy."
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMcpGatewayPolicyRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateMcpGatewayPolicyResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "mcpGatewayPolicies"
+      x-speakeasy-name-override: "update"
+      x-cli-group: "mcpGatewayPolicies"
+      x-cli-name: "update"
+      x-cli-help-section: "AI Gateway"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Update MCP gateway policy"
+          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies/mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"action\": \"MCP_GATEWAY_POLICY_ACTION_MONITOR\" }'\n"
+        - lang: "python"
+          label: "Python - Update MCP gateway policy"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_gateway_policies.update(\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ\",\n    action=\"MCP_GATEWAY_POLICY_ACTION_MONITOR\",\n)\n\nprint(result.policy.action)\n"
+        - lang: "typescript"
+          label: "Node.js - Update MCP gateway policy"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.update({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: 'mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ',\n  updateMcpGatewayPolicyRequest: { action: 'MCP_GATEWAY_POLICY_ACTION_MONITOR' },\n});\n\nconsole.log(result.policy?.action);\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways:
