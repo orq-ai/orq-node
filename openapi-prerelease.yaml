@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01ma3w3f1czfaqhbgr9b9t4khq"
+              default: "reasoning_01ma4dwnf2qhgmha1pamfz6qr2"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -8972,6 +8972,11 @@ components:
             type: "number"
             format: "double"
           description: "Per-entity confidence cutoff overrides. An override REPLACES the global\n `threshold` for that type and may sit above or below it: the gateway\n lowers the first-pass floor it sends the detector to the smallest value\n in the map, and every selected type carries its own cutoff, so a\n sub-global override detects MORE of that type without widening the rest.\n\n This only tunes confidence; it never changes which types are covered.\n Coverage is decided by `entities` alone, so every key here must also\n appear in `entities` — a key that does not is rejected, as is any key at\n all when `entities` is empty.\n\n Declarative [0,1] bound mirrors existing constraint on `threshold`."
+        mappings:
+          type: "object"
+          additionalProperties:
+            type: "string"
+          description: "The `mappings` returned by the earlier Redact calls of the same\n conversation. A value already in it keeps its placeholder, and new values\n are numbered after the highest existing index of their type, so\n `<PERSON_1>` refers to the same person on every call. The response returns\n these mappings merged with the new ones, ready for the next call.\n\n Every value in it of at least 3 characters is replaced wherever it\n appears in `text`, whatever `entities` and `threshold` select. At most\n 1000 entries, each value at most 512 characters. With `mappings`, `text`\n is limited to 100,000 characters."
     RedactResponse:
       type: "object"
       properties:
@@ -41158,7 +41163,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MA3W3F0SKSHVY0B25TGX6RQ6"
+                                default: "01MA4DWNEB25Q2BWNFM6X6B32X"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50701,7 +50706,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA3W3F24J6FRP6GT0CNJWVXF"
+                                          default: "01MA4DWNFZCYMQFASZMH22CK66"
                                         name:
                                           type: "string"
                                         description:
@@ -52354,7 +52359,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA3W3F2BFVM7TC5XW8GVZY9T"
+                                          default: "01MA4DWNG8QD35SYSR3KACMX49"
                                         name:
                                           type: "string"
                                         description:
