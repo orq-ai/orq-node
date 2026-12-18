@@ -56,6 +56,10 @@ export type ModelCreateOpenAILikeRequestBody = {
   outputCost?: number | undefined;
   region: string;
   supportsImageEdit?: boolean | undefined;
+  /**
+   * Use the OpenAI Responses API when validating this model and mark it as supporting the Responses API.
+   */
+  supportsResponsesApi?: boolean | undefined;
   supportsStrictTool?: boolean | undefined;
   supportsToolCalling?: boolean | undefined;
   supportsVision?: boolean | undefined;
@@ -134,6 +138,7 @@ export type ModelCreateOpenAILikeRequestBody$Outbound = {
   output_cost?: number | undefined;
   region: string;
   supports_image_edit?: boolean | undefined;
+  supports_responses_api?: boolean | undefined;
   supports_strict_tool?: boolean | undefined;
   supports_tool_calling?: boolean | undefined;
   supports_vision?: boolean | undefined;
@@ -167,6 +172,7 @@ export const ModelCreateOpenAILikeRequestBody$outboundSchema: z.ZodType<
     outputCost: z.number().optional(),
     region: z.string(),
     supportsImageEdit: z.boolean().optional(),
+    supportsResponsesApi: z.boolean().optional(),
     supportsStrictTool: z.boolean().optional(),
     supportsToolCalling: z.boolean().optional(),
     supportsVision: z.boolean().optional(),
@@ -189,6 +195,7 @@ export const ModelCreateOpenAILikeRequestBody$outboundSchema: z.ZodType<
       outboundConnectionId: "outbound_connection_id",
       outputCost: "output_cost",
       supportsImageEdit: "supports_image_edit",
+      supportsResponsesApi: "supports_responses_api",
       supportsStrictTool: "supports_strict_tool",
       supportsToolCalling: "supports_tool_calling",
       supportsVision: "supports_vision",

@@ -8,6 +8,12 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  McpCallerContext,
+  McpCallerContext$inboundSchema,
+  McpCallerContext$Outbound,
+  McpCallerContext$outboundSchema,
+} from "./mcpcallercontext.js";
+import {
   McpPromptExposure,
   McpPromptExposure$inboundSchema,
   McpPromptExposure$Outbound,
@@ -58,6 +64,10 @@ export type McpGatewayServerLink = {
    */
   resourceExposure?: McpResourceExposure | undefined;
   promptExposure?: McpPromptExposure | undefined;
+  /**
+   * What this server learns about the caller of each request. Omission preserves an existing link's setting and sends nothing on a new link.
+   */
+  callerContext?: McpCallerContext | undefined;
 };
 
 /** @internal */
@@ -74,6 +84,7 @@ export const McpGatewayServerLink$inboundSchema: z.ZodType<
     skill_exposure: McpSkillExposure$inboundSchema.optional(),
     resource_exposure: McpResourceExposure$inboundSchema.optional(),
     prompt_exposure: McpPromptExposure$inboundSchema.optional(),
+    caller_context: McpCallerContext$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "mcp_server_id": "mcpServerId",
@@ -81,6 +92,7 @@ export const McpGatewayServerLink$inboundSchema: z.ZodType<
       "skill_exposure": "skillExposure",
       "resource_exposure": "resourceExposure",
       "prompt_exposure": "promptExposure",
+      "caller_context": "callerContext",
     });
   })
 );
@@ -93,6 +105,7 @@ export type McpGatewayServerLink$Outbound = {
   skill_exposure?: McpSkillExposure$Outbound | undefined;
   resource_exposure?: McpResourceExposure$Outbound | undefined;
   prompt_exposure?: McpPromptExposure$Outbound | undefined;
+  caller_context?: McpCallerContext$Outbound | undefined;
 };
 
 /** @internal */
@@ -109,6 +122,7 @@ export const McpGatewayServerLink$outboundSchema: z.ZodType<
     skillExposure: McpSkillExposure$outboundSchema.optional(),
     resourceExposure: McpResourceExposure$outboundSchema.optional(),
     promptExposure: McpPromptExposure$outboundSchema.optional(),
+    callerContext: McpCallerContext$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       mcpServerId: "mcp_server_id",
@@ -116,6 +130,7 @@ export const McpGatewayServerLink$outboundSchema: z.ZodType<
       skillExposure: "skill_exposure",
       resourceExposure: "resource_exposure",
       promptExposure: "prompt_exposure",
+      callerContext: "caller_context",
     });
   })
 );

@@ -29,6 +29,7 @@ import { Knowledge } from "./knowledge.js";
 import { Live } from "./live.js";
 import { Logs } from "./logs.js";
 import { ManagementKeys } from "./managementkeys.js";
+import { McpGatewayPolicies } from "./mcpgatewaypolicies.js";
 import { McpGateways } from "./mcpgateways.js";
 import { McpServers } from "./mcpservers.js";
 import { MemoryStores } from "./memorystores.js";
@@ -229,6 +230,11 @@ export class Orq extends ClientSDK {
   private _managementKeys?: ManagementKeys;
   get managementKeys(): ManagementKeys {
     return (this._managementKeys ??= new ManagementKeys(this._options));
+  }
+
+  private _mcpGatewayPolicies?: McpGatewayPolicies;
+  get mcpGatewayPolicies(): McpGatewayPolicies {
+    return (this._mcpGatewayPolicies ??= new McpGatewayPolicies(this._options));
   }
 
   private _mcpGateways?: McpGateways;
