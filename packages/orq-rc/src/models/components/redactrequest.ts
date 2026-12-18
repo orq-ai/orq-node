@@ -51,6 +51,21 @@ export type RedactRequest = {
    *  Declarative [0,1] bound mirrors existing constraint on `threshold`.
    */
   entityThresholds?: { [k: string]: number } | undefined;
+  /**
+   * The `mappings` returned by the earlier Redact calls of the same
+   *
+   * @remarks
+   *  conversation. A value already in it keeps its placeholder, and new values
+   *  are numbered after the highest existing index of their type, so
+   *  `<PERSON_1>` refers to the same person on every call. The response returns
+   *  these mappings merged with the new ones, ready for the next call.
+   *
+   *  Every value in it of at least 3 characters is replaced wherever it
+   *  appears in `text`, whatever `entities` and `threshold` select. At most
+   *  1000 entries, each value at most 512 characters. With `mappings`, `text`
+   *  is limited to 100,000 characters.
+   */
+  mappings?: { [k: string]: string } | undefined;
 };
 
 /** @internal */
@@ -61,6 +76,7 @@ export type RedactRequest$Outbound = {
   regions?: Array<string> | undefined;
   entities?: Array<string> | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
+  mappings?: { [k: string]: string } | undefined;
 };
 
 /** @internal */
@@ -76,6 +92,7 @@ export const RedactRequest$outboundSchema: z.ZodType<
     regions: z.array(z.string()).optional(),
     entities: z.array(z.string()).optional(),
     entityThresholds: z.record(z.number()).optional(),
+    mappings: z.record(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       entityThresholds: "entity_thresholds",
