@@ -2595,7 +2595,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01ma4dwnf2qhgmha1pamfz6qr2"
+              default: "reasoning_01ma4xw5pynpwmjxvje4fd9qmd"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -22880,6 +22880,14 @@ components:
         identity:
           $ref: "#/components/schemas/ResponseIdentity"
           description: "The identity to attach to the trace."
+        inference_geo:
+          description: "TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe."
+          enum:
+            - "us"
+          type: "string"
+        long_context:
+          description: "TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe."
+          type: "boolean"
         metadata:
           additionalProperties:
             type: "string"
@@ -41192,7 +41200,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MA4DWNEB25Q2BWNFM6X6B32X"
+                                default: "01MA4XW5P0MNXAWPVAQ2V5X174"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50739,7 +50747,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA4DWNFZCYMQFASZMH22CK66"
+                                          default: "01MA4XW5R5ERMEQNR9EE4QVNTW"
                                         name:
                                           type: "string"
                                         description:
@@ -52393,7 +52401,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA4DWNG8QD35SYSR3KACMX49"
+                                          default: "01MA4XW5RHEEJ4CZ8HV74SG4DZ"
                                         name:
                                           type: "string"
                                         description:
@@ -98882,6 +98890,14 @@ paths:
                 identity:
                   $ref: "#/components/schemas/ResponseIdentity"
                   description: "The identity to attach to the trace."
+                inference_geo:
+                  description: "TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe."
+                  enum:
+                    - "us"
+                  type: "string"
+                long_context:
+                  description: "TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe."
+                  type: "boolean"
                 metadata:
                   additionalProperties:
                     type: "string"
@@ -99737,6 +99753,14 @@ paths:
                 identity:
                   $ref: "#/components/schemas/ResponseIdentity"
                   description: "The identity to attach to the trace."
+                inference_geo:
+                  description: "TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe."
+                  enum:
+                    - "us"
+                  type: "string"
+                long_context:
+                  description: "TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe."
+                  type: "boolean"
                 metadata:
                   additionalProperties:
                     type: "string"
