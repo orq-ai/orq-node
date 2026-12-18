@@ -5,9 +5,23 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+
+/**
+ * TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe.
+ */
+export const CreateDecisionsInferenceGeo = {
+  Us: "us",
+} as const;
+/**
+ * TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe.
+ */
+export type CreateDecisionsInferenceGeo = ClosedEnum<
+  typeof CreateDecisionsInferenceGeo
+>;
 
 /**
  * The evaluation prompt for this question. A string, an object or an array. Native OpenAI also accepts arrays of input_text, input_image and input_json parts. Question parts cannot contain prompt cache breakpoints.
@@ -154,6 +168,14 @@ export type CreateDecisionsRequestBody = {
   fallbacks?: Array<components.FallbackConfig> | null | undefined;
   identity?: components.ResponseIdentity | undefined;
   /**
+   * TypeSafe only. Set to us to restrict inference to the United States at 1.1 times the applicable token price. Omit for automatic routing. All fallbacks must use TypeSafe.
+   */
+  inferenceGeo?: CreateDecisionsInferenceGeo | undefined;
+  /**
+   * TypeSafe only. Opt in to the experimental 262k token limit per request and per question, including state, at the same token price. Defaults to 64k per request and 32k per question. All fallbacks must use TypeSafe.
+   */
+  longContext?: boolean | undefined;
+  /**
    * Key-value metadata attached to the trace.
    */
   metadata?: { [k: string]: string } | undefined;
@@ -203,6 +225,13 @@ export type CreateDecisionsResponseBody = {
   telemetry?: components.ResponseTelemetry | undefined;
   usage: components.ClassifyUsage;
 };
+
+/** @internal */
+export const CreateDecisionsInferenceGeo$outboundSchema: z.ZodNativeEnum<
+  typeof CreateDecisionsInferenceGeo
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDecisionsInferenceGeo)
+);
 
 /** @internal */
 export type CreateDecisionsQuestionsRouterDecisionsRequestRequestBodyInstructions$Outbound =
@@ -572,6 +601,8 @@ export type CreateDecisionsRequestBody$Outbound = {
   fallback_on_codes?: Array<number> | null | undefined;
   fallbacks?: Array<components.FallbackConfig$Outbound> | null | undefined;
   identity?: components.ResponseIdentity$Outbound | undefined;
+  inference_geo?: string | undefined;
+  long_context?: boolean | undefined;
   metadata?: { [k: string]: string } | undefined;
   model: string;
   name?: string | undefined;
@@ -604,6 +635,8 @@ export const CreateDecisionsRequestBody$outboundSchema: z.ZodType<
     fallbacks: z.nullable(z.array(components.FallbackConfig$outboundSchema))
       .optional(),
     identity: components.ResponseIdentity$outboundSchema.optional(),
+    inferenceGeo: CreateDecisionsInferenceGeo$outboundSchema.optional(),
+    longContext: z.boolean().optional(),
     metadata: z.record(z.string()).optional(),
     model: z.string(),
     name: z.string().optional(),
@@ -622,6 +655,8 @@ export const CreateDecisionsRequestBody$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       fallbackOnCodes: "fallback_on_codes",
+      inferenceGeo: "inference_geo",
+      longContext: "long_context",
       promptCacheKey: "prompt_cache_key",
       promptCacheOptions: "prompt_cache_options",
     });
