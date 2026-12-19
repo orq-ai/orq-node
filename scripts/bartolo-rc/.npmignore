@@ -1,0 +1,2 @@
+# The stable package's root rules include .ts and .mjs files recursively.
+*
