@@ -72,7 +72,7 @@ export type Session = {
    */
   instructions?: string | undefined;
   /**
-   * Gateway model ID, such as openai/gpt-live-1.1.
+   * Gateway model ID, such as openai/gpt-live-1.2.
    */
   model: string;
   wakePolicy?: WakePolicy | undefined;

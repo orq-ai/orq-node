@@ -26,7 +26,7 @@ async function run() {
   const result = await orq.live.createSession({
     session: {
       idleTimeoutS: 15,
-      model: "openai/gpt-live-1.1",
+      model: "openai/gpt-live-1.2",
       wakePolicy: {
         type: "speech",
       },
@@ -61,7 +61,7 @@ async function run() {
   const res = await liveCreateSession(orq, {
     session: {
       idleTimeoutS: 15,
-      model: "openai/gpt-live-1.1",
+      model: "openai/gpt-live-1.2",
       wakePolicy: {
         type: "speech",
       },

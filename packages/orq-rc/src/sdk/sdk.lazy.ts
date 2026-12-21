@@ -41,10 +41,12 @@ import { Notifiers } from "./notifiers.lazy.js";
 import { Pii } from "./pii.lazy.js";
 import { Projects } from "./projects.lazy.js";
 import { Prompts } from "./prompts.lazy.js";
+import { Realtime } from "./realtime.lazy.js";
 import { Reporting } from "./reporting.lazy.js";
 import { Responses } from "./responses.lazy.js";
 import { Router } from "./router.lazy.js";
 import { RoutingRules } from "./routingrules.lazy.js";
+import { Sandboxes } from "./sandboxes.lazy.js";
 import { Schedules } from "./schedules.lazy.js";
 import { Sessions } from "./sessions.lazy.js";
 import { Skills } from "./skills.lazy.js";
@@ -277,6 +279,11 @@ export class Orq extends ClientSDK {
     return (this._routingRules ??= new RoutingRules(this._options));
   }
 
+  private _sandboxes?: Sandboxes;
+  get sandboxes(): Sandboxes {
+    return (this._sandboxes ??= new Sandboxes(this._options));
+  }
+
   private _sessions?: Sessions;
   get sessions(): Sessions {
     return (this._sessions ??= new Sessions(this._options));
@@ -350,6 +357,11 @@ export class Orq extends ClientSDK {
   private _live?: Live;
   get live(): Live {
     return (this._live ??= new Live(this._options));
+  }
+
+  private _realtime?: Realtime;
+  get realtime(): Realtime {
+    return (this._realtime ??= new Realtime(this._options));
   }
 
   private _websearch?: Websearch;

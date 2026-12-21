@@ -41,10 +41,12 @@ import { Notifiers } from "./notifiers.js";
 import { Pii } from "./pii.js";
 import { Projects } from "./projects.js";
 import { Prompts } from "./prompts.js";
+import { Realtime } from "./realtime.js";
 import { Reporting } from "./reporting.js";
 import { Responses } from "./responses.js";
 import { Router } from "./router.js";
 import { RoutingRules } from "./routingrules.js";
+import { Sandboxes } from "./sandboxes.js";
 import { Schedules } from "./schedules.js";
 import { Sessions } from "./sessions.js";
 import { Skills } from "./skills.js";
@@ -277,6 +279,11 @@ export class Orq extends ClientSDK {
     return (this._routingRules ??= new RoutingRules(this._options));
   }
 
+  private _sandboxes?: Sandboxes;
+  get sandboxes(): Sandboxes {
+    return (this._sandboxes ??= new Sandboxes(this._options));
+  }
+
   private _sessions?: Sessions;
   get sessions(): Sessions {
     return (this._sessions ??= new Sessions(this._options));
@@ -350,6 +357,11 @@ export class Orq extends ClientSDK {
   private _live?: Live;
   get live(): Live {
     return (this._live ??= new Live(this._options));
+  }
+
+  private _realtime?: Realtime;
+  get realtime(): Realtime {
+    return (this._realtime ??= new Realtime(this._options));
   }
 
   private _websearch?: Websearch;

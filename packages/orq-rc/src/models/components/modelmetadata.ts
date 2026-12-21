@@ -119,6 +119,7 @@ export type ModelMetadata = {
   supportsDeveloperMessage?: boolean | undefined;
   supportsDirectCost?: boolean | undefined;
   supportsDistillation?: boolean | undefined;
+  supportsElevenlabsRealtimeApi?: boolean | undefined;
   supportsExtendedThinking?: boolean | undefined;
   supportsFineTuning?: boolean | undefined;
   supportsGoogleLiveInteractionsApi?: boolean | undefined;
@@ -266,6 +267,7 @@ export const ModelMetadata$inboundSchema: z.ZodType<
     supports_developer_message: z.boolean().optional(),
     supports_direct_cost: z.boolean().optional(),
     supports_distillation: z.boolean().optional(),
+    supports_elevenlabs_realtime_api: z.boolean().optional(),
     supports_extended_thinking: z.boolean().optional(),
     supports_fine_tuning: z.boolean().optional(),
     supports_google_live_interactions_api: z.boolean().optional(),
@@ -405,6 +407,7 @@ export const ModelMetadata$inboundSchema: z.ZodType<
       "supports_developer_message": "supportsDeveloperMessage",
       "supports_direct_cost": "supportsDirectCost",
       "supports_distillation": "supportsDistillation",
+      "supports_elevenlabs_realtime_api": "supportsElevenlabsRealtimeApi",
       "supports_extended_thinking": "supportsExtendedThinking",
       "supports_fine_tuning": "supportsFineTuning",
       "supports_google_live_interactions_api":
@@ -551,6 +554,7 @@ export type ModelMetadata$Outbound = {
   supports_developer_message?: boolean | undefined;
   supports_direct_cost?: boolean | undefined;
   supports_distillation?: boolean | undefined;
+  supports_elevenlabs_realtime_api?: boolean | undefined;
   supports_extended_thinking?: boolean | undefined;
   supports_fine_tuning?: boolean | undefined;
   supports_google_live_interactions_api?: boolean | undefined;
@@ -698,6 +702,7 @@ export const ModelMetadata$outboundSchema: z.ZodType<
     supportsDeveloperMessage: z.boolean().optional(),
     supportsDirectCost: z.boolean().optional(),
     supportsDistillation: z.boolean().optional(),
+    supportsElevenlabsRealtimeApi: z.boolean().optional(),
     supportsExtendedThinking: z.boolean().optional(),
     supportsFineTuning: z.boolean().optional(),
     supportsGoogleLiveInteractionsApi: z.boolean().optional(),
@@ -835,6 +840,7 @@ export const ModelMetadata$outboundSchema: z.ZodType<
       supportsDeveloperMessage: "supports_developer_message",
       supportsDirectCost: "supports_direct_cost",
       supportsDistillation: "supports_distillation",
+      supportsElevenlabsRealtimeApi: "supports_elevenlabs_realtime_api",
       supportsExtendedThinking: "supports_extended_thinking",
       supportsFineTuning: "supports_fine_tuning",
       supportsGoogleLiveInteractionsApi:
