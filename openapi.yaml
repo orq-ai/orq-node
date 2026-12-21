@@ -2595,7 +2595,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01ma5q9d06w5fjc4evdekr3dj5"
+              default: "reasoning_01mabmf01q9y4z3dcrc72c78v8"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -14502,6 +14502,8 @@ components:
           type: "boolean"
         supports_distillation:
           type: "boolean"
+        supports_elevenlabs_realtime_api:
+          type: "boolean"
         supports_extended_thinking:
           type: "boolean"
         supports_fine_tuning:
@@ -20913,6 +20915,354 @@ components:
         threshold:
           type: "number"
           format: "double"
+    ListSandboxesResponse:
+      required:
+        - "data"
+        - "has_more"
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Sandbox"
+        has_more:
+          type: "boolean"
+        summary:
+          description: "Null unless include_summary is true."
+          anyOf:
+            - allOf:
+                - $ref: "#/components/schemas/SandboxInventorySummary"
+            - type: "null"
+    CreateSandboxRequest:
+      required:
+        - "project_id"
+        - "idempotency_key"
+      type: "object"
+      properties:
+        project_id:
+          type: "string"
+        idempotency_key:
+          type: "string"
+        idle_timeout_seconds:
+          maximum: 900
+          minimum: 10
+          type: "integer"
+          description: "Defaults to 300. Retention is set separately by the operator."
+          format: "int32"
+        image_id:
+          pattern: "^[a-z][a-z0-9-]{0,61}[a-z0-9]$"
+          type: "string"
+          description: "An ID from GET /v3/sandboxes/images for this project. Omit to use its default. Registry URLs and tags are not accepted."
+    Sandbox:
+      required:
+        - "id"
+        - "project_id"
+        - "image_id"
+        - "state"
+        - "revision"
+        - "idle_timeout_seconds"
+        - "created_at"
+        - "expires_at"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+        project_id:
+          type: "string"
+        state:
+          enum:
+            - "created"
+            - "starting"
+            - "running"
+            - "stopping"
+            - "suspended"
+            - "failed"
+            - "deleting"
+          type: "string"
+          description: "A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry."
+        revision:
+          type: "string"
+        idle_timeout_seconds:
+          type: "integer"
+          format: "int32"
+        created_at:
+          type: "string"
+          format: "date-time"
+        expires_at:
+          type: "string"
+          format: "date-time"
+        checkpoint_generation:
+          type: "integer"
+          format: "int32"
+        image_id:
+          type: "string"
+          description: "Project image chosen at creation. Create a new sandbox to change the image."
+    ListSandboxImagesResponse:
+      required:
+        - "data"
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/SandboxImage"
+    DeleteSandboxResponse:
+      required:
+        - "deleted"
+      type: "object"
+      properties:
+        deleted:
+          type: "boolean"
+    UpdateSandboxRequest:
+      required:
+        - "idle_timeout_seconds"
+        - "revision"
+      type: "object"
+      properties:
+        idle_timeout_seconds:
+          maximum: 900
+          minimum: 10
+          type: "integer"
+          format: "int32"
+        revision:
+          type: "string"
+          description: "Use the revision from the latest sandbox response."
+    ListSandboxCommandsResponse:
+      required:
+        - "data"
+        - "has_more"
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/SandboxCommand"
+        has_more:
+          type: "boolean"
+    RunSandboxCommandRequest:
+      required:
+        - "idempotency_key"
+        - "argv"
+      type: "object"
+      properties:
+        idempotency_key:
+          type: "string"
+        argv:
+          maxItems: 128
+          minItems: 1
+          type: "array"
+          items:
+            type: "string"
+          description: "Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."
+        timeout_seconds:
+          maximum: 120
+          minimum: 1
+          type: "integer"
+          description: "Defaults to 30 seconds."
+          format: "int32"
+        detached:
+          type: "boolean"
+        suspend_after:
+          type: "boolean"
+          description: "Start suspension as soon as the command finishes."
+    SandboxCommand:
+      required:
+        - "id"
+        - "sandbox_id"
+        - "state"
+        - "created_at"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+        sandbox_id:
+          type: "string"
+        state:
+          enum:
+            - "running"
+            - "completed"
+            - "timed_out"
+            - "canceled"
+            - "failed"
+            - "interrupted"
+          type: "string"
+          description: "Check exit_code when completed. An interrupted outcome is uncertain. Inspect the workspace before starting another command."
+        exit_code:
+          type: "integer"
+          format: "int32"
+        stdout:
+          type: "string"
+          description: "Final stdout, limited to 64 KiB. Base64 in JSON."
+          format: "byte"
+        stderr:
+          type: "string"
+          description: "Final stderr, limited to 64 KiB. Base64 in JSON."
+          format: "byte"
+        truncated:
+          type: "boolean"
+        created_at:
+          type: "string"
+          format: "date-time"
+        finished_at:
+          type:
+            - "string"
+            - "null"
+          format: "date-time"
+        duration_milliseconds:
+          type: "string"
+        cpu_milliseconds:
+          type: "string"
+        peak_memory_bytes:
+          type: "string"
+    ReadSandboxFileResponse:
+      required:
+        - "data"
+      type: "object"
+      properties:
+        data:
+          type: "string"
+          description: "File contents in base64."
+          format: "byte"
+    WriteSandboxFileRequest:
+      required:
+        - "path"
+        - "data"
+      type: "object"
+      properties:
+        path:
+          type: "string"
+          description: "Relative workspace path without parent segments."
+        data:
+          type: "string"
+          description: "Base64-encoded contents, up to 1 MiB decoded. Use an empty string for a zero-byte file."
+          format: "byte"
+    SandboxFileInfo:
+      required:
+        - "path"
+        - "size_bytes"
+        - "is_directory"
+        - "modified_at"
+      type: "object"
+      properties:
+        path:
+          type: "string"
+        size_bytes:
+          type: "string"
+        is_directory:
+          type: "boolean"
+        modified_at:
+          type: "string"
+          format: "date-time"
+    DeleteSandboxFileResponse:
+      required:
+        - "deleted"
+      type: "object"
+      properties:
+        deleted:
+          type: "boolean"
+    ListSandboxFilesResponse:
+      required:
+        - "data"
+      type: "object"
+      properties:
+        data:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/SandboxFileInfo"
+    CreateSandboxDirectoryRequest:
+      required:
+        - "path"
+      type: "object"
+      properties:
+        path:
+          type: "string"
+          description: "Relative workspace path without parent segments."
+    GetSandboxUsageResponse:
+      required:
+        - "reserved_milliseconds"
+        - "activations"
+        - "commands"
+        - "command_duration_milliseconds"
+        - "command_cpu_milliseconds"
+        - "peak_command_memory_bytes"
+        - "bytes_read"
+        - "bytes_written"
+        - "cpu_millicores"
+        - "memory_bytes"
+      type: "object"
+      properties:
+        reserved_milliseconds:
+          type: "string"
+          description: "Time from reserving compute until release, including startup, idle and checkpoint time. This is not a customer invoice."
+        activations:
+          type: "string"
+        commands:
+          type: "string"
+        command_duration_milliseconds:
+          type: "string"
+        command_cpu_milliseconds:
+          type: "string"
+          description: "Guest-reported process CPU time. Use reservations to estimate infrastructure cost."
+        peak_command_memory_bytes:
+          type: "string"
+          description: "Largest guest-reported process RSS across completed commands."
+        bytes_read:
+          type: "string"
+        bytes_written:
+          type: "string"
+        cpu_millicores:
+          type: "string"
+          description: "CPU limit while active. Multiply by reserved_milliseconds and divide by 1000000 to obtain reserved vCPU seconds."
+        memory_bytes:
+          type: "string"
+          description: "Memory limit while active."
+    SandboxInventorySummary:
+      required:
+        - "bucket_hours"
+        - "buckets"
+      type: "object"
+      properties:
+        bucket_hours:
+          type: "integer"
+          description: "Width of each UTC creation time bucket in hours."
+          format: "int32"
+        buckets:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/SandboxInventoryBucket"
+          description: "Nonempty buckets of retained sandboxes by creation time and current state."
+    SandboxImage:
+      required:
+        - "id"
+        - "is_default"
+        - "cpu_millicores"
+        - "memory_bytes"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          description: "Project-approved identifier to use as image_id when creating a sandbox."
+        is_default:
+          type: "boolean"
+        cpu_millicores:
+          type: "string"
+        memory_bytes:
+          type: "string"
+    SandboxInventoryBucket:
+      required:
+        - "start"
+        - "state"
+        - "count"
+      type: "object"
+      properties:
+        start:
+          type: "string"
+          format: "date-time"
+        state:
+          type: "string"
+        count:
+          type: "integer"
+          format: "int32"
     CreateThreadRequest:
       required:
         - "external_id"
@@ -35800,6 +36150,65 @@ components:
         - "input_tokens_details"
         - "output_tokens_details"
       type: "object"
+    RealtimeModel:
+      additionalProperties: false
+      properties:
+        created:
+          description: "Unix timestamp in seconds when the model was added."
+          format: "int64"
+          type: "integer"
+        default_protocol:
+          description: "Event format when the protocol query parameter is omitted."
+          type: "string"
+        id:
+          description: "Provider and model ID for the realtime WebSocket."
+          examples:
+            - "meta/muse-realtime-voice-1.0"
+          type: "string"
+        input_modalities:
+          description: "Input types across supported transports."
+          items:
+            type: "string"
+          type: "array"
+        object:
+          enum:
+            - "model"
+          type: "string"
+        output_modalities:
+          description: "Output types, including speech transcripts."
+          items:
+            type: "string"
+          type: "array"
+        owned_by:
+          description: "Provider of the realtime endpoint."
+          type: "string"
+        protocol_options:
+          description: "Accepted values for the optional protocol query parameter. An empty list means the model only accepts native events."
+          items:
+            type: "string"
+          type: "array"
+        requires_provider_key:
+          description: "Whether the WebSocket route requires a workspace provider key. Direct Google WebRTC always needs a Google AI integration."
+          type: "boolean"
+        supports_tools:
+          description: "Accepts client function tools in session.update."
+          type: "boolean"
+        supports_webrtc:
+          description: "Accepts an SDP offer on the Live sessions endpoint."
+          type: "boolean"
+      required:
+        - "id"
+        - "object"
+        - "owned_by"
+        - "created"
+        - "default_protocol"
+        - "protocol_options"
+        - "input_modalities"
+        - "output_modalities"
+        - "supports_tools"
+        - "supports_webrtc"
+        - "requires_provider_key"
+      type: "object"
     Reasoning:
       additionalProperties: false
       properties:
@@ -41325,7 +41734,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MA5Q9CZFE7M0A30C63B5E01G"
+                                default: "01MABMF011FW2WV28E4PGNDK6P"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -50872,7 +51281,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA5Q9D15RQK3H858828R6JF1"
+                                          default: "01MABMF02M4F1F68RMTT06VDH4"
                                         name:
                                           type: "string"
                                         description:
@@ -52526,7 +52935,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MA5Q9D1FYV8PP531THPMGC5X"
+                                          default: "01MABMF02XV9GNAHNFX05KN6PS"
                                         name:
                                           type: "string"
                                         description:
@@ -87470,6 +87879,679 @@ paths:
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst rule = await client.routingRules.update({\n  routingRuleId: 'rrl_01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  updateRoutingRuleRequest: {\n    enabled: true,\n    priority: 10,\n    modelsConfig: {\n      mode: 'fallback',\n      models: [{ model: 'openai/gpt-5' }],\n      fallbackOnCodes: [429, 503],\n    },\n  },\n});\n\nconsole.log(rule.updatedAt);\n"
       security:
         - ApiKey: []
+  /v3/sandboxes:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "List sandboxes"
+      description: "List retained sandboxes in a project, newest ID first. Filters apply before pagination. Set include_summary to true to also count all retained sandboxes in the project by creation time and current state. The summary ignores row filters and pagination."
+      operationId: "ListSandboxes"
+      parameters:
+        - name: "project_id"
+          in: "query"
+          schema:
+            type: "string"
+          required: true
+        - name: "limit"
+          in: "query"
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "starting_after"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "state"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "id_prefix"
+          in: "query"
+          schema:
+            type: "string"
+        - name: "include_summary"
+          in: "query"
+          schema:
+            type: "boolean"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListSandboxesResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "list"
+      security:
+        - ApiKey: []
+    post:
+      tags:
+        - "Sandboxes"
+      summary: "Create sandbox"
+      description: "Create a sandbox with a project-approved image. Omit image_id for the project default. The image stays fixed across stops and resumes. Reuse the same API key, idempotency key and settings to return the same retained sandbox. Creation does not allocate compute."
+      operationId: "CreateSandbox"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSandboxRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sandbox"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "create"
+      x-code-samples:
+        - lang: "curl"
+          label: "Create a workspace without allocating compute"
+          source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"project_id\": \"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\",\n    \"idempotency_key\": \"report-318\",\n    \"idle_timeout_seconds\": 60\n  }'\n"
+        - lang: "curl"
+          label: "Choose an image ID from the project catalog"
+          source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data \"{\n    \\\"project_id\\\": \\\"$PROJECT_ID\\\",\n    \\\"idempotency_key\\\": \\\"report-319\\\",\n    \\\"image_id\\\": \\\"$IMAGE_ID\\\"\n  }\"\n"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/images:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "List sandbox images"
+      description: "List the approved image IDs and resource limits for this project. Exactly one is the default. Listing images does not allocate compute."
+      operationId: "ListSandboxImages"
+      parameters:
+        - name: "project_id"
+          in: "query"
+          schema:
+            type: "string"
+          required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListSandboxImagesResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "listImages"
+      x-code-samples:
+        - lang: "curl"
+          label: "Find the images approved for a project"
+          source: "curl \"$ORQ_BASE_URL/v3/sandboxes/images?project_id=$PROJECT_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "Get sandbox"
+      description: "Read sandbox state without waking it."
+      operationId: "GetSandbox"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sandbox"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "get"
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - "Sandboxes"
+      summary: "Delete sandbox"
+      description: "Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first."
+      operationId: "DeleteSandbox"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteSandboxResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "delete"
+      security:
+        - ApiKey: []
+    patch:
+      tags:
+        - "Sandboxes"
+      summary: "Update sandbox"
+      description: "Change the idle timeout using the current sandbox revision."
+      operationId: "UpdateSandbox"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSandboxRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sandbox"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "update"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/commands:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "List command history"
+      description: "List recent commands without arguments or output, newest ID first."
+      operationId: "ListSandboxCommands"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "limit"
+          in: "query"
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "starting_after"
+          in: "query"
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListSandboxCommandsResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "listCommands"
+      security:
+        - ApiKey: []
+    post:
+      tags:
+        - "Sandboxes"
+      summary: "Run a command"
+      description: "Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key."
+      operationId: "RunSandboxCommand"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunSandboxCommandRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SandboxCommand"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "runCommand"
+      x-code-samples:
+        - lang: "curl"
+          label: "Run a script and release compute when it finishes"
+          source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"idempotency_key\": \"report-318-step-1\",\n    \"argv\": [\"python3\", \"-c\", \"print(2 + 2)\"],\n    \"timeout_seconds\": 15,\n    \"suspend_after\": true\n  }'\n"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/commands/{command_id}:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "Get command status and output"
+      description: "Read the status and bounded final output of a command for 24 hours."
+      operationId: "GetSandboxCommand"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "command_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SandboxCommand"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "getCommand"
+      x-code-samples:
+        - lang: "curl"
+          label: "Fetch the result of a detached command"
+          source: "curl \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - "Sandboxes"
+      summary: "Cancel a command"
+      description: "Request cancellation of a running command. Poll for the final outcome."
+      operationId: "CancelSandboxCommand"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "command_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SandboxCommand"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "cancelCommand"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/files:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "Read a file"
+      description: "Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON."
+      operationId: "ReadSandboxFile"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "path"
+          in: "query"
+          schema:
+            type: "string"
+          required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadSandboxFileResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "readFile"
+      security:
+        - ApiKey: []
+    put:
+      tags:
+        - "Sandboxes"
+      summary: "Write a file"
+      description: "Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON."
+      operationId: "WriteSandboxFile"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WriteSandboxFileRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SandboxFileInfo"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "writeFile"
+      x-code-samples:
+        - lang: "curl"
+          label: "Write a small file"
+          source: "curl --request PUT \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/files\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\"path\":\"input.txt\",\"data\":\"aGVsbG8K\"}'\n"
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - "Sandboxes"
+      summary: "Delete a file or empty directory"
+      description: "Delete a regular file or empty directory. Missing paths are accepted."
+      operationId: "DeleteSandboxFile"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "path"
+          in: "query"
+          schema:
+            type: "string"
+          required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteSandboxFileResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "deleteFile"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/files/list:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "List a directory"
+      description: "List a directory of up to 1000 entries in name order. Omit the path to list the workspace root."
+      operationId: "ListSandboxFiles"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "path"
+          in: "query"
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListSandboxFilesResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "listFiles"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/files/mkdir:
+    post:
+      tags:
+        - "Sandboxes"
+      summary: "Create a directory"
+      description: "Create a workspace directory and its parents."
+      operationId: "CreateSandboxDirectory"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSandboxDirectoryRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SandboxFileInfo"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "createDirectory"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/files/stat:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "Get file details"
+      description: "Inspect a regular file or directory inside the workspace."
+      operationId: "GetSandboxFileInfo"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "path"
+          in: "query"
+          schema:
+            type: "string"
+          required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SandboxFileInfo"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "getFileInfo"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/resume:
+    post:
+      tags:
+        - "Sandboxes"
+      summary: "Resume sandbox"
+      description: "Activate the sandbox, restoring files if previously suspended. Commands and file operations also activate on demand."
+      operationId: "ResumeSandbox"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sandbox"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "resume"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/stops:
+    post:
+      tags:
+        - "Sandboxes"
+      summary: "Stop sandbox"
+      description: "Suspend after confirming a durable workspace checkpoint. Running processes end."
+      operationId: "StopSandbox"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sandbox"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "stop"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/usage:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "Get sandbox usage"
+      description: "Read cumulative reserved time and measured command usage."
+      operationId: "GetSandboxUsage"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSandboxUsageResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "getUsage"
+      x-code-samples:
+        - lang: "curl"
+          label: "Check reservation time without waking the sandbox"
+          source: "curl \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/usage\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+      security:
+        - ApiKey: []
   /v2/sessions:
     post:
       tags:
@@ -101936,7 +103018,7 @@ paths:
                 value:
                   session:
                     idle_timeout_s: 15
-                    model: "openai/gpt-live-1.1"
+                    model: "openai/gpt-live-1.2"
                     wake_policy:
                       type: "speech"
                   transport:
@@ -101971,7 +103053,7 @@ paths:
                       description: "Instructions for the voice model."
                       type: "string"
                     model:
-                      description: "Gateway model ID, such as openai/gpt-live-1.1."
+                      description: "Gateway model ID, such as openai/gpt-live-1.2."
                       minLength: 1
                       type: "string"
                     wake_policy:
@@ -102140,7 +103222,7 @@ paths:
       x-code-samples:
         - label: "Node.js"
           lang: "typescript"
-          source: "import { readFile } from \"node:fs/promises\";\nimport { Orq } from \"@orq-ai/node\";\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.live.createSession({\n  session: {\n    model: \"openai/gpt-live-1.1\",\n    instructions: \"Keep replies brief.\",\n    wakePolicy: { type: \"speech\" },\n    idleTimeoutS: 15,\n  },\n  transport: {\n    type: \"webrtc\",\n    sdp: await readFile(\"offer.sdp\", \"utf8\"),\n  },\n});\n\nconsole.log(result.transport.sdp);"
+          source: "import { readFile } from \"node:fs/promises\";\nimport { Orq } from \"@orq-ai/node\";\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\n\nconst result = await orq.live.createSession({\n  session: {\n    model: \"openai/gpt-live-1.2\",\n    instructions: \"Keep replies brief.\",\n    wakePolicy: { type: \"speech\" },\n    idleTimeoutS: 15,\n  },\n  transport: {\n    type: \"webrtc\",\n    sdp: await readFile(\"offer.sdp\", \"utf8\"),\n  },\n});\n\nconsole.log(result.transport.sdp);"
       x-orq-gateway-group: true
       x-speakeasy-group: "live"
       x-speakeasy-name-override: "createSession"
@@ -102498,6 +103580,199 @@ paths:
       x-speakeasy-group: "router"
       x-speakeasy-ignore: true
       x-speakeasy-name-override: "ocr"
+      security:
+        - ApiKey: []
+  /v3/router/realtime/models:
+    get:
+      description: "Lists enabled public voice and streaming transcription models shared with the caller's **Project**. Requires `model.view`. Credential availability and remaining budget are checked when connecting."
+      operationId: "list-realtime-models"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  data:
+                    description: "Enabled realtime models shared with the caller's project."
+                    items:
+                      $ref: "#/components/schemas/RealtimeModel"
+                    type: "array"
+                  object:
+                    enum:
+                      - "list"
+                    type: "string"
+                required:
+                  - "object"
+                  - "data"
+                type: "object"
+          description: "Realtime models and their supported protocols."
+        "401":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "Missing or invalid API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The key lacks model.view."
+      summary: "List realtime models"
+      tags:
+        - "Models"
+      x-cli-group: "realtime.models"
+      x-cli-help-section: "AI Gateway"
+      x-cli-name: "list"
+      x-code-samples:
+        - label: "cURL"
+          lang: "bash"
+          source: "curl -fsS https://my.orq.ai/v3/router/realtime/models \\\n  -H \"Authorization: Bearer $ORQ_API_KEY\""
+      x-orq-gateway-group: true
+      x-speakeasy-group: "realtime.models"
+      x-speakeasy-name-override: "list"
+      security:
+        - ApiKey: []
+  /v3/router/realtime/models/{model_id}:
+    get:
+      description: "Get the default event protocol, supported query options, modalities, and credential requirements for a provider/model ID. Requires `model.view`."
+      operationId: "retrieve-realtime-model"
+      parameters:
+        - description: "Realtime model ID in provider/model format."
+          in: "path"
+          name: "model_id"
+          required: true
+          schema:
+            description: "Realtime model ID in provider/model format."
+            examples:
+              - "meta/muse-realtime-voice-1.0"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  created:
+                    description: "Unix timestamp in seconds when the model was added."
+                    format: "int64"
+                    type: "integer"
+                  default_protocol:
+                    description: "Event format when the protocol query parameter is omitted."
+                    type: "string"
+                  id:
+                    description: "Provider and model ID for the realtime WebSocket."
+                    examples:
+                      - "meta/muse-realtime-voice-1.0"
+                    type: "string"
+                  input_modalities:
+                    description: "Input types across supported transports."
+                    items:
+                      type: "string"
+                    type: "array"
+                  object:
+                    enum:
+                      - "model"
+                    type: "string"
+                  output_modalities:
+                    description: "Output types, including speech transcripts."
+                    items:
+                      type: "string"
+                    type: "array"
+                  owned_by:
+                    description: "Provider of the realtime endpoint."
+                    type: "string"
+                  protocol_options:
+                    description: "Accepted values for the optional protocol query parameter. An empty list means the model only accepts native events."
+                    items:
+                      type: "string"
+                    type: "array"
+                  requires_provider_key:
+                    description: "Whether the WebSocket route requires a workspace provider key. Direct Google WebRTC always needs a Google AI integration."
+                    type: "boolean"
+                  supports_tools:
+                    description: "Accepts client function tools in session.update."
+                    type: "boolean"
+                  supports_webrtc:
+                    description: "Accepts an SDP offer on the Live sessions endpoint."
+                    type: "boolean"
+                required:
+                  - "id"
+                  - "object"
+                  - "owned_by"
+                  - "created"
+                  - "default_protocol"
+                  - "protocol_options"
+                  - "input_modalities"
+                  - "output_modalities"
+                  - "supports_tools"
+                  - "supports_webrtc"
+                  - "requires_provider_key"
+                type: "object"
+          description: "Realtime model details."
+        "401":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "Missing or invalid API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The key lacks model.view."
+        "404":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "Realtime model unavailable to this project."
+      summary: "Retrieve a realtime model"
+      tags:
+        - "Models"
+      x-cli-group: "realtime.models"
+      x-cli-help-section: "AI Gateway"
+      x-cli-name: "retrieve"
+      x-code-samples:
+        - label: "cURL"
+          lang: "bash"
+          source: "curl -fsS https://my.orq.ai/v3/router/realtime/models/meta/muse-realtime-voice-1.0 \\\n  -H \"Authorization: Bearer $ORQ_API_KEY\""
+      x-orq-gateway-group: true
+      x-speakeasy-group: "realtime.models"
+      x-speakeasy-name-override: "retrieve"
       security:
         - ApiKey: []
   /v3/router/rerank:
@@ -105413,6 +106688,8 @@ tags:
     description: "Projects organize resources within a workspace"
   - name: "Routing Rules"
     description: "Routing Rules conditionally select models and enforce request plugins for AI Gateway traffic. Rules are evaluated by ascending priority and may be scoped to a project or the whole workspace."
+  - name: "Sandboxes"
+    description: "Project-scoped beta in explicitly enabled workspaces. Commands and file operations start compute on demand. A successful stop preserves files until expiry or deletion and releases compute. Status, history and usage requests leave the workspace suspended."
   - name: "Threads"
     description: "Threads group related trace invocations and their aggregate usage"
   - name: "Skills"
