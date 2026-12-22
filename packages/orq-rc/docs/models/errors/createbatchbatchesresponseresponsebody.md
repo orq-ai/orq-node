@@ -1,6 +1,6 @@
 # CreateBatchBatchesResponseResponseBody
 
-The input file does not exist in the caller's projects.
+The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`.
 
 ## Example Usage
 

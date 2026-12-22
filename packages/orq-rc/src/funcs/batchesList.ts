@@ -42,6 +42,7 @@ export function batchesList(
     | errors.ListBatchesResponseBody
     | errors.ListBatchesBatchesResponseBody
     | errors.ListBatchesBatchesResponseResponseBody
+    | errors.ListBatchesBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -70,6 +71,7 @@ async function $do(
       | errors.ListBatchesResponseBody
       | errors.ListBatchesBatchesResponseBody
       | errors.ListBatchesBatchesResponseResponseBody
+      | errors.ListBatchesBatchesResponse500ResponseBody
       | OrqError
       | ResponseValidationError
       | ConnectionError
@@ -165,6 +167,7 @@ async function $do(
     | errors.ListBatchesResponseBody
     | errors.ListBatchesBatchesResponseBody
     | errors.ListBatchesBatchesResponseResponseBody
+    | errors.ListBatchesBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -177,7 +180,11 @@ async function $do(
     M.json(200, operations.ListBatchesResponseBody$inboundSchema),
     M.jsonErr(400, errors.ListBatchesResponseBody$inboundSchema),
     M.jsonErr(401, errors.ListBatchesBatchesResponseBody$inboundSchema),
-    M.jsonErr(500, errors.ListBatchesBatchesResponseResponseBody$inboundSchema),
+    M.jsonErr(403, errors.ListBatchesBatchesResponseResponseBody$inboundSchema),
+    M.jsonErr(
+      500,
+      errors.ListBatchesBatchesResponse500ResponseBody$inboundSchema,
+    ),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

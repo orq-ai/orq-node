@@ -4,13 +4,15 @@
 
 ### Available Operations
 
-* [create](#create) - Submit feedback
+* [~~create~~](#create) - Submit feedback :warning: **Deprecated**
 * [remove](#remove) - Remove feedback
 * [submit](#submit) - Submit feedback
 
-## create
+## ~~create~~
 
-Submit feedback
+This endpoint is deprecated. Existing integrations continue to work. Use [Annotations](/ai-studio/observability/annotations-api) instead.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 

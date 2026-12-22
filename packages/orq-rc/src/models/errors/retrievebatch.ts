@@ -40,12 +40,42 @@ export class RetrieveBatchBatchesResponse500ResponseBody extends OrqError {
 /**
  * No batch with this id is visible to the API key's projects.
  */
-export type RetrieveBatchBatchesResponseResponseBodyData = {
+export type RetrieveBatchBatchesResponse404ResponseBodyData = {
   error: components.APIError;
 };
 
 /**
  * No batch with this id is visible to the API key's projects.
+ */
+export class RetrieveBatchBatchesResponse404ResponseBody extends OrqError {
+  error: components.APIError;
+
+  /** The original data that was passed to this error instance. */
+  data$: RetrieveBatchBatchesResponse404ResponseBodyData;
+
+  constructor(
+    err: RetrieveBatchBatchesResponse404ResponseBodyData,
+    httpMeta: { response: Response; request: Request; body: string },
+  ) {
+    const message = err.error?.message
+      || `API error occurred: ${JSON.stringify(err)}`;
+    super(message, httpMeta);
+    this.data$ = err;
+    this.error = err.error;
+
+    this.name = "RetrieveBatchBatchesResponse404ResponseBody";
+  }
+}
+
+/**
+ * The API key lacks the `batches` permission. Returns `permission_denied`.
+ */
+export type RetrieveBatchBatchesResponseResponseBodyData = {
+  error: components.APIError;
+};
+
+/**
+ * The API key lacks the `batches` permission. Returns `permission_denied`.
  */
 export class RetrieveBatchBatchesResponseResponseBody extends OrqError {
   error: components.APIError;
@@ -144,6 +174,30 @@ export const RetrieveBatchBatchesResponse500ResponseBody$inboundSchema:
         const { request$, response$, body$, ...data } = v;
 
         return new RetrieveBatchBatchesResponse500ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
+        });
+      })
+  );
+
+/** @internal */
+export const RetrieveBatchBatchesResponse404ResponseBody$inboundSchema:
+  z.ZodType<
+    RetrieveBatchBatchesResponse404ResponseBody,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: components.APIError$inboundSchema,
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new RetrieveBatchBatchesResponse404ResponseBody(data, {
           request: request$,
           response: response$,
           body: body$,

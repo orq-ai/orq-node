@@ -41,6 +41,7 @@ export function batchesCancel(
     | errors.CancelBatchResponseBody
     | errors.CancelBatchBatchesResponseBody
     | errors.CancelBatchBatchesResponseResponseBody
+    | errors.CancelBatchBatchesResponse404ResponseBody
     | errors.CancelBatchBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
@@ -70,6 +71,7 @@ async function $do(
       | errors.CancelBatchResponseBody
       | errors.CancelBatchBatchesResponseBody
       | errors.CancelBatchBatchesResponseResponseBody
+      | errors.CancelBatchBatchesResponse404ResponseBody
       | errors.CancelBatchBatchesResponse500ResponseBody
       | OrqError
       | ResponseValidationError
@@ -168,6 +170,7 @@ async function $do(
     | errors.CancelBatchResponseBody
     | errors.CancelBatchBatchesResponseBody
     | errors.CancelBatchBatchesResponseResponseBody
+    | errors.CancelBatchBatchesResponse404ResponseBody
     | errors.CancelBatchBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
@@ -181,7 +184,11 @@ async function $do(
     M.json(200, operations.CancelBatchResponseBody$inboundSchema),
     M.jsonErr(400, errors.CancelBatchResponseBody$inboundSchema),
     M.jsonErr(401, errors.CancelBatchBatchesResponseBody$inboundSchema),
-    M.jsonErr(404, errors.CancelBatchBatchesResponseResponseBody$inboundSchema),
+    M.jsonErr(403, errors.CancelBatchBatchesResponseResponseBody$inboundSchema),
+    M.jsonErr(
+      404,
+      errors.CancelBatchBatchesResponse404ResponseBody$inboundSchema,
+    ),
     M.jsonErr(
       500,
       errors.CancelBatchBatchesResponse500ResponseBody$inboundSchema,

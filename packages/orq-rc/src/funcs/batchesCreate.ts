@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create batch
  *
  * @remarks
- * Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files.
+ * Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files. The API key needs the `batches` permission, plus `classify` for Decisions batches.
  */
 export function batchesCreate(
   client: OrqCore,
@@ -42,6 +42,7 @@ export function batchesCreate(
     | errors.CreateBatchResponseBody
     | errors.CreateBatchBatchesResponseBody
     | errors.CreateBatchBatchesResponseResponseBody
+    | errors.CreateBatchBatchesResponse404ResponseBody
     | errors.CreateBatchBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
@@ -71,6 +72,7 @@ async function $do(
       | errors.CreateBatchResponseBody
       | errors.CreateBatchBatchesResponseBody
       | errors.CreateBatchBatchesResponseResponseBody
+      | errors.CreateBatchBatchesResponse404ResponseBody
       | errors.CreateBatchBatchesResponse500ResponseBody
       | OrqError
       | ResponseValidationError
@@ -157,6 +159,7 @@ async function $do(
     | errors.CreateBatchResponseBody
     | errors.CreateBatchBatchesResponseBody
     | errors.CreateBatchBatchesResponseResponseBody
+    | errors.CreateBatchBatchesResponse404ResponseBody
     | errors.CreateBatchBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
@@ -170,7 +173,11 @@ async function $do(
     M.json(200, operations.CreateBatchResponseBody$inboundSchema),
     M.jsonErr(400, errors.CreateBatchResponseBody$inboundSchema),
     M.jsonErr(401, errors.CreateBatchBatchesResponseBody$inboundSchema),
-    M.jsonErr(404, errors.CreateBatchBatchesResponseResponseBody$inboundSchema),
+    M.jsonErr(403, errors.CreateBatchBatchesResponseResponseBody$inboundSchema),
+    M.jsonErr(
+      404,
+      errors.CreateBatchBatchesResponse404ResponseBody$inboundSchema,
+    ),
     M.jsonErr(
       500,
       errors.CreateBatchBatchesResponse500ResponseBody$inboundSchema,

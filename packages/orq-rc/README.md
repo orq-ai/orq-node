@@ -412,7 +412,7 @@ run();
 
 ### [Feedback](docs/sdks/feedback/README.md)
 
-* [create](docs/sdks/feedback/README.md#create) - Submit feedback
+* [~~create~~](docs/sdks/feedback/README.md#create) - Submit feedback :warning: **Deprecated**
 * [remove](docs/sdks/feedback/README.md#remove) - Remove feedback
 * [submit](docs/sdks/feedback/README.md#submit) - Submit feedback
 
@@ -1046,7 +1046,6 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`experimentsUpdateRun`](docs/sdks/experiments/README.md#updaterun) - Update a run
 - [`experimentsUpdateRunColumnLayout`](docs/sdks/experiments/README.md#updateruncolumnlayout) - Update column layout
 - [`experimentsUpdateTask`](docs/sdks/experiments/README.md#updatetask) - Update a task column
-- [`feedbackCreate`](docs/sdks/feedback/README.md#create) - Submit feedback
 - [`feedbackRemove`](docs/sdks/feedback/README.md#remove) - Remove feedback
 - [`feedbackSubmit`](docs/sdks/feedback/README.md#submit) - Submit feedback
 - [`filesCreate`](docs/sdks/files/README.md#create) - Upload a file
@@ -1362,6 +1361,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - ~~[`agentsRun`](docs/sdks/agents/README.md#run)~~ - Run an agent with configuration :warning: **Deprecated**
 - ~~[`agentsStream`](docs/sdks/agents/README.md#stream)~~ - Stream agent execution in real-time :warning: **Deprecated**
 - ~~[`agentsStreamRun`](docs/sdks/agents/README.md#streamrun)~~ - Run agent with streaming response :warning: **Deprecated**
+- ~~[`feedbackCreate`](docs/sdks/feedback/README.md#create)~~ - Submit feedback :warning: **Deprecated**
 - ~~[`routerClassifyCreate`](docs/sdks/classify/README.md#create)~~ - Classify :warning: **Deprecated**
 - ~~[`schedulesCreate`](docs/sdks/schedules/README.md#create)~~ - Create schedule :warning: **Deprecated**
 - ~~[`schedulesDelete`](docs/sdks/schedules/README.md#delete)~~ - Delete schedule :warning: **Deprecated**
@@ -1777,7 +1777,7 @@ run();
 **Primary error:**
 * [`OrqError`](./src/models/errors/orqerror.ts): The base class for HTTP error responses.
 
-<details><summary>Less common errors (133)</summary>
+<details><summary>Less common errors (138)</summary>
 
 <br />
 
@@ -1841,6 +1841,11 @@ run();
 * [`DeleteResponseResponsesResponseBody`](./src/models/errors/deleteresponseresponsesresponsebody.ts): The API key lacks permission to delete responses. Status code `403`. Applicable to 1 of 450 methods.*
 * [`RetrieveResponseResponsesResponseResponseBody`](./src/models/errors/retrieveresponseresponsesresponseresponsebody.ts): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 450 methods.*
 * [`ListResponseInputItemsResponsesResponseResponseBody`](./src/models/errors/listresponseinputitemsresponsesresponseresponsebody.ts): The API key lacks permission to view responses. Status code `403`. Applicable to 1 of 450 methods.*
+* [`ListBatchesBatchesResponseResponseBody`](./src/models/errors/listbatchesbatchesresponseresponsebody.ts): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`CreateBatchBatchesResponseResponseBody`](./src/models/errors/createbatchbatchesresponseresponsebody.ts): The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`RetrieveBatchBatchesResponseResponseBody`](./src/models/errors/retrievebatchbatchesresponseresponsebody.ts): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`CancelBatchBatchesResponseResponseBody`](./src/models/errors/cancelbatchbatchesresponseresponsebody.ts): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
+* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponseresponsebody.ts): The API key lacks the `batches` permission. Returns `permission_denied`. Status code `403`. Applicable to 1 of 450 methods.*
 * [`CreateLiveSessionLiveResponse403ResponseBody`](./src/models/errors/createlivesessionliveresponse403responsebody.ts): The API key lacks realtime.execute or cannot access the model. Status code `403`. Applicable to 1 of 450 methods.*
 * [`SearchWebWebsearchResponse403ResponseBody`](./src/models/errors/searchwebwebsearchresponse403responsebody.ts): The API key lacks websearch.execute permission. Status code `403`. Applicable to 1 of 450 methods.*
 * [`CreateClassifyRouterClassifyResponseResponseBody`](./src/models/errors/createclassifyrouterclassifyresponseresponsebody.ts): The API key lacks classify permission, or the workspace or project cannot access the model. Status code `403`. Applicable to 1 of 450 methods.*
@@ -1876,10 +1881,10 @@ run();
 * [`UpdateAgentScheduleSchedulesResponseBody`](./src/models/errors/updateagentscheduleschedulesresponsebody.ts): Schedule or agent version not found. Status code `404`. Applicable to 1 of 450 methods.*
 * [`TriggerAgentScheduleSchedulesResponseBody`](./src/models/errors/triggeragentscheduleschedulesresponsebody.ts): Schedule not found, or belongs to a different agent. Status code `404`. Applicable to 1 of 450 methods.*
 * [`RetrieveAnthropicModelAnthropicResponseResponseBody`](./src/models/errors/retrieveanthropicmodelanthropicresponseresponsebody.ts): Model not found. Status code `404`. Applicable to 1 of 450 methods.*
-* [`CreateBatchBatchesResponseResponseBody`](./src/models/errors/createbatchbatchesresponseresponsebody.ts): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 450 methods.*
-* [`RetrieveBatchBatchesResponseResponseBody`](./src/models/errors/retrievebatchbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
-* [`CancelBatchBatchesResponseResponseBody`](./src/models/errors/cancelbatchbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
-* [`DownloadBatchResultsBatchesResponseResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponseresponsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
+* [`CreateBatchBatchesResponse404ResponseBody`](./src/models/errors/createbatchbatchesresponse404responsebody.ts): The input file does not exist in the caller's projects. Status code `404`. Applicable to 1 of 450 methods.*
+* [`RetrieveBatchBatchesResponse404ResponseBody`](./src/models/errors/retrievebatchbatchesresponse404responsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
+* [`CancelBatchBatchesResponse404ResponseBody`](./src/models/errors/cancelbatchbatchesresponse404responsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
+* [`DownloadBatchResultsBatchesResponse404ResponseBody`](./src/models/errors/downloadbatchresultsbatchesresponse404responsebody.ts): No batch with this id is visible to the API key's projects. Status code `404`. Applicable to 1 of 450 methods.*
 * [`CreateLiveSessionLiveResponse404ResponseBody`](./src/models/errors/createlivesessionliveresponse404responsebody.ts): The requested model does not exist. Status code `404`. Applicable to 1 of 450 methods.*
 * [`RetrieveRealtimeModelRealtimeModelsResponseResponseBody`](./src/models/errors/retrieverealtimemodelrealtimemodelsresponseresponsebody.ts): Realtime model unavailable to this project. Status code `404`. Applicable to 1 of 450 methods.*
 * [`CreateClassifyRouterClassifyResponse408ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse408responsebody.ts): The final model call exceeded its timeout after available retries and fallbacks were exhausted. Status code `408`. Applicable to 1 of 450 methods.*
@@ -1900,7 +1905,7 @@ run();
 * [`CreateClassifyRouterClassifyResponse429ResponseBody`](./src/models/errors/createclassifyrouterclassifyresponse429responsebody.ts): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 450 methods.*
 * [`CreateDecisionsRouterDecisionsResponse429ResponseBody`](./src/models/errors/createdecisionsrouterdecisionsresponse429responsebody.ts): A plan rate limit, budget or provider rate limit was exceeded. Status code `429`. Applicable to 1 of 450 methods.*
 * [`KnowledgeApiError`](./src/models/errors/knowledgeapierror.ts): An error has occured. Status code `500`. Applicable to 1 of 450 methods.*
-* [`ListBatchesBatchesResponseResponseBody`](./src/models/errors/listbatchesbatchesresponseresponsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 450 methods.*
+* [`ListBatchesBatchesResponse500ResponseBody`](./src/models/errors/listbatchesbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 450 methods.*
 * [`CreateBatchBatchesResponse500ResponseBody`](./src/models/errors/createbatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 450 methods.*
 * [`RetrieveBatchBatchesResponse500ResponseBody`](./src/models/errors/retrievebatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 450 methods.*
 * [`CancelBatchBatchesResponse500ResponseBody`](./src/models/errors/cancelbatchbatchesresponse500responsebody.ts): An internal error occurred. Status code `500`. Applicable to 1 of 450 methods.*

@@ -68,7 +68,7 @@ export type UpdateMcpGatewayRequest = {
   toolNaming?: McpToolNaming | undefined;
   mode?: McpGatewayMode | undefined;
   /**
-   * Which projects in the workspace may use this gateway. Defaults to every project.
+   * Which projects in the workspace may use this gateway. Omit to keep the current setting.
    */
   sharing?: Sharing | undefined;
   /**

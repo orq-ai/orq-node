@@ -108,6 +108,7 @@ async function $do(
   const path = pathResult.value;
 
   const query = encodeFormQuery({
+    "byte_size": payload.byte_size,
     "contentType": payload.contentType,
     "datasourceId": payload.datasourceId,
     "fileName": payload.fileName,

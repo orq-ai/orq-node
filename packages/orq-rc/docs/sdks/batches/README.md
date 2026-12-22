@@ -75,16 +75,17 @@ run();
 
 ### Errors
 
-| Error Type                                    | Status Code                                   | Content Type                                  |
-| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
-| errors.ListBatchesResponseBody                | 400                                           | application/json                              |
-| errors.ListBatchesBatchesResponseBody         | 401                                           | application/json                              |
-| errors.ListBatchesBatchesResponseResponseBody | 500                                           | application/json                              |
-| errors.APIError                               | 4XX, 5XX                                      | \*/\*                                         |
+| Error Type                                       | Status Code                                      | Content Type                                     |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| errors.ListBatchesResponseBody                   | 400                                              | application/json                                 |
+| errors.ListBatchesBatchesResponseBody            | 401                                              | application/json                                 |
+| errors.ListBatchesBatchesResponseResponseBody    | 403                                              | application/json                                 |
+| errors.ListBatchesBatchesResponse500ResponseBody | 500                                              | application/json                                 |
+| errors.APIError                                  | 4XX, 5XX                                         | \*/\*                                            |
 
 ## create
 
-Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files.
+Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files. The API key needs the `batches` permission, plus `classify` for Decisions batches.
 
 ### Example Usage
 
@@ -165,7 +166,8 @@ run();
 | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
 | errors.CreateBatchResponseBody                   | 400                                              | application/json                                 |
 | errors.CreateBatchBatchesResponseBody            | 401                                              | application/json                                 |
-| errors.CreateBatchBatchesResponseResponseBody    | 404                                              | application/json                                 |
+| errors.CreateBatchBatchesResponseResponseBody    | 403                                              | application/json                                 |
+| errors.CreateBatchBatchesResponse404ResponseBody | 404                                              | application/json                                 |
 | errors.CreateBatchBatchesResponse500ResponseBody | 500                                              | application/json                                 |
 | errors.APIError                                  | 4XX, 5XX                                         | \*/\*                                            |
 
@@ -242,7 +244,8 @@ run();
 | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
 | errors.RetrieveBatchResponseBody                   | 400                                                | application/json                                   |
 | errors.RetrieveBatchBatchesResponseBody            | 401                                                | application/json                                   |
-| errors.RetrieveBatchBatchesResponseResponseBody    | 404                                                | application/json                                   |
+| errors.RetrieveBatchBatchesResponseResponseBody    | 403                                                | application/json                                   |
+| errors.RetrieveBatchBatchesResponse404ResponseBody | 404                                                | application/json                                   |
 | errors.RetrieveBatchBatchesResponse500ResponseBody | 500                                                | application/json                                   |
 | errors.APIError                                    | 4XX, 5XX                                           | \*/\*                                              |
 
@@ -319,7 +322,8 @@ run();
 | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
 | errors.CancelBatchResponseBody                   | 400                                              | application/json                                 |
 | errors.CancelBatchBatchesResponseBody            | 401                                              | application/json                                 |
-| errors.CancelBatchBatchesResponseResponseBody    | 404                                              | application/json                                 |
+| errors.CancelBatchBatchesResponseResponseBody    | 403                                              | application/json                                 |
+| errors.CancelBatchBatchesResponse404ResponseBody | 404                                              | application/json                                 |
 | errors.CancelBatchBatchesResponse500ResponseBody | 500                                              | application/json                                 |
 | errors.APIError                                  | 4XX, 5XX                                         | \*/\*                                            |
 
@@ -396,7 +400,8 @@ run();
 | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
 | errors.DownloadBatchResultsResponseBody                   | 400                                                       | application/json                                          |
 | errors.DownloadBatchResultsBatchesResponseBody            | 401                                                       | application/json                                          |
-| errors.DownloadBatchResultsBatchesResponseResponseBody    | 404                                                       | application/json                                          |
+| errors.DownloadBatchResultsBatchesResponseResponseBody    | 403                                                       | application/json                                          |
+| errors.DownloadBatchResultsBatchesResponse404ResponseBody | 404                                                       | application/json                                          |
 | errors.DownloadBatchResultsBatchesResponse409ResponseBody | 409                                                       | application/json                                          |
 | errors.DownloadBatchResultsBatchesResponse500ResponseBody | 500                                                       | application/json                                          |
 | errors.APIError                                           | 4XX, 5XX                                                  | \*/\*                                                     |

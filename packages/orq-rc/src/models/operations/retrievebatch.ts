@@ -64,7 +64,7 @@ export type RetrieveBatchResponseBody = {
    */
   endpoint: string;
   /**
-   * ID of the JSONL file holding per-line errors, when any line failed.
+   * ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID.
    */
   errorFileId?: string | undefined;
   errors?: components.PublicBatchErrors | undefined;
@@ -109,7 +109,7 @@ export type RetrieveBatchResponseBody = {
    */
   object: string;
   /**
-   * ID of the JSONL file holding successful responses, set once the batch completes.
+   * ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID.
    */
   outputFileId?: string | undefined;
   requestCounts: components.PublicBatchRequestCounts;

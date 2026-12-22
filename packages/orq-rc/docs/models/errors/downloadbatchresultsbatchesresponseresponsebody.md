@@ -1,6 +1,6 @@
 # DownloadBatchResultsBatchesResponseResponseBody
 
-No batch with this id is visible to the API key's projects.
+The API key lacks the `batches` permission. Returns `permission_denied`.
 
 ## Example Usage
 

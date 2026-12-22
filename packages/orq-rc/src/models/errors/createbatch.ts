@@ -40,12 +40,42 @@ export class CreateBatchBatchesResponse500ResponseBody extends OrqError {
 /**
  * The input file does not exist in the caller's projects.
  */
-export type CreateBatchBatchesResponseResponseBodyData = {
+export type CreateBatchBatchesResponse404ResponseBodyData = {
   error: components.APIError;
 };
 
 /**
  * The input file does not exist in the caller's projects.
+ */
+export class CreateBatchBatchesResponse404ResponseBody extends OrqError {
+  error: components.APIError;
+
+  /** The original data that was passed to this error instance. */
+  data$: CreateBatchBatchesResponse404ResponseBodyData;
+
+  constructor(
+    err: CreateBatchBatchesResponse404ResponseBodyData,
+    httpMeta: { response: Response; request: Request; body: string },
+  ) {
+    const message = err.error?.message
+      || `API error occurred: ${JSON.stringify(err)}`;
+    super(message, httpMeta);
+    this.data$ = err;
+    this.error = err.error;
+
+    this.name = "CreateBatchBatchesResponse404ResponseBody";
+  }
+}
+
+/**
+ * The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`.
+ */
+export type CreateBatchBatchesResponseResponseBodyData = {
+  error: components.APIError;
+};
+
+/**
+ * The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`.
  */
 export class CreateBatchBatchesResponseResponseBody extends OrqError {
   error: components.APIError;
@@ -143,6 +173,29 @@ export const CreateBatchBatchesResponse500ResponseBody$inboundSchema: z.ZodType<
       const { request$, response$, body$, ...data } = v;
 
       return new CreateBatchBatchesResponse500ResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);
+
+/** @internal */
+export const CreateBatchBatchesResponse404ResponseBody$inboundSchema: z.ZodType<
+  CreateBatchBatchesResponse404ResponseBody,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: components.APIError$inboundSchema,
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateBatchBatchesResponse404ResponseBody(data, {
         request: request$,
         response: response$,
         body: body$,

@@ -1,6 +1,6 @@
 # ListBatchesBatchesResponseResponseBody
 
-An internal error occurred.
+The API key lacks the `batches` permission. Returns `permission_denied`.
 
 ## Example Usage
 

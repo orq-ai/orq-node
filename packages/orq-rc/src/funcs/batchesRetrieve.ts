@@ -41,6 +41,7 @@ export function batchesRetrieve(
     | errors.RetrieveBatchResponseBody
     | errors.RetrieveBatchBatchesResponseBody
     | errors.RetrieveBatchBatchesResponseResponseBody
+    | errors.RetrieveBatchBatchesResponse404ResponseBody
     | errors.RetrieveBatchBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
@@ -70,6 +71,7 @@ async function $do(
       | errors.RetrieveBatchResponseBody
       | errors.RetrieveBatchBatchesResponseBody
       | errors.RetrieveBatchBatchesResponseResponseBody
+      | errors.RetrieveBatchBatchesResponse404ResponseBody
       | errors.RetrieveBatchBatchesResponse500ResponseBody
       | OrqError
       | ResponseValidationError
@@ -165,6 +167,7 @@ async function $do(
     | errors.RetrieveBatchResponseBody
     | errors.RetrieveBatchBatchesResponseBody
     | errors.RetrieveBatchBatchesResponseResponseBody
+    | errors.RetrieveBatchBatchesResponse404ResponseBody
     | errors.RetrieveBatchBatchesResponse500ResponseBody
     | OrqError
     | ResponseValidationError
@@ -179,8 +182,12 @@ async function $do(
     M.jsonErr(400, errors.RetrieveBatchResponseBody$inboundSchema),
     M.jsonErr(401, errors.RetrieveBatchBatchesResponseBody$inboundSchema),
     M.jsonErr(
-      404,
+      403,
       errors.RetrieveBatchBatchesResponseResponseBody$inboundSchema,
+    ),
+    M.jsonErr(
+      404,
+      errors.RetrieveBatchBatchesResponse404ResponseBody$inboundSchema,
     ),
     M.jsonErr(
       500,

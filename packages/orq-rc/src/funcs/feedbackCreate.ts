@@ -28,6 +28,11 @@ import { Result } from "../types/fp.js";
 
 /**
  * Submit feedback
+ *
+ * @remarks
+ * This endpoint is deprecated. Existing integrations continue to work. Use [Annotations](/ai-studio/observability/annotations-api) instead.
+ *
+ * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export function feedbackCreate(
   client: OrqCore,

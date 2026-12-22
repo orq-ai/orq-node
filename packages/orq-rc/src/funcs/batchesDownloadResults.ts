@@ -42,6 +42,7 @@ export function batchesDownloadResults(
     | errors.DownloadBatchResultsResponseBody
     | errors.DownloadBatchResultsBatchesResponseBody
     | errors.DownloadBatchResultsBatchesResponseResponseBody
+    | errors.DownloadBatchResultsBatchesResponse404ResponseBody
     | errors.DownloadBatchResultsBatchesResponse409ResponseBody
     | errors.DownloadBatchResultsBatchesResponse500ResponseBody
     | OrqError
@@ -72,6 +73,7 @@ async function $do(
       | errors.DownloadBatchResultsResponseBody
       | errors.DownloadBatchResultsBatchesResponseBody
       | errors.DownloadBatchResultsBatchesResponseResponseBody
+      | errors.DownloadBatchResultsBatchesResponse404ResponseBody
       | errors.DownloadBatchResultsBatchesResponse409ResponseBody
       | errors.DownloadBatchResultsBatchesResponse500ResponseBody
       | OrqError
@@ -177,6 +179,7 @@ async function $do(
     | errors.DownloadBatchResultsResponseBody
     | errors.DownloadBatchResultsBatchesResponseBody
     | errors.DownloadBatchResultsBatchesResponseResponseBody
+    | errors.DownloadBatchResultsBatchesResponse404ResponseBody
     | errors.DownloadBatchResultsBatchesResponse409ResponseBody
     | errors.DownloadBatchResultsBatchesResponse500ResponseBody
     | OrqError
@@ -195,8 +198,12 @@ async function $do(
       errors.DownloadBatchResultsBatchesResponseBody$inboundSchema,
     ),
     M.jsonErr(
-      404,
+      403,
       errors.DownloadBatchResultsBatchesResponseResponseBody$inboundSchema,
+    ),
+    M.jsonErr(
+      404,
+      errors.DownloadBatchResultsBatchesResponse404ResponseBody$inboundSchema,
     ),
     M.jsonErr(
       409,

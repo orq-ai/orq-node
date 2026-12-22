@@ -20,6 +20,10 @@ export type GetOneFileUploadUrlRequest = {
    * The datasource identifier that will own the uploaded file.
    */
   datasourceId: string;
+  /**
+   * Exact file size in bytes. When supplied, the upload must match this size and the URL reserves this size. Without byte_size, the URL reserves 100 MiB.
+   */
+  byteSize?: number | undefined;
 };
 
 /** @internal */
@@ -28,6 +32,7 @@ export type GetOneFileUploadUrlRequest$Outbound = {
   fileName: string;
   contentType: string;
   datasourceId: string;
+  byte_size?: number | undefined;
 };
 
 /** @internal */
@@ -41,9 +46,11 @@ export const GetOneFileUploadUrlRequest$outboundSchema: z.ZodType<
     fileName: z.string(),
     contentType: z.string(),
     datasourceId: z.string(),
+    byteSize: z.number().int().optional(),
   }).transform((v) => {
     return remap$(v, {
       knowledgeId: "knowledge_id",
+      byteSize: "byte_size",
     });
   })
 );

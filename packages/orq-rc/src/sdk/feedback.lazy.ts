@@ -65,6 +65,11 @@ const feedbackSubmit =
 export class Feedback extends ClientSDK {
   /**
    * Submit feedback
+   *
+   * @remarks
+   * This endpoint is deprecated. Existing integrations continue to work. Use [Annotations](/ai-studio/observability/annotations-api) instead.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   async create(
     request?: operations.PostV2FeedbackRequestBody | undefined,

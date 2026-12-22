@@ -40,12 +40,42 @@ export class CancelBatchBatchesResponse500ResponseBody extends OrqError {
 /**
  * No batch with this id is visible to the API key's projects.
  */
-export type CancelBatchBatchesResponseResponseBodyData = {
+export type CancelBatchBatchesResponse404ResponseBodyData = {
   error: components.APIError;
 };
 
 /**
  * No batch with this id is visible to the API key's projects.
+ */
+export class CancelBatchBatchesResponse404ResponseBody extends OrqError {
+  error: components.APIError;
+
+  /** The original data that was passed to this error instance. */
+  data$: CancelBatchBatchesResponse404ResponseBodyData;
+
+  constructor(
+    err: CancelBatchBatchesResponse404ResponseBodyData,
+    httpMeta: { response: Response; request: Request; body: string },
+  ) {
+    const message = err.error?.message
+      || `API error occurred: ${JSON.stringify(err)}`;
+    super(message, httpMeta);
+    this.data$ = err;
+    this.error = err.error;
+
+    this.name = "CancelBatchBatchesResponse404ResponseBody";
+  }
+}
+
+/**
+ * The API key lacks the `batches` permission. Returns `permission_denied`.
+ */
+export type CancelBatchBatchesResponseResponseBodyData = {
+  error: components.APIError;
+};
+
+/**
+ * The API key lacks the `batches` permission. Returns `permission_denied`.
  */
 export class CancelBatchBatchesResponseResponseBody extends OrqError {
   error: components.APIError;
@@ -143,6 +173,29 @@ export const CancelBatchBatchesResponse500ResponseBody$inboundSchema: z.ZodType<
       const { request$, response$, body$, ...data } = v;
 
       return new CancelBatchBatchesResponse500ResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);
+
+/** @internal */
+export const CancelBatchBatchesResponse404ResponseBody$inboundSchema: z.ZodType<
+  CancelBatchBatchesResponse404ResponseBody,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: components.APIError$inboundSchema,
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new CancelBatchBatchesResponse404ResponseBody(data, {
         request: request$,
         response: response$,
         body: body$,

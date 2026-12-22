@@ -10,12 +10,42 @@ import { OrqError } from "./orqerror.js";
 /**
  * An internal error occurred.
  */
-export type ListBatchesBatchesResponseResponseBodyData = {
+export type ListBatchesBatchesResponse500ResponseBodyData = {
   error: components.APIError;
 };
 
 /**
  * An internal error occurred.
+ */
+export class ListBatchesBatchesResponse500ResponseBody extends OrqError {
+  error: components.APIError;
+
+  /** The original data that was passed to this error instance. */
+  data$: ListBatchesBatchesResponse500ResponseBodyData;
+
+  constructor(
+    err: ListBatchesBatchesResponse500ResponseBodyData,
+    httpMeta: { response: Response; request: Request; body: string },
+  ) {
+    const message = err.error?.message
+      || `API error occurred: ${JSON.stringify(err)}`;
+    super(message, httpMeta);
+    this.data$ = err;
+    this.error = err.error;
+
+    this.name = "ListBatchesBatchesResponse500ResponseBody";
+  }
+}
+
+/**
+ * The API key lacks the `batches` permission. Returns `permission_denied`.
+ */
+export type ListBatchesBatchesResponseResponseBodyData = {
+  error: components.APIError;
+};
+
+/**
+ * The API key lacks the `batches` permission. Returns `permission_denied`.
  */
 export class ListBatchesBatchesResponseResponseBody extends OrqError {
   error: components.APIError;
@@ -96,6 +126,29 @@ export class ListBatchesResponseBody extends OrqError {
     this.name = "ListBatchesResponseBody";
   }
 }
+
+/** @internal */
+export const ListBatchesBatchesResponse500ResponseBody$inboundSchema: z.ZodType<
+  ListBatchesBatchesResponse500ResponseBody,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: components.APIError$inboundSchema,
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new ListBatchesBatchesResponse500ResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);
 
 /** @internal */
 export const ListBatchesBatchesResponseResponseBody$inboundSchema: z.ZodType<
