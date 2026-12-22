@@ -2595,7 +2595,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01mabmf01q9y4z3dcrc72c78v8"
+              default: "reasoning_01madgrn9q27xc320c0w67hkyq"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -17207,109 +17207,6 @@ components:
         factoryId:
           type: "string"
       description: "Caps requests from the factory's work units. Available to workspaces with access to the Factories preview. The Node.js SDK includes this scope starting with the 4.20 prerelease."
-    ListEnvironmentsResponse:
-      required:
-        - "object"
-        - "data"
-        - "has_more"
-      type: "object"
-      properties:
-        object:
-          type: "string"
-        data:
-          type: "array"
-          items:
-            $ref: "#/components/schemas/Environment"
-        has_more:
-          type: "boolean"
-    CreateEnvironmentRequest:
-      required:
-        - "slug"
-        - "display_name"
-      type: "object"
-      properties:
-        slug:
-          type: "string"
-        display_name:
-          type: "string"
-        description:
-          type: "string"
-        project_id:
-          type: "string"
-        sharing:
-          $ref: "#/components/schemas/Sharing"
-    CreateEnvironmentResponse:
-      required:
-        - "environment"
-      type: "object"
-      properties:
-        environment:
-          $ref: "#/components/schemas/Environment"
-    GetEnvironmentResponse:
-      required:
-        - "environment"
-      type: "object"
-      properties:
-        environment:
-          $ref: "#/components/schemas/Environment"
-    DeleteEnvironmentResponse:
-      type: "object"
-      properties: {}
-    UpdateEnvironmentRequest:
-      required: []
-      type: "object"
-      properties:
-        display_name:
-          type: "string"
-        description:
-          type: "string"
-        sharing:
-          $ref: "#/components/schemas/Sharing"
-    UpdateEnvironmentResponse:
-      required:
-        - "environment"
-      type: "object"
-      properties:
-        environment:
-          $ref: "#/components/schemas/Environment"
-    Environment:
-      required:
-        - "id"
-        - "slug"
-        - "display_name"
-        - "description"
-        - "created_at"
-        - "created_by_id"
-        - "updated_at"
-        - "updated_by_id"
-      type: "object"
-      properties:
-        id:
-          type: "string"
-          description: "Unique environment ID in env_<ulid> form."
-        slug:
-          type: "string"
-          description: "Immutable environment slug, unique among the environments a project can see."
-        display_name:
-          type: "string"
-          description: "Workspace-unique display name."
-        description:
-          type: "string"
-        created_at:
-          type: "string"
-          format: "date-time"
-        created_by_id:
-          type: "string"
-        updated_at:
-          type: "string"
-          format: "date-time"
-        updated_by_id:
-          type: "string"
-        project_id:
-          type: "string"
-          description: "Project that owns this environment."
-        sharing:
-          $ref: "#/components/schemas/Sharing"
     SubmitFeedbackRequest:
       required:
         - "message"
@@ -18361,7 +18258,7 @@ components:
         sharing:
           allOf:
             - $ref: "#/components/schemas/Sharing"
-          description: "Which projects in the workspace may use this gateway. Defaults to every project."
+          description: "Which projects in the workspace may use this gateway. Omit to keep the current setting."
         clear_server_links:
           type: "boolean"
           description: "Set true to remove every link; cannot be combined with `server_links`."
@@ -25823,7 +25720,7 @@ components:
           description: "Endpoint each line of the input file is sent to."
           type: "string"
         error_file_id:
-          description: "ID of the JSONL file holding per-line errors, when any line failed."
+          description: "ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."
           type: "string"
         errors:
           $ref: "#/components/schemas/PublicBatchErrors"
@@ -25866,7 +25763,7 @@ components:
           description: "Object type, always batch."
           type: "string"
         output_file_id:
-          description: "ID of the JSONL file holding successful responses, set once the batch completes."
+          description: "ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."
           type: "string"
         request_counts:
           $ref: "#/components/schemas/PublicBatchRequestCounts"
@@ -26500,8 +26397,7 @@ components:
           description: "The name to display on the trace. If not specified, the default system name will be used."
           type: "string"
         orq:
-          deprecated: true
-          description: "Deprecated. Legacy container for per-request gateway settings. Set cache, retry, fallbacks, load_balancer and timeout at the top level. See [Retries and fallbacks](https://docs.orq.ai/ai-gateway/features/retries)."
+          description: "Legacy container for per-request gateway settings. Set `cache`, `retry`, `fallbacks`, `load_balancer` and `timeout` at the top level. `identity`, `knowledge_bases` and `thread` are still set inside `orq`; `inputs` is deprecated in favor of top-level `variables`. See [Retries and fallbacks](https://docs.orq.ai/ai-gateway/features/retries)."
           properties:
             cache:
               description: "Cache configuration for the request."
@@ -30761,7 +30657,7 @@ components:
             - "priority"
           type: "string"
         speed:
-          description: "Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."
+          description: "Inference speed for supported Claude models on Anthropic and Vertex AI. Fast mode costs more and cannot be combined with batch or priority processing."
           enum:
             - "standard"
             - "fast"
@@ -41734,7 +41630,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MABMF011FW2WV28E4PGNDK6P"
+                                default: "01MADGRN91EYXK93260PXRC3BJ"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -43285,7 +43181,7 @@ paths:
                   description: "A custom system prompt template for the agent. If omitted, the default template is used."
                 path:
                   type: "string"
-                  description: "The path where the agent will be stored in the project structure. The first element identifies the project, followed by nested folders (auto-created as needed).\n\nWith project-based API keys, the first element is treated as a folder name, as the project is predetermined by the API key."
+                  description: "Entity storage path.\n\nWith workspace-level API keys, use the format `project/folder/subfolder/...`. The first element must be the display name of an existing project, followed by nested folders (auto-created as needed). Example: `Default Project/agents`.\n\nWith project-level API keys, the project is predetermined by the API key, so the path is relative to that project. Example: `agents`. For backward compatibility, a leading project name is ignored when it matches the scoped project."
                   example: "Default Project"
                 model:
                   anyOf:
@@ -51281,7 +51177,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MABMF02M4F1F68RMTT06VDH4"
+                                          default: "01MADGRNAN9010YM2MTBPSEXDT"
                                         name:
                                           type: "string"
                                         description:
@@ -52935,7 +52831,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MABMF02XV9GNAHNFX05KN6PS"
+                                          default: "01MADGRNAY6C2W622W36T88PGC"
                                         name:
                                           type: "string"
                                         description:
@@ -70118,6 +70014,15 @@ paths:
           schema:
             type: "string"
           required: true
+        - name: "byte_size"
+          in: "query"
+          description: "Exact file size in bytes. When supplied, the upload must match this size and the URL reserves this size. Without byte_size, the URL reserves 100 MiB."
+          schema:
+            type: "integer"
+            format: "int64"
+            minimum: 1
+            maximum: 104857600
+          required: false
       responses:
         "200":
           description: "File upload url successfully retrieved"
@@ -74965,6 +74870,7 @@ paths:
     post:
       tags: []
       summary: "Submit feedback"
+      description: "This endpoint is deprecated. Existing integrations continue to work. Use [Annotations](/ai-studio/observability/annotations-api) instead."
       requestBody:
         content:
           application/json:
@@ -75090,6 +74996,7 @@ paths:
                     type: "string"
                 required:
                   - "message"
+      deprecated: true
       x-speakeasy-group: "feedback"
       x-speakeasy-name-override: "create"
       x-cli-group: "feedback"
@@ -83823,215 +83730,6 @@ paths:
           source: "await orq.budgets.resetConsumption({ budgetId: \"<budget_id>\", resetBudgetConsumptionRequest: {} });\n"
       security:
         - ApiKey: []
-  /v3/environments:
-    get:
-      tags:
-        - "Environments"
-      summary: "List environments"
-      description: "Returns environments visible to the caller. When project_id is set, the result contains project-owned environments plus workspace environments shared with that project. When project_id is omitted, the result contains workspace-owned environments."
-      operationId: "EnvironmentList"
-      parameters:
-        - name: "limit"
-          in: "query"
-          schema:
-            type: "integer"
-            format: "int32"
-        - name: "starting_after"
-          in: "query"
-          schema:
-            type: "string"
-        - name: "ending_before"
-          in: "query"
-          schema:
-            type: "string"
-        - name: "project_id"
-          in: "query"
-          schema:
-            type: "string"
-        - name: "search"
-          in: "query"
-          schema:
-            type: "string"
-      responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ListEnvironmentsResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-      x-speakeasy-group: "environments"
-      x-speakeasy-name-override: "list"
-      x-cli-group: "environments"
-      x-cli-name: "list"
-      x-cli-help-section: "Administration"
-      x-speakeasy-ignore: true
-      x-code-samples:
-        - lang: "curl"
-          label: "Core - List project environments"
-          source: "curl --get 'https://my.orq.ai/v3/environments' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'project_id=proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V' \\\n  --data-urlencode 'limit=25'\n"
-      security:
-        - ApiKey: []
-    post:
-      tags:
-        - "Environments"
-      summary: "Create an environment"
-      description: "Creates either a project-owned environment or a workspace-owned environment with sharing. Exactly one scope must be provided."
-      operationId: "EnvironmentCreate"
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CreateEnvironmentRequest"
-        required: true
-      responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CreateEnvironmentResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-      x-speakeasy-group: "environments"
-      x-speakeasy-name-override: "create"
-      x-cli-group: "environments"
-      x-cli-name: "create"
-      x-cli-help-section: "Administration"
-      x-speakeasy-ignore: true
-      x-code-samples:
-        - lang: "curl"
-          label: "Core - Create a project environment"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v3/environments' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"slug\": \"production\",\n    \"display_name\": \"Production\",\n    \"description\": \"Customer-facing production workloads\",\n    \"project_id\": \"proj_01HZXW2K7Y8Q9M0N1P2R3S4T5V\"\n  }'\n"
-      security:
-        - ApiKey: []
-  /v3/environments/{environment_id}:
-    get:
-      tags:
-        - "Environments"
-      summary: "Retrieve an environment"
-      description: "Retrieves a visible environment by ID."
-      operationId: "EnvironmentGet"
-      parameters:
-        - name: "environment_id"
-          in: "path"
-          required: true
-          schema:
-            type: "string"
-      responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/GetEnvironmentResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-      x-speakeasy-group: "environments"
-      x-speakeasy-name-override: "get"
-      x-cli-group: "environments"
-      x-cli-name: "get"
-      x-cli-help-section: "Administration"
-      x-speakeasy-ignore: true
-      x-code-samples:
-        - lang: "curl"
-          label: "Core - Retrieve an environment"
-          source: "curl --request GET \\\n  --url 'https://my.orq.ai/v3/environments/env_01jz2r3s4t5v6w7x8y9z0abcde' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-      security:
-        - ApiKey: []
-    delete:
-      tags:
-        - "Environments"
-      summary: "Delete an environment"
-      description: "Permanently deletes an environment."
-      operationId: "EnvironmentDelete"
-      parameters:
-        - name: "environment_id"
-          in: "path"
-          required: true
-          schema:
-            type: "string"
-      responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/DeleteEnvironmentResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-      x-speakeasy-group: "environments"
-      x-speakeasy-name-override: "delete"
-      x-cli-group: "environments"
-      x-cli-name: "delete"
-      x-cli-help-section: "Administration"
-      x-speakeasy-ignore: true
-      x-code-samples:
-        - lang: "curl"
-          label: "Core - Delete an environment"
-          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v3/environments/env_01jz2r3s4t5v6w7x8y9z0abcde' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-      security:
-        - ApiKey: []
-    patch:
-      tags:
-        - "Environments"
-      summary: "Update an environment"
-      description: "Updates environment metadata. Scope is immutable; sharing may only be updated on workspace-owned environments."
-      operationId: "EnvironmentUpdate"
-      parameters:
-        - name: "environment_id"
-          in: "path"
-          required: true
-          schema:
-            type: "string"
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/UpdateEnvironmentRequest"
-        required: true
-      responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/UpdateEnvironmentResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-      x-speakeasy-group: "environments"
-      x-speakeasy-name-override: "update"
-      x-cli-group: "environments"
-      x-cli-name: "update"
-      x-cli-help-section: "Administration"
-      x-speakeasy-ignore: true
-      x-code-samples:
-        - lang: "curl"
-          label: "Core - Update an environment"
-          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v3/environments/env_01jz2r3s4t5v6w7x8y9z0abcde' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Production EU\"\n  }'\n"
-      security:
-        - ApiKey: []
   /v3/submit-feedback:
     post:
       tags: []
@@ -84866,8 +84564,26 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CreateIdentityResponse"
+        "400":
+          description: "The request body is invalid: `external_id` is missing, empty, longer than 120 characters or reserved, or another field fails validation."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "The key lacks the identity.create permission in this workspace."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "An identity with this `external_id` already exists in the workspace."
           content:
             application/json:
               schema:
@@ -97991,6 +97707,18 @@ paths:
                   - "error"
                 type: "object"
           description: "Missing, invalid, expired or revoked API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The API key lacks the `batches` permission. Returns `permission_denied`."
         "500":
           content:
             application/json:
@@ -98015,7 +97743,7 @@ paths:
       security:
         - ApiKey: []
     post:
-      description: "Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files."
+      description: "Creates a batch from an uploaded JSONL file whose purpose is `batch`. Each line is sent to `endpoint` with its own request body, without the throughput limits of real-time traffic. Provider batches run through the provider's batch service at its batch rates; `/v3/router/decisions` batches run on the deployment's workers. See the [Batches guide](/ai-gateway/features/batches) for input file format, supported endpoints, and result files. The API key needs the `batches` permission, plus `classify` for Decisions batches."
       operationId: "create-batch"
       requestBody:
         content:
@@ -98094,7 +97822,7 @@ paths:
                     description: "Endpoint each line of the input file is sent to."
                     type: "string"
                   error_file_id:
-                    description: "ID of the JSONL file holding per-line errors, when any line failed."
+                    description: "ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."
                     type: "string"
                   errors:
                     $ref: "#/components/schemas/PublicBatchErrors"
@@ -98137,7 +97865,7 @@ paths:
                     description: "Object type, always batch."
                     type: "string"
                   output_file_id:
-                    description: "ID of the JSONL file holding successful responses, set once the batch completes."
+                    description: "ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."
                     type: "string"
                   request_counts:
                     $ref: "#/components/schemas/PublicBatchRequestCounts"
@@ -98192,6 +97920,18 @@ paths:
                   - "error"
                 type: "object"
           description: "Missing, invalid, expired or revoked API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The API key lacks the `batches` permission, or `classify` for Decisions batches. Returns `permission_denied`."
         "404":
           content:
             application/json:
@@ -98269,7 +98009,7 @@ paths:
                     description: "Endpoint each line of the input file is sent to."
                     type: "string"
                   error_file_id:
-                    description: "ID of the JSONL file holding per-line errors, when any line failed."
+                    description: "ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."
                     type: "string"
                   errors:
                     $ref: "#/components/schemas/PublicBatchErrors"
@@ -98312,7 +98052,7 @@ paths:
                     description: "Object type, always batch."
                     type: "string"
                   output_file_id:
-                    description: "ID of the JSONL file holding successful responses, set once the batch completes."
+                    description: "ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."
                     type: "string"
                   request_counts:
                     $ref: "#/components/schemas/PublicBatchRequestCounts"
@@ -98367,6 +98107,18 @@ paths:
                   - "error"
                 type: "object"
           description: "Missing, invalid, expired or revoked API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The API key lacks the `batches` permission. Returns `permission_denied`."
         "404":
           content:
             application/json:
@@ -98444,7 +98196,7 @@ paths:
                     description: "Endpoint each line of the input file is sent to."
                     type: "string"
                   error_file_id:
-                    description: "ID of the JSONL file holding per-line errors, when any line failed."
+                    description: "ID of the JSONL result file with per-line errors, set when any line fails. Download it with GET /v3/router/batches/{batch_id}/results?file=errors; the Files API does not accept this result ID."
                     type: "string"
                   errors:
                     $ref: "#/components/schemas/PublicBatchErrors"
@@ -98487,7 +98239,7 @@ paths:
                     description: "Object type, always batch."
                     type: "string"
                   output_file_id:
-                    description: "ID of the JSONL file holding successful responses, set once the batch completes."
+                    description: "ID of the JSONL result file with successful responses, set once the batch completes. Download it with GET /v3/router/batches/{batch_id}/results; the Files API does not accept this result ID."
                     type: "string"
                   request_counts:
                     $ref: "#/components/schemas/PublicBatchRequestCounts"
@@ -98542,6 +98294,18 @@ paths:
                   - "error"
                 type: "object"
           description: "Missing, invalid, expired or revoked API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The API key lacks the `batches` permission. Returns `permission_denied`."
         "404":
           content:
             application/json:
@@ -98630,6 +98394,18 @@ paths:
                   - "error"
                 type: "object"
           description: "Missing, invalid, expired or revoked API key."
+        "403":
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                properties:
+                  error:
+                    $ref: "#/components/schemas/APIError"
+                required:
+                  - "error"
+                type: "object"
+          description: "The API key lacks the `batches` permission. Returns `permission_denied`."
         "404":
           content:
             application/json:
@@ -99102,8 +98878,7 @@ paths:
                   description: "The name to display on the trace. If not specified, the default system name will be used."
                   type: "string"
                 orq:
-                  deprecated: true
-                  description: "Deprecated. Legacy container for per-request gateway settings. Set cache, retry, fallbacks, load_balancer and timeout at the top level. See [Retries and fallbacks](https://docs.orq.ai/ai-gateway/features/retries)."
+                  description: "Legacy container for per-request gateway settings. Set `cache`, `retry`, `fallbacks`, `load_balancer` and `timeout` at the top level. `identity`, `knowledge_bases` and `thread` are still set inside `orq`; `inputs` is deprecated in favor of top-level `variables`. See [Retries and fallbacks](https://docs.orq.ai/ai-gateway/features/retries)."
                   properties:
                     cache:
                       description: "Cache configuration for the request."
@@ -104875,7 +104650,7 @@ paths:
                     - "priority"
                   type: "string"
                 speed:
-                  description: "Inference speed for direct Anthropic models. Fast mode is available on Claude Opus 4.8, Opus 5, and Opus 5.5 at premium pricing, and cannot be combined with batch or priority processing."
+                  description: "Inference speed for supported Claude models on Anthropic and Vertex AI. Fast mode costs more and cannot be combined with batch or priority processing."
                   enum:
                     - "standard"
                     - "fast"
@@ -106662,8 +106437,6 @@ tags:
     description: "Signed webhook destinations that receive workspace audit log events, for SIEM and compliance pipelines."
   - name: "Budgets"
     description: "Budgets govern spend, token usage, and request rate across workspace, project, identity, API key, provider, model, factory, and category-default scopes. Category defaults provide a separate allowance for each entity; an active individual budget replaces its category default. Every applicable budget is enforced, and the most restrictive limit applies per dimension."
-  - name: "Environments"
-    description: "Reusable workspace- and project-scoped deployment environments."
   - name: "Files"
     description: "File upload and retrieval operations."
   - name: "Guardrail Rules"
