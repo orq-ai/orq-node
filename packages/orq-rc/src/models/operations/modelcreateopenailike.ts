@@ -103,7 +103,7 @@ export type ModelCreateOpenAILikeResponseBody = {
   pricingUrl: string | null;
   provider: string;
   /**
-   * Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model.
+   * Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model.
    */
   refId: string;
   sharing?: components.ModelSharingConfig | undefined;
