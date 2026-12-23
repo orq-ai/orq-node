@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01maf1pdsgs9c1c841k82rh9zq"
+              default: "reasoning_01magyww4q7w15s8s9regvkb55"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -14191,7 +14191,7 @@ components:
         provider:
           type: "string"
         refId:
-          description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+          description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
           type: "string"
         sharing:
           $ref: "#/components/schemas/ModelSharingConfig"
@@ -41601,7 +41601,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MAF1PDRQJ9PWK055ZGHE6AB2"
+                                default: "01MAGYWW3QVG1YRHWGWDPS1D57"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -51144,7 +51144,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MAF1PDTE1CXQZQCRA9W3Y3GF"
+                                          default: "01MAGYWW5ZTJ5CQYR222FNMHA7"
                                         name:
                                           type: "string"
                                         description:
@@ -52797,7 +52797,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MAF1PDTQRSZS63YGSJ8G1TZ9"
+                                          default: "01MAGYWW6C9SX3VJEK7JRM8HVW"
                                         name:
                                           type: "string"
                                         description:
@@ -79761,7 +79761,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
@@ -79993,7 +79993,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
@@ -80270,7 +80270,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
@@ -80632,7 +80632,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
@@ -80852,7 +80852,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
@@ -81066,7 +81066,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
@@ -81278,7 +81278,7 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id, or workspace@provider/model_id for a private model."
+                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
                     type: "string"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
