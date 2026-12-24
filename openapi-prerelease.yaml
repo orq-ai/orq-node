@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01magyww4q7w15s8s9regvkb55"
+              default: "reasoning_01makwjht19mh6rmnq1yrhwqn6"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -18191,6 +18191,11 @@ components:
           items:
             $ref: "#/components/schemas/McpWorkspaceTool"
           description: "Agents and deployments of the workspace served as MCP tools."
+        tool_overrides:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpToolOverride"
+          description: "Replaces the name, title, description or annotations of individual tools for this gateway's clients."
     CreateMcpGatewayResponse:
       type: "object"
       properties:
@@ -18290,6 +18295,14 @@ components:
         clear_workspace_tools:
           type: "boolean"
           description: "Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`."
+        tool_overrides:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpToolOverride"
+          description: "Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools."
+        clear_tool_overrides:
+          type: "boolean"
+          description: "Set true to restore the upstream values of every tool; cannot be combined with `tool_overrides`."
     UpdateMcpGatewayResponse:
       type: "object"
       properties:
@@ -18370,6 +18383,11 @@ components:
           items:
             $ref: "#/components/schemas/McpWorkspaceTool"
           description: "Agents and deployments of the workspace this gateway serves as MCP tools."
+        tool_overrides:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/McpToolOverride"
+          description: "Tools whose name, title, description or annotations this gateway replaces."
     McpGatewayServerLink:
       required:
         - "mcp_server_id"
@@ -18478,6 +18496,32 @@ components:
           type: "string"
           description: "Key of the agent or deployment when it was added."
       description: "An agent or deployment a gateway serves as an MCP tool. Anyone who can use the gateway can run it."
+    McpToolOverride:
+      required:
+        - "mcp_server_id"
+        - "tool_id"
+      type: "object"
+      properties:
+        mcp_server_id:
+          type: "string"
+          description: "Linked server the tool comes from, or `workspace` for an agent or deployment."
+        tool_id:
+          type: "string"
+          description: "`McpTool.id` of the tool, or the ID of the agent or deployment."
+        name:
+          type: "string"
+          description: "Replaces the upstream name before `tool_naming` is applied. Letters, digits, underscores and hyphens, max 64 characters, unique among the tools of the same server."
+        title:
+          type: "string"
+          description: "Human-readable label shown by MCP clients."
+        description:
+          type: "string"
+          description: "Description the model reads to decide when to call the tool."
+        annotations:
+          allOf:
+            - $ref: "#/components/schemas/McpToolAnnotationOverrides"
+          description: "Behaviour hints sent to MCP clients and used by the gateway's policies and read-only exposure."
+      description: "Replaces what MCP clients see of one tool on this gateway. The upstream server does not change, and an omitted field keeps the upstream value."
     McpGatewayTool:
       type: "object"
       properties:
@@ -18492,7 +18536,7 @@ components:
           description: "Name MCP clients call; namespaced per the gateway's `tool_naming` and capped at 64 characters."
         description:
           type: "string"
-          description: "Tool description advertised upstream, passed through to MCP clients."
+          description: "Tool description sent to MCP clients: the one in the gateway's `tool_overrides`, or the one advertised upstream."
         input_schema:
           type: "object"
           description: "JSON Schema for the tool arguments, as advertised upstream."
@@ -18504,11 +18548,11 @@ components:
           description: "Bare tool name on the upstream server, before namespacing."
         title:
           type: "string"
-          description: "Human-readable label advertised upstream, when the server sends one."
+          description: "Human-readable label sent to MCP clients, when `tool_overrides` or the server sets one."
         annotations:
           allOf:
             - $ref: "#/components/schemas/McpToolAnnotations"
-          description: "Behaviour hints claimed by the upstream server."
+          description: "Behaviour hints sent to MCP clients, after the gateway's `tool_overrides`."
         icons:
           type: "array"
           items:
@@ -18519,6 +18563,15 @@ components:
           allOf:
             - $ref: "#/components/schemas/McpWorkspaceTool"
           description: "The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server."
+        tool_id:
+          readOnly: true
+          type: "string"
+          description: "`McpTool.id` of the tool, or the ID of the agent or deployment; identifies the tool in `tool_overrides`."
+        upstream:
+          readOnly: true
+          allOf:
+            - $ref: "#/components/schemas/McpGatewayToolUpstream"
+          description: "Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool."
     McpToolExposure:
       required:
         - "mode"
@@ -18529,7 +18582,7 @@ components:
           $ref: "#/components/schemas/McpToolExposureMode"
         read_only:
           type: "boolean"
-          description: "Keeps only the tools the upstream annotates as read-only."
+          description: "Keeps only the tools annotated as read-only, by the upstream or by the gateway's `tool_overrides`."
         tool_ids:
           type: "array"
           items:
@@ -18599,6 +18652,22 @@ components:
       enum:
         - "MCP_WORKSPACE_TOOL_TYPE_AGENT"
         - "MCP_WORKSPACE_TOOL_TYPE_DEPLOYMENT"
+    McpToolAnnotationOverrides:
+      type: "object"
+      properties:
+        read_only:
+          type: "boolean"
+          description: "The tool does not modify state."
+        destructive:
+          type: "boolean"
+          description: "The tool can perform destructive updates."
+        idempotent:
+          type: "boolean"
+          description: "Repeated calls with the same arguments have no extra effect."
+        open_world:
+          type: "boolean"
+          description: "The tool reaches systems outside its own domain."
+      description: "Hints that replace the ones claimed by the upstream server; an omitted hint keeps the upstream value."
     McpToolAnnotations:
       type: "object"
       properties:
@@ -18618,6 +18687,20 @@ components:
           type: "string"
           description: "Display name the upstream sent in its annotations."
       description: "Hints claimed by the upstream server; the gateway does not enforce them."
+    McpGatewayToolUpstream:
+      type: "object"
+      properties:
+        title:
+          type: "string"
+          description: "Human-readable label, when the source sends one."
+        description:
+          type: "string"
+          description: "Tool description."
+        annotations:
+          allOf:
+            - $ref: "#/components/schemas/McpToolAnnotations"
+          description: "Behaviour hints."
+      description: "What an overridden tool advertises at its source."
     McpToolExposureMode:
       type: "string"
       enum:
@@ -41601,7 +41684,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MAGYWW3QVG1YRHWGWDPS1D57"
+                                default: "01MAKWJHS3EMBWQ9VJZSPB8337"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -51144,7 +51227,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MAGYWW5ZTJ5CQYR222FNMHA7"
+                                          default: "01MAKWJHV8RKREFV9MEAXMD575"
                                         name:
                                           type: "string"
                                         description:
@@ -52797,7 +52880,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MAGYWW6C9SX3VJEK7JRM8HVW"
+                                          default: "01MAKWJHVN0QFX2YQ7DTAQ3XYR"
                                         name:
                                           type: "string"
                                         description:
