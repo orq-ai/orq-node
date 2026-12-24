@@ -34,6 +34,11 @@ import {
   McpToolNaming$outboundSchema,
 } from "./mcptoolnaming.js";
 import {
+  McpToolOverride,
+  McpToolOverride$Outbound,
+  McpToolOverride$outboundSchema,
+} from "./mcptooloverride.js";
+import {
   McpWorkspaceToolInput,
   McpWorkspaceToolInput$Outbound,
   McpWorkspaceToolInput$outboundSchema,
@@ -122,6 +127,14 @@ export type UpdateMcpGatewayRequest = {
    * Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
    */
   clearWorkspaceTools?: boolean | undefined;
+  /**
+   * Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools.
+   */
+  toolOverrides?: Array<McpToolOverride> | undefined;
+  /**
+   * Set true to restore the upstream values of every tool; cannot be combined with `tool_overrides`.
+   */
+  clearToolOverrides?: boolean | undefined;
 };
 
 /** @internal */
@@ -144,6 +157,8 @@ export type UpdateMcpGatewayRequest$Outbound = {
   expected_updated?: string | undefined;
   workspace_tools?: Array<McpWorkspaceToolInput$Outbound> | undefined;
   clear_workspace_tools?: boolean | undefined;
+  tool_overrides?: Array<McpToolOverride$Outbound> | undefined;
+  clear_tool_overrides?: boolean | undefined;
 };
 
 /** @internal */
@@ -171,6 +186,8 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
     expectedUpdated: z.string().optional(),
     workspaceTools: z.array(McpWorkspaceToolInput$outboundSchema).optional(),
     clearWorkspaceTools: z.boolean().optional(),
+    toolOverrides: z.array(McpToolOverride$outboundSchema).optional(),
+    clearToolOverrides: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
@@ -184,6 +201,8 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
       expectedUpdated: "expected_updated",
       workspaceTools: "workspace_tools",
       clearWorkspaceTools: "clear_workspace_tools",
+      toolOverrides: "tool_overrides",
+      clearToolOverrides: "clear_tool_overrides",
     });
   })
 );

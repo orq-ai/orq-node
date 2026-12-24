@@ -26,6 +26,10 @@ import {
 import { McpIcon, McpIcon$inboundSchema } from "./mcpicon.js";
 import { McpToolNaming, McpToolNaming$inboundSchema } from "./mcptoolnaming.js";
 import {
+  McpToolOverride,
+  McpToolOverride$inboundSchema,
+} from "./mcptooloverride.js";
+import {
   McpWorkspaceTool,
   McpWorkspaceTool$inboundSchema,
 } from "./mcpworkspacetool.js";
@@ -102,6 +106,10 @@ export type McpGateway = {
    * Agents and deployments of the workspace this gateway serves as MCP tools.
    */
   workspaceTools?: Array<McpWorkspaceTool> | undefined;
+  /**
+   * Tools whose name, title, description or annotations this gateway replaces.
+   */
+  toolOverrides?: Array<McpToolOverride> | undefined;
 };
 
 /** @internal */
@@ -130,6 +138,7 @@ export const McpGateway$inboundSchema: z.ZodType<
     guardrails: z.array(GuardrailRuleGuardrail$inboundSchema).optional(),
     created_by_id: z.string().optional(),
     workspace_tools: z.array(McpWorkspaceTool$inboundSchema).optional(),
+    tool_overrides: z.array(McpToolOverride$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "display_name": "displayName",
@@ -141,6 +150,7 @@ export const McpGateway$inboundSchema: z.ZodType<
       "website_url": "websiteUrl",
       "created_by_id": "createdById",
       "workspace_tools": "workspaceTools",
+      "tool_overrides": "toolOverrides",
     });
   })
 );

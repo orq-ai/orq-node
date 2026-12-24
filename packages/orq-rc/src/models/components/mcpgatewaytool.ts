@@ -37,6 +37,24 @@ export type WorkspaceTool = {
   key?: string | undefined;
 };
 
+/**
+ * Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool.
+ */
+export type Upstream = {
+  /**
+   * Human-readable label, when the source sends one.
+   */
+  title?: string | undefined;
+  /**
+   * Tool description.
+   */
+  description?: string | undefined;
+  /**
+   * Behaviour hints.
+   */
+  annotations?: McpToolAnnotations | undefined;
+};
+
 export type McpGatewayTool = {
   /**
    * Key of the upstream server the tool comes from.
@@ -51,7 +69,7 @@ export type McpGatewayTool = {
    */
   exposedName?: string | undefined;
   /**
-   * Tool description advertised upstream, passed through to MCP clients.
+   * Tool description sent to MCP clients: the one in the gateway's `tool_overrides`, or the one advertised upstream.
    */
   description?: string | undefined;
   /**
@@ -67,11 +85,11 @@ export type McpGatewayTool = {
    */
   upstreamToolName?: string | undefined;
   /**
-   * Human-readable label advertised upstream, when the server sends one.
+   * Human-readable label sent to MCP clients, when `tool_overrides` or the server sets one.
    */
   title?: string | undefined;
   /**
-   * Behaviour hints claimed by the upstream server.
+   * Behaviour hints sent to MCP clients, after the gateway's `tool_overrides`.
    */
   annotations?: McpToolAnnotations | undefined;
   /**
@@ -82,6 +100,14 @@ export type McpGatewayTool = {
    * The agent or deployment the tool runs, when it comes from the workspace instead of an upstream server.
    */
   workspaceTool?: WorkspaceTool | undefined;
+  /**
+   * `McpTool.id` of the tool, or the ID of the agent or deployment; identifies the tool in `tool_overrides`.
+   */
+  toolId?: string | undefined;
+  /**
+   * Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool.
+   */
+  upstream?: Upstream | undefined;
 };
 
 /** @internal */
@@ -125,6 +151,29 @@ export function workspaceToolFromJSON(
 }
 
 /** @internal */
+export const Upstream$inboundSchema: z.ZodType<
+  Upstream,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    annotations: McpToolAnnotations$inboundSchema.optional(),
+  })
+);
+
+export function upstreamFromJSON(
+  jsonString: string,
+): SafeParseResult<Upstream, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Upstream$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Upstream' from JSON`,
+  );
+}
+
+/** @internal */
 export const McpGatewayTool$inboundSchema: z.ZodType<
   McpGatewayTool,
   z.ZodTypeDef,
@@ -142,6 +191,8 @@ export const McpGatewayTool$inboundSchema: z.ZodType<
     annotations: McpToolAnnotations$inboundSchema.optional(),
     icons: z.array(McpIcon$inboundSchema).optional(),
     workspace_tool: z.lazy(() => WorkspaceTool$inboundSchema).optional(),
+    tool_id: z.string().optional(),
+    upstream: z.lazy(() => Upstream$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_key": "serverKey",
@@ -150,6 +201,7 @@ export const McpGatewayTool$inboundSchema: z.ZodType<
       "mcp_server_id": "mcpServerId",
       "upstream_tool_name": "upstreamToolName",
       "workspace_tool": "workspaceTool",
+      "tool_id": "toolId",
     });
   })
 );

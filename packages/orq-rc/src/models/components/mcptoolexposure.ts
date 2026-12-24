@@ -16,7 +16,7 @@ import {
 export type McpToolExposure = {
   mode: McpToolExposureMode;
   /**
-   * Keeps only the tools the upstream annotates as read-only.
+   * Keeps only the tools annotated as read-only, by the upstream or by the gateway's `tool_overrides`.
    */
   readOnly?: boolean | undefined;
   /**

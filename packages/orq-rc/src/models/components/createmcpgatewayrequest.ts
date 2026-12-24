@@ -34,6 +34,11 @@ import {
   McpToolNaming$outboundSchema,
 } from "./mcptoolnaming.js";
 import {
+  McpToolOverride,
+  McpToolOverride$Outbound,
+  McpToolOverride$outboundSchema,
+} from "./mcptooloverride.js";
+import {
   McpWorkspaceToolInput,
   McpWorkspaceToolInput$Outbound,
   McpWorkspaceToolInput$outboundSchema,
@@ -91,6 +96,10 @@ export type CreateMcpGatewayRequest = {
    * Agents and deployments of the workspace served as MCP tools.
    */
   workspaceTools?: Array<McpWorkspaceToolInput> | undefined;
+  /**
+   * Replaces the name, title, description or annotations of individual tools for this gateway's clients.
+   */
+  toolOverrides?: Array<McpToolOverride> | undefined;
 };
 
 /** @internal */
@@ -108,6 +117,7 @@ export type CreateMcpGatewayRequest$Outbound = {
   website_url?: string | undefined;
   guardrails?: Array<GuardrailRuleGuardrail$Outbound> | undefined;
   workspace_tools?: Array<McpWorkspaceToolInput$Outbound> | undefined;
+  tool_overrides?: Array<McpToolOverride$Outbound> | undefined;
 };
 
 /** @internal */
@@ -130,6 +140,7 @@ export const CreateMcpGatewayRequest$outboundSchema: z.ZodType<
     websiteUrl: z.string().optional(),
     guardrails: z.array(GuardrailRuleGuardrail$outboundSchema).optional(),
     workspaceTools: z.array(McpWorkspaceToolInput$outboundSchema).optional(),
+    toolOverrides: z.array(McpToolOverride$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
@@ -138,6 +149,7 @@ export const CreateMcpGatewayRequest$outboundSchema: z.ZodType<
       skillIds: "skill_ids",
       websiteUrl: "website_url",
       workspaceTools: "workspace_tools",
+      toolOverrides: "tool_overrides",
     });
   })
 );
