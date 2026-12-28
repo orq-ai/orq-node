@@ -16,6 +16,7 @@ let value: GetSandboxUsageResponse = {
   bytesWritten: "<value>",
   cpuMillicores: "<value>",
   memoryBytes: "<value>",
+  workspaceLimitBytes: "<value>",
 };
 ```
 
@@ -33,3 +34,4 @@ let value: GetSandboxUsageResponse = {
 | `bytesWritten`                                                                                                          | *string*                                                                                                                | :heavy_check_mark:                                                                                                      | N/A                                                                                                                     |
 | `cpuMillicores`                                                                                                         | *string*                                                                                                                | :heavy_check_mark:                                                                                                      | CPU limit while active. Multiply by reserved_milliseconds and divide by 1000000 to obtain reserved vCPU seconds.        |
 | `memoryBytes`                                                                                                           | *string*                                                                                                                | :heavy_check_mark:                                                                                                      | Memory limit while active.                                                                                              |
+| `workspaceLimitBytes`                                                                                                   | *string*                                                                                                                | :heavy_check_mark:                                                                                                      | Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised.                                |

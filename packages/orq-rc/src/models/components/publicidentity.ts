@@ -11,27 +11,27 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
  */
 export type PublicIdentity = {
   /**
-   * Unique identifier for the contact
+   * Unique identifier for the identity
    */
   id: string;
   /**
-   * Display name of the contact
+   * Display name of the identity
    */
   displayName?: string | undefined;
   /**
-   * Email address of the contact
+   * Email address of the identity
    */
   email?: string | undefined;
   /**
-   * A hash of key/value pairs containing any other data about the contact
+   * A hash of key/value pairs containing any other data about the identity
    */
   metadata?: Array<{ [k: string]: any }> | undefined;
   /**
-   * URL to the contact's avatar or logo
+   * URL to the identity's avatar or logo
    */
   logoUrl?: string | undefined;
   /**
-   * A list of tags associated with the contact
+   * A list of tags associated with the identity
    */
   tags?: Array<string> | undefined;
 };

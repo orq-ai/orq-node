@@ -14,6 +14,13 @@ export type Insight = {
   config?: InsightConfig | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
+  /**
+   * ID of the project that owns the insight. Always set at creation from the
+   *
+   * @remarks
+   *  authenticated request context and never accepted from the client.
+   */
+  projectId?: string | undefined;
 };
 
 /** @internal */
@@ -28,11 +35,13 @@ export const Insight$inboundSchema: z.ZodType<Insight, z.ZodTypeDef, unknown> =
       updated_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
       ).optional(),
+      project_id: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         "insight_id": "insightId",
         "created_at": "createdAt",
         "updated_at": "updatedAt",
+        "project_id": "projectId",
       });
     })
   );

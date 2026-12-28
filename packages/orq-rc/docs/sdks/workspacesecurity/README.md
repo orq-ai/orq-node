@@ -165,7 +165,7 @@ run();
 
 ## deleteDomain
 
-Permanently removes a domain-verification record.
+Permanently removes a domain-verification record. Removing a verified domain also removes its verification signal for SSO workspace auto-join and MCP OAuth trusted-domain checks. The call returns HTTP 200 with an empty object.
 
 ### Example Usage
 
@@ -236,7 +236,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 401, 404             | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## verifyDomain
@@ -543,7 +543,7 @@ run();
 
 ## deleteIPRange
 
-Permanently removes a CIDR range from the workspace allowlist.
+Permanently removes a CIDR range from the workspace allowlist. When the allowlist is enabled and other ranges remain, subsequent requests are blocked if their source IP does not match any remaining range. The call returns HTTP 200 with an empty object.
 
 ### Example Usage
 
@@ -614,5 +614,5 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 401, 404             | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |

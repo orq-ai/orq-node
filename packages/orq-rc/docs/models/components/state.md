@@ -1,6 +1,6 @@
 # State
 
-A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry.
+After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry.
 
 ## Example Usage
 

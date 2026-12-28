@@ -4,11 +4,23 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type ReadSandboxFileRequest = {
   sandboxId: string;
   path: string;
+};
+
+export type ReadSandboxFileResponseResult =
+  | components.ReadSandboxFileResponse
+  | ReadableStream<Uint8Array>;
+
+export type ReadSandboxFileResponse = {
+  headers: { [k: string]: Array<string> };
+  result: components.ReadSandboxFileResponse | ReadableStream<Uint8Array>;
 };
 
 /** @internal */
@@ -38,5 +50,57 @@ export function readSandboxFileRequestToJSON(
 ): string {
   return JSON.stringify(
     ReadSandboxFileRequest$outboundSchema.parse(readSandboxFileRequest),
+  );
+}
+
+/** @internal */
+export const ReadSandboxFileResponseResult$inboundSchema: z.ZodType<
+  ReadSandboxFileResponseResult,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    components.ReadSandboxFileResponse$inboundSchema,
+    z.instanceof(ReadableStream<Uint8Array>),
+  ])
+);
+
+export function readSandboxFileResponseResultFromJSON(
+  jsonString: string,
+): SafeParseResult<ReadSandboxFileResponseResult, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ReadSandboxFileResponseResult$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ReadSandboxFileResponseResult' from JSON`,
+  );
+}
+
+/** @internal */
+export const ReadSandboxFileResponse$inboundSchema: z.ZodType<
+  ReadSandboxFileResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: z.union([
+      components.ReadSandboxFileResponse$inboundSchema,
+      z.instanceof(ReadableStream<Uint8Array>),
+    ]),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
+
+export function readSandboxFileResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<ReadSandboxFileResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ReadSandboxFileResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ReadSandboxFileResponse' from JSON`,
   );
 }

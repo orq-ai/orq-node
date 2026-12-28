@@ -7,6 +7,7 @@
 * [list](#list) - List sandboxes
 * [create](#create) - Create sandbox
 * [listImages](#listimages) - List sandbox images
+* [getLimits](#getlimits) - Get sandbox limits
 * [get](#get) - Get sandbox
 * [delete](#delete) - Delete sandbox
 * [update](#update) - Update sandbox
@@ -15,7 +16,8 @@
 * [getCommand](#getcommand) - Get command status and output
 * [cancelCommand](#cancelcommand) - Cancel a command
 * [readFile](#readfile) - Read a file
-* [writeFile](#writefile) - Write a file
+* [writeFileJson](#writefilejson) - Write a file
+* [writeFileRaw](#writefileraw) - Write a file
 * [deleteFile](#deletefile) - Delete a file or empty directory
 * [listFiles](#listfiles) - List a directory
 * [createDirectory](#createdirectory) - Create a directory
@@ -240,6 +242,80 @@ run();
 ### Response
 
 **Promise\<[components.ListSandboxImagesResponse](../../models/components/listsandboximagesresponse.md)\>**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 401                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## getLimits
+
+Read the quotas and retention policy that apply to a project. This call does not allocate compute. List images for runtime capabilities.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="GetSandboxLimits" method="get" path="/v3/sandboxes/limits" -->
+```typescript
+import { Orq } from "@orq-ai/node";
+
+const orq = new Orq({
+  apiKey: process.env["ORQ_API_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await orq.sandboxes.getLimits({
+    projectId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { OrqCore } from "@orq-ai/node/core.js";
+import { sandboxesGetLimits } from "@orq-ai/node/funcs/sandboxesGetLimits.js";
+
+// Use `OrqCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const orq = new OrqCore({
+  apiKey: process.env["ORQ_API_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await sandboxesGetLimits(orq, {
+    projectId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("sandboxesGetLimits failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetSandboxLimitsRequest](../../models/operations/getsandboxlimitsrequest.md)                                                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[components.GetSandboxLimitsResponse](../../models/components/getsandboxlimitsresponse.md)\>**
 
 ### Errors
 
@@ -796,7 +872,7 @@ run();
 
 ## readFile
 
-Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON.
+Read a regular workspace file. JSON returns up to 1 MiB of Base64-encoded data after decoding. On compatible images, send Accept: application/octet-stream to receive up to 25 MiB as raw bytes.
 
 ### Example Usage
 
@@ -861,22 +937,21 @@ run();
 
 ### Response
 
-**Promise\<[components.ReadSandboxFileResponse](../../models/components/readsandboxfileresponse.md)\>**
+**Promise\<[operations.ReadSandboxFileResponse](../../models/operations/readsandboxfileresponse.md)\>**
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
-| errors.APIError      | 4XX, 5XX             | \*/\*                |
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
 
-## writeFile
+## writeFileJson
 
-Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON.
+Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="WriteSandboxFile" method="put" path="/v3/sandboxes/{sandbox_id}/files" -->
+<!-- UsageSnippet language="typescript" operationID="WriteSandboxFile_json" method="put" path="/v3/sandboxes/{sandbox_id}/files" -->
 ```typescript
 import { Orq } from "@orq-ai/node";
 
@@ -885,7 +960,7 @@ const orq = new Orq({
 });
 
 async function run() {
-  const result = await orq.sandboxes.writeFile({
+  const result = await orq.sandboxes.writeFileJson({
     sandboxId: "<id>",
     writeSandboxFileRequest: {
       path: "/Users",
@@ -905,7 +980,7 @@ The standalone function version of this method:
 
 ```typescript
 import { OrqCore } from "@orq-ai/node/core.js";
-import { sandboxesWriteFile } from "@orq-ai/node/funcs/sandboxesWriteFile.js";
+import { sandboxesWriteFileJson } from "@orq-ai/node/funcs/sandboxesWriteFileJson.js";
 
 // Use `OrqCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -914,7 +989,7 @@ const orq = new OrqCore({
 });
 
 async function run() {
-  const res = await sandboxesWriteFile(orq, {
+  const res = await sandboxesWriteFileJson(orq, {
     sandboxId: "<id>",
     writeSandboxFileRequest: {
       path: "/Users",
@@ -925,7 +1000,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("sandboxesWriteFile failed:", res.error);
+    console.log("sandboxesWriteFileJson failed:", res.error);
   }
 }
 
@@ -936,21 +1011,95 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.WriteSandboxFileRequest](../../models/operations/writesandboxfilerequest.md)                                                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.WriteSandboxFileJsonRequest](../../models/operations/writesandboxfilejsonrequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
 
 ### Response
 
-**Promise\<[components.SandboxFileInfo](../../models/components/sandboxfileinfo.md)\>**
+**Promise\<[operations.WriteSandboxFileJsonResponse](../../models/operations/writesandboxfilejsonresponse.md)\>**
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
-| errors.APIError      | 4XX, 5XX             | \*/\*                |
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
+
+## writeFileRaw
+
+Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="WriteSandboxFile_raw" method="put" path="/v3/sandboxes/{sandbox_id}/files" -->
+```typescript
+import { Orq } from "@orq-ai/node";
+
+const orq = new Orq({
+  apiKey: process.env["ORQ_API_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await orq.sandboxes.writeFileRaw({
+    sandboxId: "<id>",
+    requestBody: bytesToStream(new TextEncoder().encode("{\"path\":\"/Users\",\"data\":\"<value>\"}")),
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { OrqCore } from "@orq-ai/node/core.js";
+import { sandboxesWriteFileRaw } from "@orq-ai/node/funcs/sandboxesWriteFileRaw.js";
+
+// Use `OrqCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const orq = new OrqCore({
+  apiKey: process.env["ORQ_API_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await sandboxesWriteFileRaw(orq, {
+    sandboxId: "<id>",
+    requestBody: bytesToStream(new TextEncoder().encode("{\"path\":\"/Users\",\"data\":\"<value>\"}")),
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("sandboxesWriteFileRaw failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.WriteSandboxFileRawRequest](../../models/operations/writesandboxfilerawrequest.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.WriteSandboxFileRawResponse](../../models/operations/writesandboxfilerawresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
 
 ## deleteFile
 

@@ -1025,27 +1025,27 @@ export type RunAgentA2AMessage = {
  */
 export type RunAgentIdentity = {
   /**
-   * Unique identifier for the contact
+   * Unique identifier for the identity
    */
   id: string;
   /**
-   * Display name of the contact
+   * Display name of the identity
    */
   displayName?: string | undefined;
   /**
-   * Email address of the contact
+   * Email address of the identity
    */
   email?: string | undefined;
   /**
-   * A hash of key/value pairs containing any other data about the contact
+   * A hash of key/value pairs containing any other data about the identity
    */
   metadata?: Array<{ [k: string]: any }> | undefined;
   /**
-   * URL to the contact's avatar or logo
+   * URL to the identity's avatar or logo
    */
   logoUrl?: string | undefined;
   /**
-   * A list of tags associated with the contact
+   * A list of tags associated with the identity
    */
   tags?: Array<string> | undefined;
 };
@@ -1936,7 +1936,7 @@ export type RunAgentA2ATaskResponse = {
    */
   status: RunAgentTaskStatus;
   /**
-   * Array of messages in the task conversation. Only present when blocking mode is enabled.
+   * This endpoint does not return messages.
    */
   messages?: Array<components.ExtendedMessage> | undefined;
   /**
@@ -4048,7 +4048,7 @@ export const Tools$outboundSchema: z.ZodType<
   Tools
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().default("01MAM4S6RJY5VQRX9WJWJXK0QY"),
+    id: z.string().default("01MAY46MVB6M88TK4C0Y25HQZV"),
     name: z.string(),
     description: z.string().optional(),
     schema: z.lazy(() => AgentToolInputRunSchema$outboundSchema),

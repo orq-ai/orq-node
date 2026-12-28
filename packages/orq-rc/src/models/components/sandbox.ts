@@ -10,7 +10,7 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry.
+ * After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry.
  */
 export const State = {
   Created: "created",
@@ -22,7 +22,7 @@ export const State = {
   Deleting: "deleting",
 } as const;
 /**
- * A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry.
+ * After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry.
  */
 export type State = ClosedEnum<typeof State>;
 
@@ -30,7 +30,7 @@ export type Sandbox = {
   id: string;
   projectId: string;
   /**
-   * A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry.
+   * After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry.
    */
   state: State;
   revision: string;
@@ -42,6 +42,10 @@ export type Sandbox = {
    * Project image chosen at creation. Create a new sandbox to change the image.
    */
   imageId: string;
+  /**
+   * Uses private storage for /workspace independent of compute checkpoints. Recovery requires the original volume.
+   */
+  durableWorkspace?: boolean | undefined;
 };
 
 /** @internal */
@@ -65,6 +69,7 @@ export const Sandbox$inboundSchema: z.ZodType<Sandbox, z.ZodTypeDef, unknown> =
       ),
       checkpoint_generation: z.number().int().optional(),
       image_id: z.string(),
+      durable_workspace: z.boolean().optional(),
     }).transform((v) => {
       return remap$(v, {
         "project_id": "projectId",
@@ -73,6 +78,7 @@ export const Sandbox$inboundSchema: z.ZodType<Sandbox, z.ZodTypeDef, unknown> =
         "expires_at": "expiresAt",
         "checkpoint_generation": "checkpointGeneration",
         "image_id": "imageId",
+        "durable_workspace": "durableWorkspace",
       });
     })
   );

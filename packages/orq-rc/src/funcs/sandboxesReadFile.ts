@@ -10,7 +10,6 @@ import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -18,7 +17,6 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
-import * as errors from "../models/errors/index.js";
 import { OrqError } from "../models/errors/orqerror.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
@@ -26,20 +24,24 @@ import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
+export enum ReadFileAcceptEnum {
+  applicationJson = "application/json",
+  applicationOctetStream = "application/octet-stream",
+}
+
 /**
  * Read a file
  *
  * @remarks
- * Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON.
+ * Read a regular workspace file. JSON returns up to 1 MiB of Base64-encoded data after decoding. On compatible images, send Accept: application/octet-stream to receive up to 25 MiB as raw bytes.
  */
 export function sandboxesReadFile(
   client: OrqCore,
   request: operations.ReadSandboxFileRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { acceptHeaderOverride?: ReadFileAcceptEnum },
 ): APIPromise<
   Result<
-    components.ReadSandboxFileResponse,
-    | errors.ErrorResponse
+    operations.ReadSandboxFileResponse,
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -60,12 +62,11 @@ export function sandboxesReadFile(
 async function $do(
   client: OrqCore,
   request: operations.ReadSandboxFileRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { acceptHeaderOverride?: ReadFileAcceptEnum },
 ): Promise<
   [
     Result<
-      components.ReadSandboxFileResponse,
-      | errors.ErrorResponse
+      operations.ReadSandboxFileResponse,
       | OrqError
       | ResponseValidationError
       | ConnectionError
@@ -106,7 +107,8 @@ async function $do(
   });
 
   const headers = new Headers(compactMap({
-    Accept: "application/json",
+    Accept: options?.acceptHeaderOverride
+      || "application/json;q=1, application/octet-stream;q=0",
   }));
 
   const secConfig = await extractSecurity(client._options.apiKey);
@@ -161,8 +163,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    components.ReadSandboxFileResponse,
-    | errors.ErrorResponse
+    operations.ReadSandboxFileResponse,
     | OrqError
     | ResponseValidationError
     | ConnectionError
@@ -172,9 +173,14 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.ReadSandboxFileResponse$inboundSchema),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
-    M.fail("4XX"),
+    M.json(200, operations.ReadSandboxFileResponse$inboundSchema, {
+      key: "Result",
+    }),
+    M.stream(200, operations.ReadSandboxFileResponse$inboundSchema, {
+      key: "Result",
+    }),
+    M.fail(503),
+    M.fail([413, "4XX"]),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

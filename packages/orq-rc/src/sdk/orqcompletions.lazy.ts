@@ -37,7 +37,7 @@ export class OrqCompletions extends ClientSDK {
    * Create chat completion
    *
    * @remarks
-   * Creates a model response for the given chat conversation with support for retries, fallbacks, prompts, and variables.
+   * Creates a model response for the given chat conversation with support for retries, fallbacks, and variables.
    */
   async create(
     request: operations.CreateChatCompletionRequestBody,

@@ -9,9 +9,21 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type RoutingRuleModel = {
+  /**
+   * Model to route to, in `provider/model` format.
+   */
   model?: string | undefined;
+  /**
+   * Optional display name for the model entry.
+   */
   displayName?: string | undefined;
+  /**
+   * Optional weight for weighted routing. Defaults to 0.5.
+   */
   weight?: number | undefined;
+  /**
+   * Optional provider integration ID to route the model through.
+   */
   integrationId?: string | undefined;
 };
 

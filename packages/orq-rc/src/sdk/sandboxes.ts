@@ -10,21 +10,28 @@ import { sandboxesDeleteFile } from "../funcs/sandboxesDeleteFile.js";
 import { sandboxesGet } from "../funcs/sandboxesGet.js";
 import { sandboxesGetCommand } from "../funcs/sandboxesGetCommand.js";
 import { sandboxesGetFileInfo } from "../funcs/sandboxesGetFileInfo.js";
+import { sandboxesGetLimits } from "../funcs/sandboxesGetLimits.js";
 import { sandboxesGetUsage } from "../funcs/sandboxesGetUsage.js";
 import { sandboxesList } from "../funcs/sandboxesList.js";
 import { sandboxesListCommands } from "../funcs/sandboxesListCommands.js";
 import { sandboxesListFiles } from "../funcs/sandboxesListFiles.js";
 import { sandboxesListImages } from "../funcs/sandboxesListImages.js";
-import { sandboxesReadFile } from "../funcs/sandboxesReadFile.js";
+import {
+  ReadFileAcceptEnum,
+  sandboxesReadFile,
+} from "../funcs/sandboxesReadFile.js";
 import { sandboxesResume } from "../funcs/sandboxesResume.js";
 import { sandboxesRunCommand } from "../funcs/sandboxesRunCommand.js";
 import { sandboxesStop } from "../funcs/sandboxesStop.js";
 import { sandboxesUpdate } from "../funcs/sandboxesUpdate.js";
-import { sandboxesWriteFile } from "../funcs/sandboxesWriteFile.js";
+import { sandboxesWriteFileJson } from "../funcs/sandboxesWriteFileJson.js";
+import { sandboxesWriteFileRaw } from "../funcs/sandboxesWriteFileRaw.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+
+export { ReadFileAcceptEnum } from "../funcs/sandboxesReadFile.js";
 
 export class Sandboxes extends ClientSDK {
   /**
@@ -72,6 +79,23 @@ export class Sandboxes extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.ListSandboxImagesResponse> {
     return unwrapAsync(sandboxesListImages(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get sandbox limits
+   *
+   * @remarks
+   * Read the quotas and retention policy that apply to a project. This call does not allocate compute. List images for runtime capabilities.
+   */
+  async getLimits(
+    request: operations.GetSandboxLimitsRequest,
+    options?: RequestOptions,
+  ): Promise<components.GetSandboxLimitsResponse> {
+    return unwrapAsync(sandboxesGetLimits(
       this,
       request,
       options,
@@ -201,12 +225,12 @@ export class Sandboxes extends ClientSDK {
    * Read a file
    *
    * @remarks
-   * Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON.
+   * Read a regular workspace file. JSON returns up to 1 MiB of Base64-encoded data after decoding. On compatible images, send Accept: application/octet-stream to receive up to 25 MiB as raw bytes.
    */
   async readFile(
     request: operations.ReadSandboxFileRequest,
-    options?: RequestOptions,
-  ): Promise<components.ReadSandboxFileResponse> {
+    options?: RequestOptions & { acceptHeaderOverride?: ReadFileAcceptEnum },
+  ): Promise<operations.ReadSandboxFileResponse> {
     return unwrapAsync(sandboxesReadFile(
       this,
       request,
@@ -218,13 +242,30 @@ export class Sandboxes extends ClientSDK {
    * Write a file
    *
    * @remarks
-   * Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON.
+   * Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
    */
-  async writeFile(
-    request: operations.WriteSandboxFileRequest,
+  async writeFileJson(
+    request: operations.WriteSandboxFileJsonRequest,
     options?: RequestOptions,
-  ): Promise<components.SandboxFileInfo> {
-    return unwrapAsync(sandboxesWriteFile(
+  ): Promise<operations.WriteSandboxFileJsonResponse> {
+    return unwrapAsync(sandboxesWriteFileJson(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Write a file
+   *
+   * @remarks
+   * Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
+   */
+  async writeFileRaw(
+    request: operations.WriteSandboxFileRawRequest,
+    options?: RequestOptions,
+  ): Promise<operations.WriteSandboxFileRawResponse> {
+    return unwrapAsync(sandboxesWriteFileRaw(
       this,
       request,
       options,

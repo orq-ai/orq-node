@@ -19,8 +19,8 @@ export type RetrieveIdentityRequest = {
    * When true, embed the budget that applies to the identity (its own
    *
    * @remarks
-   *  budget or the Identities budget profile; config and limits only, no
-   *  live usage) on the returned record.
+   *  budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+   *  config and limits only, no live usage) on the returned record.
    */
   includeBudget?: boolean | undefined;
 };

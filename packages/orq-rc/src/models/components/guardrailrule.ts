@@ -48,7 +48,7 @@ export const GuardrailRule$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string(),
+    _id: z.string(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
@@ -66,6 +66,7 @@ export const GuardrailRule$inboundSchema: z.ZodType<
     plugins: z.array(GuardrailRulePlugin$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
+      "_id": "id",
       "created_at": "createdAt",
       "updated_at": "updatedAt",
       "created_by_id": "createdById",

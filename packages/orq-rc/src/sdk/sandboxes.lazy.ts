@@ -8,6 +8,11 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
+export enum ReadFileAcceptEnum {
+  applicationJson = "application/json",
+  applicationOctetStream = "application/octet-stream",
+}
+
 let sandboxesList$module:
   | Promise<typeof import("../funcs/sandboxesList.js")>
   | undefined;
@@ -60,6 +65,23 @@ const sandboxesListImages =
           throw error;
         })).then((module) => module.sandboxesListImages(...args).$inspect()),
     )) as typeof import("../funcs/sandboxesListImages.js").sandboxesListImages;
+
+let sandboxesGetLimits$module:
+  | Promise<typeof import("../funcs/sandboxesGetLimits.js")>
+  | undefined;
+const sandboxesGetLimits =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxesGetLimits.js").sandboxesGetLimits
+    >
+  ) =>
+    new APIPromise(
+      (sandboxesGetLimits$module ??= import("../funcs/sandboxesGetLimits.js")
+        .catch((error: unknown) => {
+          sandboxesGetLimits$module = undefined;
+          throw error;
+        })).then((module) => module.sandboxesGetLimits(...args).$inspect()),
+    )) as typeof import("../funcs/sandboxesGetLimits.js").sandboxesGetLimits;
 
 let sandboxesGet$module:
   | Promise<typeof import("../funcs/sandboxesGet.js")>
@@ -200,22 +222,41 @@ const sandboxesReadFile =
         })).then((module) => module.sandboxesReadFile(...args).$inspect()),
     )) as typeof import("../funcs/sandboxesReadFile.js").sandboxesReadFile;
 
-let sandboxesWriteFile$module:
-  | Promise<typeof import("../funcs/sandboxesWriteFile.js")>
+let sandboxesWriteFileJson$module:
+  | Promise<typeof import("../funcs/sandboxesWriteFileJson.js")>
   | undefined;
-const sandboxesWriteFile =
+const sandboxesWriteFileJson =
   ((
     ...args: Parameters<
-      typeof import("../funcs/sandboxesWriteFile.js").sandboxesWriteFile
+      typeof import("../funcs/sandboxesWriteFileJson.js").sandboxesWriteFileJson
     >
   ) =>
     new APIPromise(
-      (sandboxesWriteFile$module ??= import("../funcs/sandboxesWriteFile.js")
-        .catch((error: unknown) => {
-          sandboxesWriteFile$module = undefined;
-          throw error;
-        })).then((module) => module.sandboxesWriteFile(...args).$inspect()),
-    )) as typeof import("../funcs/sandboxesWriteFile.js").sandboxesWriteFile;
+      (sandboxesWriteFileJson$module ??= import(
+        "../funcs/sandboxesWriteFileJson.js"
+      ).catch((error: unknown) => {
+        sandboxesWriteFileJson$module = undefined;
+        throw error;
+      })).then((module) => module.sandboxesWriteFileJson(...args).$inspect()),
+    )) as typeof import("../funcs/sandboxesWriteFileJson.js").sandboxesWriteFileJson;
+
+let sandboxesWriteFileRaw$module:
+  | Promise<typeof import("../funcs/sandboxesWriteFileRaw.js")>
+  | undefined;
+const sandboxesWriteFileRaw =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxesWriteFileRaw.js").sandboxesWriteFileRaw
+    >
+  ) =>
+    new APIPromise(
+      (sandboxesWriteFileRaw$module ??= import(
+        "../funcs/sandboxesWriteFileRaw.js"
+      ).catch((error: unknown) => {
+        sandboxesWriteFileRaw$module = undefined;
+        throw error;
+      })).then((module) => module.sandboxesWriteFileRaw(...args).$inspect()),
+    )) as typeof import("../funcs/sandboxesWriteFileRaw.js").sandboxesWriteFileRaw;
 
 let sandboxesDeleteFile$module:
   | Promise<typeof import("../funcs/sandboxesDeleteFile.js")>
@@ -393,6 +434,23 @@ export class Sandboxes extends ClientSDK {
   }
 
   /**
+   * Get sandbox limits
+   *
+   * @remarks
+   * Read the quotas and retention policy that apply to a project. This call does not allocate compute. List images for runtime capabilities.
+   */
+  async getLimits(
+    request: operations.GetSandboxLimitsRequest,
+    options?: RequestOptions,
+  ): Promise<components.GetSandboxLimitsResponse> {
+    return unwrapAsync(sandboxesGetLimits(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get sandbox
    *
    * @remarks
@@ -515,12 +573,12 @@ export class Sandboxes extends ClientSDK {
    * Read a file
    *
    * @remarks
-   * Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON.
+   * Read a regular workspace file. JSON returns up to 1 MiB of Base64-encoded data after decoding. On compatible images, send Accept: application/octet-stream to receive up to 25 MiB as raw bytes.
    */
   async readFile(
     request: operations.ReadSandboxFileRequest,
-    options?: RequestOptions,
-  ): Promise<components.ReadSandboxFileResponse> {
+    options?: RequestOptions & { acceptHeaderOverride?: ReadFileAcceptEnum },
+  ): Promise<operations.ReadSandboxFileResponse> {
     return unwrapAsync(sandboxesReadFile(
       this,
       request,
@@ -532,13 +590,30 @@ export class Sandboxes extends ClientSDK {
    * Write a file
    *
    * @remarks
-   * Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON.
+   * Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
    */
-  async writeFile(
-    request: operations.WriteSandboxFileRequest,
+  async writeFileJson(
+    request: operations.WriteSandboxFileJsonRequest,
     options?: RequestOptions,
-  ): Promise<components.SandboxFileInfo> {
-    return unwrapAsync(sandboxesWriteFile(
+  ): Promise<operations.WriteSandboxFileJsonResponse> {
+    return unwrapAsync(sandboxesWriteFileJson(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Write a file
+   *
+   * @remarks
+   * Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream.
+   */
+  async writeFileRaw(
+    request: operations.WriteSandboxFileRawRequest,
+    options?: RequestOptions,
+  ): Promise<operations.WriteSandboxFileRawResponse> {
+    return unwrapAsync(sandboxesWriteFileRaw(
       this,
       request,
       options,

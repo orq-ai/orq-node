@@ -8,6 +8,9 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as components from "../components/index.js";
 
 export type ListIdentitiesRequest = {
+  /**
+   * Page size, 1-200. Unset uses the server default (50).
+   */
   limit?: number | undefined;
   /**
    * Cursor for forward pagination. Set to the `_id` of the last item from
@@ -37,16 +40,20 @@ export type ListIdentitiesRequest = {
    */
   includeMetrics?: boolean | undefined;
   /**
-   * Field used to order the list.
+   * Field used to order the list. `IDENTITY_SORT_FIELD_DISPLAY_NAME` sorts by
+   *
+   * @remarks
+   *  display name, ascending. `IDENTITY_SORT_FIELD_UPDATED` sorts by last update,
+   *  newest first. Defaults to `IDENTITY_SORT_FIELD_UPDATED`.
    */
   sortBy?: components.IdentitySortField | undefined;
   /**
    * When true, embed the budget that applies to each identity (its own
    *
    * @remarks
-   *  budget or the Identities budget profile; config and limits only, no
-   *  live usage) on the returned records. Adds up to two budget lookups for
-   *  the page; omit to skip them.
+   *  budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);
+   *  config and limits only, no live usage) on the returned records. Adds up to
+   *  two budget lookups for the page; omit to skip them.
    */
   includeBudget?: boolean | undefined;
 };

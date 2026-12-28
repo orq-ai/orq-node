@@ -65,10 +65,6 @@ async function run() {
           model: "openai/gpt-4o-mini",
         },
       ],
-      prompt: {
-        id: "prompt_01ARZ3NDEKTSV4RRFFQ69G5FAV",
-        version: "latest",
-      },
       identity: {
         id: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV",
         displayName: "Jane Doe",
@@ -172,10 +168,6 @@ async function run() {
           model: "openai/gpt-4o-mini",
         },
       ],
-      prompt: {
-        id: "prompt_01ARZ3NDEKTSV4RRFFQ69G5FAV",
-        version: "latest",
-      },
       identity: {
         id: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV",
         displayName: "Jane Doe",

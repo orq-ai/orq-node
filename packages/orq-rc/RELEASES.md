@@ -15169,3 +15169,13 @@ Based on:
 - [typescript v4.20.0-rc.81] packages/orq-rc
 ### Releases
 - [NPM v4.20.0-rc.81] https://www.npmjs.com/package/@orq-ai/node/v/4.20.0-rc.81 - packages/orq-rc
+
+## 2026-12-28 10:50:50
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v4.20.0-rc.82] packages/orq-rc
+### Releases
+- [NPM v4.20.0-rc.82] https://www.npmjs.com/package/@orq-ai/node/v/4.20.0-rc.82 - packages/orq-rc

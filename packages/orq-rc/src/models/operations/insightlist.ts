@@ -23,6 +23,7 @@ export type InsightListRequest = {
    */
   endingBefore?: string | undefined;
   query?: string | undefined;
+  allAccessibleProjects?: boolean | undefined;
 };
 
 /** @internal */
@@ -31,6 +32,7 @@ export type InsightListRequest$Outbound = {
   starting_after?: string | undefined;
   ending_before?: string | undefined;
   query?: string | undefined;
+  all_accessible_projects?: boolean | undefined;
 };
 
 /** @internal */
@@ -44,10 +46,12 @@ export const InsightListRequest$outboundSchema: z.ZodType<
     startingAfter: z.string().optional(),
     endingBefore: z.string().optional(),
     query: z.string().optional(),
+    allAccessibleProjects: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       startingAfter: "starting_after",
       endingBefore: "ending_before",
+      allAccessibleProjects: "all_accessible_projects",
     });
   })
 );

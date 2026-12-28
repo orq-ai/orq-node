@@ -13,7 +13,7 @@ export type RunSandboxCommandRequest = {
    */
   argv: Array<string>;
   /**
-   * Defaults to 30 seconds.
+   * Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands.
    */
   timeoutSeconds?: number | undefined;
   detached?: boolean | undefined;

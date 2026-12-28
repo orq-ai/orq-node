@@ -16,6 +16,23 @@ export type SandboxImage = {
   isDefault: boolean;
   cpuMillicores: string;
   memoryBytes: string;
+  maxCommandSeconds: number;
+  /**
+   * Maximum file size for a single transfer. Use binary REST transfers above the inline limit.
+   */
+  maxTransferBytes: number;
+  /**
+   * Allows a file operation during a running command.
+   */
+  concurrentFileAccess: boolean;
+  /**
+   * Provides a private /workspace volume that retains synced files across worker loss.
+   */
+  durableWorkspace: boolean;
+  /**
+   * Hard /workspace limit shared by uploads and scripts, in bytes. Zero means this image advertises no hard limit.
+   */
+  workspaceLimitBytes: string;
 };
 
 /** @internal */
@@ -29,11 +46,21 @@ export const SandboxImage$inboundSchema: z.ZodType<
     is_default: z.boolean(),
     cpu_millicores: z.string(),
     memory_bytes: z.string(),
+    max_command_seconds: z.number().int(),
+    max_transfer_bytes: z.number().int(),
+    concurrent_file_access: z.boolean(),
+    durable_workspace: z.boolean(),
+    workspace_limit_bytes: z.string(),
   }).transform((v) => {
     return remap$(v, {
       "is_default": "isDefault",
       "cpu_millicores": "cpuMillicores",
       "memory_bytes": "memoryBytes",
+      "max_command_seconds": "maxCommandSeconds",
+      "max_transfer_bytes": "maxTransferBytes",
+      "concurrent_file_access": "concurrentFileAccess",
+      "durable_workspace": "durableWorkspace",
+      "workspace_limit_bytes": "workspaceLimitBytes",
     });
   })
 );

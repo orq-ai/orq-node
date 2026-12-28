@@ -26,12 +26,10 @@ export type RoutingRulePlugin = {
    */
   id?: string | undefined;
   /**
-   * Languages, regions and entity types are checked against the live
+   * Language to detect. Use `auto` or a language code returned by
    *
    * @remarks
-   *  pii-detection capabilities catalog when the rule is saved, not pinned
-   *  here, so a language or region the detector gains becomes writable without
-   *  a future update.
+   *  `GET /v2/pii/capabilities`. Omitting the field defaults to `auto`.
    */
   language?: string | undefined;
   /**

@@ -40,7 +40,7 @@ export class GuardrailRules extends ClientSDK {
   async create(
     request: components.CreateGuardrailRuleRequest,
     options?: RequestOptions,
-  ): Promise<components.CreateGuardrailRuleResponse> {
+  ): Promise<components.GuardrailRule> {
     return unwrapAsync(guardrailRulesCreate(
       this,
       request,
@@ -74,7 +74,7 @@ export class GuardrailRules extends ClientSDK {
   async retrieve(
     request: operations.GuardrailRuleGetRequest,
     options?: RequestOptions,
-  ): Promise<components.GetGuardrailRuleResponse> {
+  ): Promise<components.GuardrailRule> {
     return unwrapAsync(guardrailRulesRetrieve(
       this,
       request,
@@ -91,7 +91,7 @@ export class GuardrailRules extends ClientSDK {
   async delete(
     request: operations.GuardrailRuleDeleteRequest,
     options?: RequestOptions,
-  ): Promise<components.DeleteGuardrailRuleResponse> {
+  ): Promise<void> {
     return unwrapAsync(guardrailRulesDelete(
       this,
       request,
@@ -108,7 +108,7 @@ export class GuardrailRules extends ClientSDK {
   async update(
     request: operations.GuardrailRuleUpdateRequest,
     options?: RequestOptions,
-  ): Promise<components.UpdateGuardrailRuleResponse> {
+  ): Promise<components.GuardrailRule> {
     return unwrapAsync(guardrailRulesUpdate(
       this,
       request,

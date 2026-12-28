@@ -150,7 +150,7 @@ run();
 
 ### Response
 
-**Promise\<[components.CreateGuardrailRuleResponse](../../models/components/createguardrailruleresponse.md)\>**
+**Promise\<[components.GuardrailRule](../../models/components/guardrailrule.md)\>**
 
 ### Errors
 
@@ -294,7 +294,7 @@ run();
 
 ### Response
 
-**Promise\<[components.GetGuardrailRuleResponse](../../models/components/getguardrailruleresponse.md)\>**
+**Promise\<[components.GuardrailRule](../../models/components/guardrailrule.md)\>**
 
 ### Errors
 
@@ -318,11 +318,11 @@ const orq = new Orq({
 });
 
 async function run() {
-  const result = await orq.guardrailRules.delete({
+  await orq.guardrailRules.delete({
     guardrailRuleId: "<id>",
   });
 
-  console.log(result);
+
 }
 
 run();
@@ -348,7 +348,7 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    
   } else {
     console.log("guardrailRulesDelete failed:", res.error);
   }
@@ -368,7 +368,7 @@ run();
 
 ### Response
 
-**Promise\<[components.DeleteGuardrailRuleResponse](../../models/components/deleteguardrailruleresponse.md)\>**
+**Promise\<void\>**
 
 ### Errors
 
@@ -444,7 +444,7 @@ run();
 
 ### Response
 
-**Promise\<[components.UpdateGuardrailRuleResponse](../../models/components/updateguardrailruleresponse.md)\>**
+**Promise\<[components.GuardrailRule](../../models/components/guardrailrule.md)\>**
 
 ### Errors
 

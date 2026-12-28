@@ -34,6 +34,10 @@ export type GetSandboxUsageResponse = {
    * Memory limit while active.
    */
   memoryBytes: string;
+  /**
+   * Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised.
+   */
+  workspaceLimitBytes: string;
 };
 
 /** @internal */
@@ -53,6 +57,7 @@ export const GetSandboxUsageResponse$inboundSchema: z.ZodType<
     bytes_written: z.string(),
     cpu_millicores: z.string(),
     memory_bytes: z.string(),
+    workspace_limit_bytes: z.string(),
   }).transform((v) => {
     return remap$(v, {
       "reserved_milliseconds": "reservedMilliseconds",
@@ -63,6 +68,7 @@ export const GetSandboxUsageResponse$inboundSchema: z.ZodType<
       "bytes_written": "bytesWritten",
       "cpu_millicores": "cpuMillicores",
       "memory_bytes": "memoryBytes",
+      "workspace_limit_bytes": "workspaceLimitBytes",
     });
   })
 );

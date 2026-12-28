@@ -12,6 +12,11 @@ let value: ListSandboxImagesResponse = {
       isDefault: false,
       cpuMillicores: "<value>",
       memoryBytes: "<value>",
+      maxCommandSeconds: 51046,
+      maxTransferBytes: 687038,
+      concurrentFileAccess: true,
+      durableWorkspace: true,
+      workspaceLimitBytes: "<value>",
     },
   ],
 };

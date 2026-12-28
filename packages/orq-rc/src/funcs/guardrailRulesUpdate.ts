@@ -38,7 +38,7 @@ export function guardrailRulesUpdate(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    components.UpdateGuardrailRuleResponse,
+    components.GuardrailRule,
     | errors.ErrorResponse
     | OrqError
     | ResponseValidationError
@@ -64,7 +64,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      components.UpdateGuardrailRuleResponse,
+      components.GuardrailRule,
       | errors.ErrorResponse
       | OrqError
       | ResponseValidationError
@@ -164,7 +164,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    components.UpdateGuardrailRuleResponse,
+    components.GuardrailRule,
     | errors.ErrorResponse
     | OrqError
     | ResponseValidationError
@@ -175,7 +175,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.UpdateGuardrailRuleResponse$inboundSchema),
+    M.json(200, components.GuardrailRule$inboundSchema),
     M.jsonErr(401, errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

@@ -207,7 +207,7 @@ export class WorkspaceSecurity extends ClientSDK {
    * Delete a domain
    *
    * @remarks
-   * Permanently removes a domain-verification record.
+   * Permanently removes a domain-verification record. Removing a verified domain also removes its verification signal for SSO workspace auto-join and MCP OAuth trusted-domain checks. The call returns HTTP 200 with an empty object.
    */
   async deleteDomain(
     request: operations.WorkspaceSecurityDeleteDomainRequest,
@@ -292,7 +292,7 @@ export class WorkspaceSecurity extends ClientSDK {
    * Delete an IP range
    *
    * @remarks
-   * Permanently removes a CIDR range from the workspace allowlist.
+   * Permanently removes a CIDR range from the workspace allowlist. When the allowlist is enabled and other ranges remain, subsequent requests are blocked if their source IP does not match any remaining range. The call returns HTTP 200 with an empty object.
    */
   async deleteIPRange(
     request: operations.WorkspaceSecurityDeleteIPRangeRequest,

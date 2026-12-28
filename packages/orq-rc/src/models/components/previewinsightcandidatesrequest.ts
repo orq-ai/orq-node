@@ -34,6 +34,10 @@ export type PreviewInsightCandidatesRequest = {
    * Prices the decision questions of these labels in the cost estimate.
    */
   labels?: Array<InsightLabel> | undefined;
+  /**
+   * Optional existing insight ID whose owning project is previewed instead of the caller's active project.
+   */
+  insightId?: string | undefined;
 };
 
 /** @internal */
@@ -44,6 +48,7 @@ export type PreviewInsightCandidatesRequest$Outbound = {
   max_traces?: number | undefined;
   models?: InsightModels$Outbound | undefined;
   labels?: Array<InsightLabel$Outbound> | undefined;
+  insight_id?: string | undefined;
 };
 
 /** @internal */
@@ -59,10 +64,12 @@ export const PreviewInsightCandidatesRequest$outboundSchema: z.ZodType<
     maxTraces: z.number().int().optional(),
     models: InsightModels$outboundSchema.optional(),
     labels: z.array(InsightLabel$outboundSchema).optional(),
+    insightId: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       filterOperator: "filter_operator",
       maxTraces: "max_traces",
+      insightId: "insight_id",
     });
   })
 );

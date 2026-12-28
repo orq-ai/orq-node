@@ -8,7 +8,7 @@ import { DeploymentStreamRequestBody } from "@orq-ai/node/models/operations";
 let value: DeploymentStreamRequestBody = {
   key: "<key>",
   identity: {
-    id: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+    id: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV",
     displayName: "Jane Doe",
     email: "jane.doe@example.com",
     metadata: [

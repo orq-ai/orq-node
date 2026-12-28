@@ -62,6 +62,12 @@ export type PiiRedactionConfig = {
    *  `entities`.
    */
   entityThresholds?: { [k: string]: number } | undefined;
+  /**
+   * When true, tools receive placeholders instead of the original values in
+   *
+   * @remarks
+   *  tool-call arguments. Defaults to false.
+   */
   redactToolCalls?: boolean | undefined;
 };
 

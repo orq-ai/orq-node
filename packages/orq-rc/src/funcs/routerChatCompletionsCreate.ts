@@ -35,7 +35,7 @@ export enum CreateAcceptEnum {
  * Create chat completion
  *
  * @remarks
- * Creates a model response for the given chat conversation with support for retries, fallbacks, prompts, and variables.
+ * Creates a model response for the given chat conversation with support for retries, fallbacks, and variables.
  */
 export function routerChatCompletionsCreate(
   client: OrqCore,

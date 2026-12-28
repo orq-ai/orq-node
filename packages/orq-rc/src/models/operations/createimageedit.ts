@@ -153,7 +153,9 @@ export const CreateImageEditVersion = {
 export type CreateImageEditVersion = ClosedEnum<typeof CreateImageEditVersion>;
 
 /**
- * Prompt configuration for the request
+ * Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work.
+ *
+ * @deprecated class: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export type CreateImageEditPrompt = {
   /**
@@ -241,7 +243,9 @@ export type CreateImageEditOrq = {
    */
   fallbacks?: Array<CreateImageEditRouterImagesEditsFallbacks> | undefined;
   /**
-   * Prompt configuration for the request
+   * Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   prompt?: CreateImageEditPrompt | undefined;
   /**

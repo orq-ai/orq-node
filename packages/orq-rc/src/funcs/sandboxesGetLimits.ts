@@ -3,13 +3,14 @@
  */
 
 import { OrqCore } from "../core.js";
-import { encodeJSON, encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { encodePath, RequestOptions } from "../lib/sdks.js";
+import { RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
+import { pathToFunc } from "../lib/url.js";
 import * as components from "../models/components/index.js";
 import {
   ConnectionError,
@@ -27,18 +28,18 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Write a file
+ * Get sandbox limits
  *
  * @remarks
- * Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON.
+ * Read the quotas and retention policy that apply to a project. This call does not allocate compute. List images for runtime capabilities.
  */
-export function sandboxesWriteFile(
+export function sandboxesGetLimits(
   client: OrqCore,
-  request: operations.WriteSandboxFileRequest,
+  request: operations.GetSandboxLimitsRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    components.SandboxFileInfo,
+    components.GetSandboxLimitsResponse,
     | errors.ErrorResponse
     | OrqError
     | ResponseValidationError
@@ -59,12 +60,12 @@ export function sandboxesWriteFile(
 
 async function $do(
   client: OrqCore,
-  request: operations.WriteSandboxFileRequest,
+  request: operations.GetSandboxLimitsRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      components.SandboxFileInfo,
+      components.GetSandboxLimitsResponse,
       | errors.ErrorResponse
       | OrqError
       | ResponseValidationError
@@ -80,31 +81,22 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) => operations.WriteSandboxFileRequest$outboundSchema.parse(value),
+    (value) => operations.GetSandboxLimitsRequest$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = encodeJSON("body", payload.WriteSandboxFileRequest, {
-    explode: true,
+  const body = null;
+
+  const path = pathToFunc("/v3/sandboxes/limits")();
+
+  const query = encodeFormQuery({
+    "project_id": payload.project_id,
   });
 
-  const pathParams = {
-    sandbox_id: encodeSimple("sandbox_id", payload.sandbox_id, {
-      explode: false,
-      charEncoding: "percent",
-    }),
-  };
-  const pathResult = encodePath("/v3/sandboxes/{sandbox_id}/files", pathParams);
-  if (!pathResult.ok) {
-    return [pathResult, { status: "invalid" }];
-  }
-  const path = pathResult.value;
-
   const headers = new Headers(compactMap({
-    "Content-Type": "application/json",
     Accept: "application/json",
   }));
 
@@ -115,7 +107,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "WriteSandboxFile",
+    operationID: "GetSandboxLimits",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -129,10 +121,11 @@ async function $do(
 
   const requestRes = client._createRequest(context, {
     security: requestSecurity,
-    method: "PUT",
+    method: "GET",
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || 600000,
@@ -159,7 +152,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    components.SandboxFileInfo,
+    components.GetSandboxLimitsResponse,
     | errors.ErrorResponse
     | OrqError
     | ResponseValidationError
@@ -170,7 +163,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.SandboxFileInfo$inboundSchema),
+    M.json(200, components.GetSandboxLimitsResponse$inboundSchema),
     M.jsonErr(401, errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

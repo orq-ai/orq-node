@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Delete an IP range
  *
  * @remarks
- * Permanently removes a CIDR range from the workspace allowlist.
+ * Permanently removes a CIDR range from the workspace allowlist. When the allowlist is enabled and other ranges remain, subsequent requests are blocked if their source IP does not match any remaining range. The call returns HTTP 200 with an empty object.
  */
 export function workspaceSecurityDeleteIPRange(
   client: OrqCore,
@@ -178,7 +178,7 @@ async function $do(
     | SDKValidationError
   >(
     M.nil(200, z.void()),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.jsonErr([401, 404], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
