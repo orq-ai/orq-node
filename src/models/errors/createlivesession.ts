@@ -38,14 +38,14 @@ export class CreateLiveSessionLiveResponse503ResponseBody extends OrqError {
 }
 
 /**
- * OpenAI could not create the session or the gateway could not connect to its usage events.
+ * The upstream provider could not establish the session.
  */
 export type CreateLiveSessionLiveResponse502ResponseBodyData = {
   error: components.APIError;
 };
 
 /**
- * OpenAI could not create the session or the gateway could not connect to its usage events.
+ * The upstream provider could not establish the session.
  */
 export class CreateLiveSessionLiveResponse502ResponseBody extends OrqError {
   error: components.APIError;
