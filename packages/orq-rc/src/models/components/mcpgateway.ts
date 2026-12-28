@@ -24,6 +24,10 @@ import {
   McpGatewayServerLink$inboundSchema,
 } from "./mcpgatewayserverlink.js";
 import { McpIcon, McpIcon$inboundSchema } from "./mcpicon.js";
+import {
+  McpRuntimeLimits,
+  McpRuntimeLimits$inboundSchema,
+} from "./mcpruntimelimits.js";
 import { McpToolNaming, McpToolNaming$inboundSchema } from "./mcptoolnaming.js";
 import {
   McpToolOverride,
@@ -57,6 +61,10 @@ export type McpGateway = {
    */
   serverLinks?: Array<McpGatewayServerLink> | undefined;
   toolNaming?: McpToolNaming | undefined;
+  /**
+   * Limits applied to the traffic this gateway serves.
+   */
+  runtimeLimits?: McpRuntimeLimits | undefined;
   /**
    * Endpoint MCP clients connect to; relative when the deployment has no public base URL configured.
    */
@@ -119,12 +127,13 @@ export const McpGateway$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().optional(),
+    _id: z.string().optional(),
     key: z.string().optional(),
     display_name: z.string().optional(),
     description: z.string().optional(),
     server_links: z.array(McpGatewayServerLink$inboundSchema).optional(),
     tool_naming: McpToolNaming$inboundSchema.optional(),
+    runtime_limits: McpRuntimeLimits$inboundSchema.optional(),
     public_url: z.string().optional(),
     created: z.string().optional(),
     updated: z.string().optional(),
@@ -141,9 +150,11 @@ export const McpGateway$inboundSchema: z.ZodType<
     tool_overrides: z.array(McpToolOverride$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "_id": "id",
       "display_name": "displayName",
       "server_links": "serverLinks",
       "tool_naming": "toolNaming",
+      "runtime_limits": "runtimeLimits",
       "public_url": "publicUrl",
       "exposed_tools_count": "exposedToolsCount",
       "skill_ids": "skillIds",

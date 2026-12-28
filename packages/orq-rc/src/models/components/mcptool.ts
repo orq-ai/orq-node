@@ -167,7 +167,7 @@ export const McpTool$inboundSchema: z.ZodType<McpTool, z.ZodTypeDef, unknown> =
       description: z.string().optional(),
       input_schema: z.lazy(() => McpToolInputSchema$inboundSchema).optional(),
       status: z.string().optional(),
-      id: z.string().optional(),
+      _id: z.string().optional(),
       title: z.string().optional(),
       annotations: McpToolAnnotations$inboundSchema.optional(),
       http_operation: z.lazy(() => HttpOperation$inboundSchema).optional(),
@@ -177,6 +177,7 @@ export const McpTool$inboundSchema: z.ZodType<McpTool, z.ZodTypeDef, unknown> =
     }).transform((v) => {
       return remap$(v, {
         "input_schema": "inputSchema",
+        "_id": "id",
         "http_operation": "httpOperation",
         "output_schema": "outputSchema",
       });

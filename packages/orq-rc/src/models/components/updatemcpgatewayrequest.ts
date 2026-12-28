@@ -30,6 +30,11 @@ import {
   McpIcon$outboundSchema,
 } from "./mcpicon.js";
 import {
+  McpRuntimeLimits,
+  McpRuntimeLimits$Outbound,
+  McpRuntimeLimits$outboundSchema,
+} from "./mcpruntimelimits.js";
+import {
   McpToolNaming,
   McpToolNaming$outboundSchema,
 } from "./mcptoolnaming.js";
@@ -71,6 +76,10 @@ export type UpdateMcpGatewayRequest = {
    */
   serverLinks?: Array<McpGatewayServerLink> | undefined;
   toolNaming?: McpToolNaming | undefined;
+  /**
+   * Limits applied to the traffic this gateway serves. An omitted limit keeps its current value.
+   */
+  runtimeLimits?: McpRuntimeLimits | undefined;
   mode?: McpGatewayMode | undefined;
   /**
    * Which projects in the workspace may use this gateway. Omit to keep the current setting.
@@ -144,6 +153,7 @@ export type UpdateMcpGatewayRequest$Outbound = {
   description?: string | undefined;
   server_links?: Array<McpGatewayServerLink$Outbound> | undefined;
   tool_naming?: string | undefined;
+  runtime_limits?: McpRuntimeLimits$Outbound | undefined;
   mode?: string | undefined;
   sharing?: Sharing$Outbound | undefined;
   clear_server_links?: boolean | undefined;
@@ -173,6 +183,7 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
     description: z.string().optional(),
     serverLinks: z.array(McpGatewayServerLink$outboundSchema).optional(),
     toolNaming: McpToolNaming$outboundSchema.optional(),
+    runtimeLimits: McpRuntimeLimits$outboundSchema.optional(),
     mode: McpGatewayMode$outboundSchema.optional(),
     sharing: Sharing$outboundSchema.optional(),
     clearServerLinks: z.boolean().optional(),
@@ -193,6 +204,7 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
       displayName: "display_name",
       serverLinks: "server_links",
       toolNaming: "tool_naming",
+      runtimeLimits: "runtime_limits",
       clearServerLinks: "clear_server_links",
       skillIds: "skill_ids",
       clearSkillIds: "clear_skill_ids",

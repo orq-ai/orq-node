@@ -29,6 +29,7 @@ import { Knowledge } from "./knowledge.lazy.js";
 import { Live } from "./live.lazy.js";
 import { Logs } from "./logs.lazy.js";
 import { ManagementKeys } from "./managementkeys.lazy.js";
+import { McpGatewayClients } from "./mcpgatewayclients.lazy.js";
 import { McpGatewayPolicies } from "./mcpgatewaypolicies.lazy.js";
 import { McpGateways } from "./mcpgateways.lazy.js";
 import { McpServers } from "./mcpservers.lazy.js";
@@ -232,6 +233,11 @@ export class Orq extends ClientSDK {
   private _managementKeys?: ManagementKeys;
   get managementKeys(): ManagementKeys {
     return (this._managementKeys ??= new ManagementKeys(this._options));
+  }
+
+  private _mcpGatewayClients?: McpGatewayClients;
+  get mcpGatewayClients(): McpGatewayClients {
+    return (this._mcpGatewayClients ??= new McpGatewayClients(this._options));
   }
 
   private _mcpGatewayPolicies?: McpGatewayPolicies;

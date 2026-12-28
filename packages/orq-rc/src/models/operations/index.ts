@@ -222,6 +222,8 @@ export * from "./managementkeydelete.js";
 export * from "./managementkeyget.js";
 export * from "./managementkeylist.js";
 export * from "./managementkeyupdate.js";
+export * from "./mcpgatewayclientlist.js";
+export * from "./mcpgatewayclientrevoke.js";
 export * from "./mcpgatewaydelete.js";
 export * from "./mcpgatewayget.js";
 export * from "./mcpgatewaylist.js";

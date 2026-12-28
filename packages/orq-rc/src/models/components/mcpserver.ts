@@ -210,7 +210,7 @@ export const McpServer$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().optional(),
+    _id: z.string().optional(),
     key: z.string().optional(),
     display_name: z.string().optional(),
     description: z.string().optional(),
@@ -234,6 +234,7 @@ export const McpServer$inboundSchema: z.ZodType<
     health_check: McpHealthCheckConfig$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
+      "_id": "id",
       "display_name": "displayName",
       "default_tool_exposure": "defaultToolExposure",
       "sync_state": "syncState",

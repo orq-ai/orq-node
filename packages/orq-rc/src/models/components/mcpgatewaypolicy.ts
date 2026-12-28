@@ -71,7 +71,7 @@ export const McpGatewayPolicy$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().optional(),
+    _id: z.string().optional(),
     workspace_id: z.string().optional(),
     gateway_id: z.string().optional(),
     display_name: z.string().optional(),
@@ -89,6 +89,7 @@ export const McpGatewayPolicy$inboundSchema: z.ZodType<
     updated_by_id: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "_id": "id",
       "workspace_id": "workspaceId",
       "gateway_id": "gatewayId",
       "display_name": "displayName",
