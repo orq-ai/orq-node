@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: e953f19a-4543-490e-bba2-d73a1538b74b
 management:
-  docChecksum: e97cd77bd972c126a3998256bce65a30
+  docChecksum: a3e19788df1aeb4deb30b2d21991b9bc
   docVersion: "2.0"
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 4.20.0-rc.83
-  configChecksum: 7b3cb29e828e3221e6a305f2a136fef6
+  releaseVersion: 4.20.0-rc.84
+  configChecksum: 3b8acb2d5f59ed80f1a121679ae8595e
   repoURL: https://github.com/orq-ai/orq-node.git
   repoSubDirectory: packages/orq-rc
   installationURL: https://github.com/orq-ai/orq-node
   published: true
 persistentEdits:
-  generation_id: b6a372de-7e17-4ba1-bc2d-79c296c766d3
-  pristine_commit_hash: 76030b140d075e18cc3b51038a592d875a6b89f5
-  pristine_tree_hash: 32602fade6744c95f48df6871c28fafdeadf9f04
+  generation_id: 2939d50b-b2bd-4768-adaf-6fa165b505b2
+  pristine_commit_hash: c27ece8c7f53516cc0179ec6d4f3cdda020a34be
+  pristine_tree_hash: 05be43ee92b35faa2ab5e30c25ed47e4b6563e84
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -16822,8 +16822,8 @@ trackedFiles:
     pristine_git_object: 55c24331412709d700ed9e189cf5b5c3a46c54ac
   docs/models/operations/openaimcptool.md:
     id: d33e24da5bfc
-    last_write_checksum: sha1:ace3d80c7d6c853eda0257cf554b0442f20e394a
-    pristine_git_object: e079242ea6da6f5441ee32184c46f8bda8cf965a
+    last_write_checksum: sha1:0d8d203ef4cbdf4193ba8f6fb651521808a6a533
+    pristine_git_object: 3063c2c18856be02bfce60ea549798eca265602b
   docs/models/operations/openaitoolnamespace.md:
     id: d48527dbb69a
     last_write_checksum: sha1:a2bccbea7b77736239f9aee50814d9dbd08be611
@@ -21914,12 +21914,12 @@ trackedFiles:
     pristine_git_object: 4cf0d2ceb6acaa225a9f3afe05e2913f263c3462
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:922946df4f6c8a7a349b0ea5070cfde790d97277
-    pristine_git_object: 6114a124ebcfed3e8b569e42665619f504ceae56
+    last_write_checksum: sha1:aa9b0e27a7838468c165f61d3ef2d5572f0329c9
+    pristine_git_object: fd6ec881bb5bb9ba7f78eb4c78ed4bc059ffacef
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:e389c24c51bcb8037f0ee1c5fb086c04c255d15e
-    pristine_git_object: 7de6778306a4ea752c4cbe75e715b932f9128871
+    last_write_checksum: sha1:6c406bc3f5a32e52b9f3cf1c557ca027149c6b79
+    pristine_git_object: 13c9281b8856f0e7035aba53b8887d9876b029a7
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:06cbcf678f38adf43f7fa3f7c1cfbb7a536903c9
@@ -23762,8 +23762,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:04f09dc51d1fbfed75dc6e549dd7a0ae8fc005fa
-    pristine_git_object: 38db091dd02ff6499380689c25a42466fdac21bc
+    last_write_checksum: sha1:646149608b7abc7e6a73a856d5f0b09b93b285a3
+    pristine_git_object: 3ee4d61ec25a6ca3ea788326da609b82b7b20c4c
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -26770,8 +26770,8 @@ trackedFiles:
     pristine_git_object: dd752f8574d1879dbc3cce7c3f18caec75c142a4
   src/models/components/reasoningpart.ts:
     id: 60c791422ccb
-    last_write_checksum: sha1:02cb89b19d67f66cf6d72f10f5fbc775a45b65fd
-    pristine_git_object: 9bad48a0a9bfa6d683e00bc1a22e44710649b789
+    last_write_checksum: sha1:dc7ffa5cd6ecb5cac867fec1a30a8ac20c2e8fd0
+    pristine_git_object: b3b881b5be64f90ae2d5979d67d786756dbebce4
   src/models/components/reasoningpartschema.ts:
     id: 51d31d0f4f79
     last_write_checksum: sha1:1d5c04ca0656f3cf299efbb124aa48a90a3bf8d2
@@ -28570,8 +28570,8 @@ trackedFiles:
     pristine_git_object: 4db6c402025d9352b831b2bac453bf627cf74260
   src/models/operations/createrouterresponse.ts:
     id: "752727536079"
-    last_write_checksum: sha1:bef900cecb250a97c7ec1a2ade49b4dd5f228fe9
-    pristine_git_object: 03a09dba0f07bf04b46425bd2413180c3369856a
+    last_write_checksum: sha1:3361b6b5e7ab808c34ae264fa176fd125b99fe63
+    pristine_git_object: 711fa01a852ce8c98a07edd7fec717c3317e54ae
   src/models/operations/createsandboxdirectory.ts:
     id: 009c70d063f4
     last_write_checksum: sha1:234d19db660f914cf48947a15548d8a6668d4dcb
@@ -29134,8 +29134,8 @@ trackedFiles:
     pristine_git_object: 887c8c2e3e0b2d80c09534f3fcd1cd6bf6a36132
   src/models/operations/listdeploymentversions.ts:
     id: 2bfb276c96ea
-    last_write_checksum: sha1:38131a425fb8770024fbf8744b3958deb47d72fc
-    pristine_git_object: 3013549fa61e2a82a4d36a88991d9829391ffbf1
+    last_write_checksum: sha1:00774a0fe17c236d34bb44199c62301fd4f4cc74
+    pristine_git_object: 03c1a10037c3f058b8b4279186da602d4d6dfc2a
   src/models/operations/listevalversions.ts:
     id: 3fa6392bb676
     last_write_checksum: sha1:c96959f1eec482a9f9662c8c81e2c5d60221f0a9
@@ -29542,8 +29542,8 @@ trackedFiles:
     pristine_git_object: 7beb325a6f28a1b967b440b60d2fb895fd693027
   src/models/operations/runagent.ts:
     id: 58a38d9df148
-    last_write_checksum: sha1:fca26067ac24e9e2d41abd58a743325d878b7d4a
-    pristine_git_object: 7f8b142de71e532812bd07d072a9e4e108c2cc59
+    last_write_checksum: sha1:357f42ab92d5bd390c6f415ba0f573fb91fa51ea
+    pristine_git_object: 2c33e49f83b7dad75819046f8b7d65c2ee19f9be
   src/models/operations/runagentdeployment.ts:
     id: 747c664eab81
     last_write_checksum: sha1:9afd9e1f4b7b5072071fc47ca70cd8af16af4b7c
@@ -29642,8 +29642,8 @@ trackedFiles:
     pristine_git_object: b4972fac11cff2729a6bc2a948d97e1a1116b778
   src/models/operations/streamrunagent.ts:
     id: 575f8e1a1e6e
-    last_write_checksum: sha1:ceaeb416357727d5dbbc61310d77ffbe2349d9f7
-    pristine_git_object: ca70dfa76f9c5c94317a7767fdee5d54d593487f
+    last_write_checksum: sha1:28e00166e093da9a3ecfa00b2514257158932d8a
+    pristine_git_object: ee454105e720c141a13ad83d6bdf106d08ded371
   src/models/operations/telemetrydestinationsdeletedestination.ts:
     id: b8d6a6f74d8a
     last_write_checksum: sha1:ef9d39bd19bdfd64df2592fe95f40e2b4f2b6980
@@ -37439,7 +37439,6 @@ examples:
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `orq.mcpGateways.create()`: \n  *  `request.runtimeLimits` **Added**\n  *  `response.mcpGateway` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.update()`:  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpGatewayPolicies.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.mcpGatewayPolicies.create()`:  `response.policy` **Changed** (Breaking ⚠️)\n* `orq.mcpGatewayPolicies.update()`:  `response.policy` **Changed** (Breaking ⚠️)\n* `orq.mcpGateways.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.mcpGateways.update()`: \n  *  `request.updateMcpGatewayRequest.runtimeLimits` **Added**\n  *  `response.mcpGateway` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.sync()`:  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpGateways.retrieve()`:  `response.mcpGateway` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.list()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.create()`:  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.retrieve()`:  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpGatewayClients.revoke()`: **Added**\n* `orq.mcpGatewayClients.list()`: **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

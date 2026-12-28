@@ -1415,7 +1415,7 @@ export type CreateRouterResponseToolsResponsesRequestRequestBody4Type =
   ClosedEnum<typeof CreateRouterResponseToolsResponsesRequestRequestBody4Type>;
 
 /**
- * A remote MCP server or connector called by the native OpenAI Responses API.
+ * An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never.
  */
 export type OpenAIMCPTool = {
   allowedTools?: Array<string> | { [k: string]: any } | undefined;
