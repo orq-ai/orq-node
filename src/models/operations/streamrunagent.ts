@@ -4140,7 +4140,7 @@ export const AgentToolInputRunTools$outboundSchema: z.ZodType<
   AgentToolInputRunTools
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().default("01MAYJCWCNSDNK2TV8453A20RT"),
+    id: z.string().default("01MAZ1DYJA6DCWRDSY6XM0R6PZ"),
     name: z.string(),
     description: z.string().optional(),
     schema: z.lazy(() =>

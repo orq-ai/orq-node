@@ -27,6 +27,9 @@ export type DatasourcesServiceCreateRequest = {
    * The description of the datasource
    */
   description?: string | null | undefined;
+  /**
+   * The `file_id` of a file in the Files API (`/v2/files`).
+   */
   fileId?: string | undefined;
   chunkingOptions?: DatasourceChunkingOptions | undefined;
   /**

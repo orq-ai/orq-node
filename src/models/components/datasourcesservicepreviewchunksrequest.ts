@@ -12,6 +12,9 @@ import {
 } from "./datasourcechunkingoptions.js";
 
 export type DatasourcesServicePreviewChunksRequest = {
+  /**
+   * The `file_id` of a file in the Files API (`/v2/files`).
+   */
   fileId: string;
   chunkingOptions?: DatasourceChunkingOptions | undefined;
 };
