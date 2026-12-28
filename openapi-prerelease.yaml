@@ -1134,35 +1134,35 @@ components:
       properties:
         id:
           type: "string"
-          description: "Unique identifier for the contact"
-          example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+          description: "Unique identifier for the identity"
+          example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
         display_name:
           type: "string"
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           example: "Jane Doe"
         email:
           type: "string"
           format: "email"
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           example: "jane.doe@example.com"
         metadata:
           type: "array"
           items:
             type: "object"
             additionalProperties: {}
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           example:
             - department: "Engineering"
               role: "Senior Developer"
         logo_url:
           type: "string"
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           example: "https://example.com/avatars/jane-doe.jpg"
         tags:
           type: "array"
           items:
             type: "string"
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           example:
             - "hr"
             - "engineering"
@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01mam4s6qeh4e87qqcqa0q6s8d"
+              default: "reasoning_01may46mtn3x8e3jx4x04ftjgv"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -2729,35 +2729,35 @@ components:
           properties:
             id:
               type: "string"
-              description: "Unique identifier for the contact"
-              example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+              description: "Unique identifier for the identity"
+              example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
             display_name:
               type: "string"
-              description: "Display name of the contact"
+              description: "Display name of the identity"
               example: "Jane Doe"
             email:
               type: "string"
               format: "email"
-              description: "Email address of the contact"
+              description: "Email address of the identity"
               example: "jane.doe@example.com"
             metadata:
               type: "array"
               items:
                 type: "object"
                 additionalProperties: {}
-              description: "A hash of key/value pairs containing any other data about the contact"
+              description: "A hash of key/value pairs containing any other data about the identity"
               example:
                 - department: "Engineering"
                   role: "Senior Developer"
             logo_url:
               type: "string"
-              description: "URL to the contact's avatar or logo"
+              description: "URL to the identity's avatar or logo"
               example: "https://example.com/avatars/jane-doe.jpg"
             tags:
               type: "array"
               items:
                 type: "string"
-              description: "A list of tags associated with the contact"
+              description: "A list of tags associated with the identity"
               example:
                 - "hr"
                 - "engineering"
@@ -5769,7 +5769,6 @@ components:
           format: "double"
           minimum: 0
         search_type:
-          default: "hybrid_search"
           description: "The type of search to perform. If not provided, will default to the knowledge base configured `retrieval_type`"
           $ref: "#/components/schemas/SearchType"
         filter_by:
@@ -9482,6 +9481,9 @@ components:
           items:
             $ref: "#/components/schemas/InsightLabel"
           description: "Prices the decision questions of these labels in the cost estimate."
+        insight_id:
+          type: "string"
+          description: "Optional existing insight ID whose owning project is previewed instead of the caller's active project."
     PreviewInsightCandidatesResponse:
       type: "object"
       properties:
@@ -9511,6 +9513,10 @@ components:
         updated_at:
           type: "string"
           format: "date-time"
+        project_id:
+          readOnly: true
+          type: "string"
+          description: "ID of the project that owns the insight. Always set at creation from the\n authenticated request context and never accepted from the client."
     InsightSchedule:
       type: "object"
       properties:
@@ -17440,7 +17446,7 @@ components:
           $ref: "#/components/schemas/GuardrailRule"
     GuardrailRule:
       required:
-        - "id"
+        - "_id"
         - "created_at"
         - "updated_at"
         - "created_by_id"
@@ -17453,7 +17459,7 @@ components:
         - "plugins"
       type: "object"
       properties:
-        id:
+        _id:
           type: "string"
         created_at:
           type: "string"
@@ -17523,7 +17529,7 @@ components:
           description: "Plugin discriminator."
         language:
           type: "string"
-          description: "Languages, regions and entity types are checked against the live\n pii-detection capabilities catalog when the rule is saved, not pinned\n here, so a language or region the detector gains becomes writable without\n a future update."
+          description: "Language to detect. Use `auto` or a language code returned by\n `GET /v2/pii/capabilities`. Omitting the field defaults to `auto`."
         entities:
           type: "array"
           items:
@@ -18286,7 +18292,7 @@ components:
           description: "Guardrails run on the arguments and result of every tool call this gateway\n serves. An omitted field leaves the list unchanged; an explicit empty array\n removes every guardrail."
         expected_updated:
           type: "string"
-          description: "Latest observed `McpGateway.updated` value. Required when changing resource exposure or re-enabling a link that exposes resources."
+          description: "Latest observed `McpGateway.updated` value. Required when sending resource exposure, prompt exposure, or caller context, or re-enabling a link with stored resource or prompt exposure."
         workspace_tools:
           type: "array"
           items:
@@ -18392,6 +18398,7 @@ components:
       required:
         - "mcp_server_id"
         - "alias"
+        - "tool_exposure"
       type: "object"
       properties:
         mcp_server_id:
@@ -18750,7 +18757,7 @@ components:
         default_tool_exposure:
           allOf:
             - $ref: "#/components/schemas/McpToolExposure"
-          description: "Fallback exposure used by any gateway link that does not set its own."
+          description: "Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."
         sharing:
           allOf:
             - $ref: "#/components/schemas/Sharing"
@@ -18799,7 +18806,7 @@ components:
         default_tool_exposure:
           allOf:
             - $ref: "#/components/schemas/McpToolExposure"
-          description: "Fallback exposure used by any gateway link that does not set its own."
+          description: "Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."
         sharing:
           allOf:
             - $ref: "#/components/schemas/Sharing"
@@ -18878,7 +18885,7 @@ components:
         default_tool_exposure:
           allOf:
             - $ref: "#/components/schemas/McpToolExposure"
-          description: "Fallback exposure used by any gateway link that does not set its own."
+          description: "Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`."
         sync_state:
           allOf:
             - $ref: "#/components/schemas/McpSyncState"
@@ -20805,7 +20812,7 @@ components:
           description: "Plugin discriminator."
         language:
           type: "string"
-          description: "Languages, regions and entity types are checked against the live\n pii-detection capabilities catalog when the rule is saved, not pinned\n here, so a language or region the detector gains becomes writable without\n a future update."
+          description: "Language to detect. Use `auto` or a language code returned by\n `GET /v2/pii/capabilities`. Omitting the field defaults to `auto`."
         entities:
           type: "array"
           items:
@@ -20854,13 +20861,17 @@ components:
       properties:
         model:
           type: "string"
+          description: "Model to route to, in `provider/model` format."
         display_name:
           type: "string"
+          description: "Optional display name for the model entry."
         weight:
           type: "number"
+          description: "Optional weight for weighted routing. Defaults to 0.5."
           format: "double"
         integration_id:
           type: "string"
+          description: "Optional provider integration ID to route the model through."
     SignalsCheck:
       type: "object"
       properties:
@@ -20933,7 +20944,7 @@ components:
             - "failed"
             - "deleting"
           type: "string"
-          description: "A failed sandbox cannot resume. You can read its command history and usage until deletion or expiry."
+          description: "After worker loss, resume can recover a failed sandbox with a verified durable workspace. Other failed sandboxes retain history and usage until deletion or expiry."
         revision:
           type: "string"
         idle_timeout_seconds:
@@ -20951,6 +20962,9 @@ components:
         image_id:
           type: "string"
           description: "Project image chosen at creation. Create a new sandbox to change the image."
+        durable_workspace:
+          type: "boolean"
+          description: "Uses private storage for /workspace independent of compute checkpoints. Recovery requires the original volume."
     ListSandboxImagesResponse:
       required:
         - "data"
@@ -20960,6 +20974,36 @@ components:
           type: "array"
           items:
             $ref: "#/components/schemas/SandboxImage"
+    GetSandboxLimitsResponse:
+      required:
+        - "max_active"
+        - "max_retained"
+        - "retention_hours"
+        - "sliding_retention"
+        - "workspace_wide"
+        - "max_inline_file_bytes"
+      type: "object"
+      properties:
+        max_active:
+          type: "integer"
+          description: "Configured ceiling for concurrent compute reservations."
+          format: "int32"
+        max_retained:
+          type: "integer"
+          description: "Maximum stored sandboxes, including active sandboxes."
+          format: "int32"
+        retention_hours:
+          type: "integer"
+          format: "int32"
+        sliding_retention:
+          type: "boolean"
+          description: "When true, commands, file operations and resumes renew retention. Otherwise retention starts at creation."
+        workspace_wide:
+          type: "boolean"
+          description: "When true, all projects in the workspace share the quotas."
+        max_inline_file_bytes:
+          type: "integer"
+          format: "int32"
     DeleteSandboxResponse:
       required:
         - "deleted"
@@ -21009,10 +21053,10 @@ components:
             type: "string"
           description: "Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."
         timeout_seconds:
-          maximum: 120
+          maximum: 600
           minimum: 1
           type: "integer"
-          description: "Defaults to 30 seconds."
+          description: "Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands."
           format: "int32"
         detached:
           type: "boolean"
@@ -21143,6 +21187,7 @@ components:
         - "bytes_written"
         - "cpu_millicores"
         - "memory_bytes"
+        - "workspace_limit_bytes"
       type: "object"
       properties:
         reserved_milliseconds:
@@ -21170,6 +21215,9 @@ components:
         memory_bytes:
           type: "string"
           description: "Memory limit while active."
+        workspace_limit_bytes:
+          type: "string"
+          description: "Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised."
     SandboxInventorySummary:
       required:
         - "bucket_hours"
@@ -21191,6 +21239,11 @@ components:
         - "is_default"
         - "cpu_millicores"
         - "memory_bytes"
+        - "max_command_seconds"
+        - "max_transfer_bytes"
+        - "concurrent_file_access"
+        - "durable_workspace"
+        - "workspace_limit_bytes"
       type: "object"
       properties:
         id:
@@ -21202,6 +21255,22 @@ components:
           type: "string"
         memory_bytes:
           type: "string"
+        max_command_seconds:
+          type: "integer"
+          format: "int32"
+        max_transfer_bytes:
+          type: "integer"
+          description: "Maximum file size for a single transfer. Use binary REST transfers above the inline limit."
+          format: "int32"
+        concurrent_file_access:
+          type: "boolean"
+          description: "Allows a file operation during a running command."
+        durable_workspace:
+          type: "boolean"
+          description: "Provides a private /workspace volume that retains synced files across worker loss."
+        workspace_limit_bytes:
+          type: "string"
+          description: "Hard /workspace limit shared by uploads and scripts, in bytes. Zero means this image advertises no hard limit."
     SandboxInventoryBucket:
       required:
         - "start"
@@ -22935,6 +23004,7 @@ components:
           description: "Per-entity-type confidence cutoff in [0, 1]. Every key must also appear in\n `entities`."
         redact_tool_calls:
           type: "boolean"
+          description: "When true, tools receive placeholders instead of the original values in\n tool-call arguments. Defaults to false."
       description: "PiiRedactionConfig mirrors the workspace-default PII redaction plugin\n configuration. Every field is optional; the gateway applies its own\n defaults for unset fields.\n\n The stored value is validated on write using the same rules the gateway\n applies to live requests. Without that, an invalid workspace default\n would 400 every gateway call for the workspace, since the default plugin\n is injected into each request and validated there."
     APIError:
       additionalProperties: false
@@ -26981,7 +27051,8 @@ components:
               description: "The name to display on the trace. If not specified, the default system name will be used."
               type: "string"
             prompt:
-              description: "Prompt configuration for the request"
+              deprecated: true
+              description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
               properties:
                 id:
                   description: "Unique identifier of the prompt to use"
@@ -27557,28 +27628,28 @@ components:
       description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
       properties:
         display_name:
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           examples:
             - "Jane Doe"
           type: "string"
         email:
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           examples:
             - "jane.doe@example.com"
           format: "email"
           type: "string"
         id:
-          description: "Unique identifier for the contact"
+          description: "Unique identifier for the identity"
           examples:
-            - "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            - "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
           type: "string"
         logo_url:
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           examples:
             - "https://example.com/avatars/jane-doe.jpg"
           type: "string"
         metadata:
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           items:
             additionalProperties: {}
             type: "object"
@@ -27586,7 +27657,7 @@ components:
             - "array"
             - "null"
         tags:
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           items:
             type: "string"
           type:
@@ -27848,6 +27919,9 @@ components:
             - "block"
             - "passthrough"
           type: "string"
+        redact_tool_calls:
+          description: "When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."
+          type: "boolean"
         regions:
           description: "Region codes selecting whole regions of coverage (e.g. \"nl\", \"gb\"). Every entity type those regions cover is redacted, alongside the base catalog. [\"all\"] is exclusive, and leaving both this and entities empty also runs every region, so selecting nothing is the widest request rather than the narrowest. Combines with entities: the two selections are unioned, so entities adds types on top of the region coverage."
           items:
@@ -28696,28 +28770,28 @@ components:
       description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
       properties:
         display_name:
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           examples:
             - "Jane Doe"
           type: "string"
         email:
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           examples:
             - "jane.doe@example.com"
           format: "email"
           type: "string"
         id:
-          description: "Unique identifier for the contact"
+          description: "Unique identifier for the identity"
           examples:
-            - "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            - "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
           type: "string"
         logo_url:
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           examples:
             - "https://example.com/avatars/jane-doe.jpg"
           type: "string"
         metadata:
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           examples:
             - - department: "Engineering"
                 role: "Senior Developer"
@@ -28728,7 +28802,7 @@ components:
             - "array"
             - "null"
         tags:
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           examples:
             - - "hr"
               - "engineering"
@@ -29243,7 +29317,8 @@ components:
           type: "string"
         prompt:
           $ref: "#/components/schemas/PublicCompletionsPromptRef"
-          description: "Prompt configuration for the request"
+          deprecated: true
+          description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
         retry:
           $ref: "#/components/schemas/PublicCompletionsRetryConfig"
           description: "Retry configuration for the request"
@@ -31353,6 +31428,7 @@ components:
           description: "The name to display on the trace. If not specified, the default system name will be used."
           type: "string"
         orq:
+          description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
           properties:
             cache:
               description: "Cache configuration for the request."
@@ -31436,24 +31512,24 @@ components:
               description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
               properties:
                 display_name:
-                  description: "Display name of the contact"
+                  description: "Display name of the identity"
                   example: "Jane Doe"
                   type: "string"
                 email:
-                  description: "Email address of the contact"
+                  description: "Email address of the identity"
                   example: "jane.doe@example.com"
                   format: "email"
                   type: "string"
                 id:
-                  description: "Unique identifier for the contact"
-                  example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                  description: "Unique identifier for the identity"
+                  example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                   type: "string"
                 logo_url:
-                  description: "URL to the contact's avatar or logo"
+                  description: "URL to the identity's avatar or logo"
                   example: "https://example.com/avatars/jane-doe.jpg"
                   type: "string"
                 metadata:
-                  description: "A hash of key/value pairs containing any other data about the contact"
+                  description: "A hash of key/value pairs containing any other data about the identity"
                   example:
                     - department: "Engineering"
                       role: "Senior Developer"
@@ -31462,7 +31538,7 @@ components:
                     type: "object"
                   type: "array"
                 tags:
-                  description: "A list of tags associated with the contact"
+                  description: "A list of tags associated with the identity"
                   example:
                     - "hr"
                     - "engineering"
@@ -31513,7 +31589,8 @@ components:
               description: "The name to display on the trace. If not specified, the default system name will be used."
               type: "string"
             prompt:
-              description: "Prompt configuration for the request"
+              deprecated: true
+              description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
               properties:
                 id:
                   description: "Unique identifier of the prompt to use"
@@ -31688,28 +31765,28 @@ components:
       additionalProperties: false
       properties:
         display_name:
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           examples:
             - "Jane Doe"
           type: "string"
         email:
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           examples:
             - "jane.doe@example.com"
           format: "email"
           type: "string"
         id:
-          description: "Unique identifier for the contact"
+          description: "Unique identifier for the identity"
           examples:
-            - "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            - "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
           type: "string"
         logo_url:
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           examples:
             - "https://example.com/avatars/jane-doe.jpg"
           type: "string"
         metadata:
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           items:
             additionalProperties: {}
             type: "object"
@@ -31717,7 +31794,7 @@ components:
             - "array"
             - "null"
         tags:
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           items:
             type: "string"
           type:
@@ -32009,6 +32086,7 @@ components:
           description: "The name to display on the trace. If not specified, the default system name will be used."
           type: "string"
         orq:
+          description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
           properties:
             cache:
               description: "Cache configuration for the request."
@@ -32092,24 +32170,24 @@ components:
               description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
               properties:
                 display_name:
-                  description: "Display name of the contact"
+                  description: "Display name of the identity"
                   example: "Jane Doe"
                   type: "string"
                 email:
-                  description: "Email address of the contact"
+                  description: "Email address of the identity"
                   example: "jane.doe@example.com"
                   format: "email"
                   type: "string"
                 id:
-                  description: "Unique identifier for the contact"
-                  example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                  description: "Unique identifier for the identity"
+                  example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                   type: "string"
                 logo_url:
-                  description: "URL to the contact's avatar or logo"
+                  description: "URL to the identity's avatar or logo"
                   example: "https://example.com/avatars/jane-doe.jpg"
                   type: "string"
                 metadata:
-                  description: "A hash of key/value pairs containing any other data about the contact"
+                  description: "A hash of key/value pairs containing any other data about the identity"
                   example:
                     - department: "Engineering"
                       role: "Senior Developer"
@@ -32118,7 +32196,7 @@ components:
                     type: "object"
                   type: "array"
                 tags:
-                  description: "A list of tags associated with the contact"
+                  description: "A list of tags associated with the identity"
                   example:
                     - "hr"
                     - "engineering"
@@ -32402,28 +32480,28 @@ components:
       additionalProperties: false
       properties:
         display_name:
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           examples:
             - "Jane Doe"
           type: "string"
         email:
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           examples:
             - "jane.doe@example.com"
           format: "email"
           type: "string"
         id:
-          description: "Unique identifier for the contact"
+          description: "Unique identifier for the identity"
           examples:
-            - "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            - "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
           type: "string"
         logo_url:
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           examples:
             - "https://example.com/avatars/jane-doe.jpg"
           type: "string"
         metadata:
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           items:
             additionalProperties: {}
             type: "object"
@@ -32431,7 +32509,7 @@ components:
             - "array"
             - "null"
         tags:
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           items:
             type: "string"
           type:
@@ -32717,6 +32795,7 @@ components:
           description: "The name to display on the trace. If not specified, the default system name will be used."
           type: "string"
         orq:
+          description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
           properties:
             cache:
               description: "Cache configuration for the request."
@@ -32800,24 +32879,24 @@ components:
               description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
               properties:
                 display_name:
-                  description: "Display name of the contact"
+                  description: "Display name of the identity"
                   example: "Jane Doe"
                   type: "string"
                 email:
-                  description: "Email address of the contact"
+                  description: "Email address of the identity"
                   example: "jane.doe@example.com"
                   format: "email"
                   type: "string"
                 id:
-                  description: "Unique identifier for the contact"
-                  example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                  description: "Unique identifier for the identity"
+                  example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                   type: "string"
                 logo_url:
-                  description: "URL to the contact's avatar or logo"
+                  description: "URL to the identity's avatar or logo"
                   example: "https://example.com/avatars/jane-doe.jpg"
                   type: "string"
                 metadata:
-                  description: "A hash of key/value pairs containing any other data about the contact"
+                  description: "A hash of key/value pairs containing any other data about the identity"
                   example:
                     - department: "Engineering"
                       role: "Senior Developer"
@@ -32826,7 +32905,7 @@ components:
                     type: "object"
                   type: "array"
                 tags:
-                  description: "A list of tags associated with the contact"
+                  description: "A list of tags associated with the identity"
                   example:
                     - "hr"
                     - "engineering"
@@ -32877,7 +32956,8 @@ components:
               description: "The name to display on the trace. If not specified, the default system name will be used."
               type: "string"
             prompt:
-              description: "Prompt configuration for the request"
+              deprecated: true
+              description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
               properties:
                 id:
                   description: "Unique identifier of the prompt to use"
@@ -33040,28 +33120,28 @@ components:
       additionalProperties: false
       properties:
         display_name:
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           examples:
             - "Jane Doe"
           type: "string"
         email:
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           examples:
             - "jane.doe@example.com"
           format: "email"
           type: "string"
         id:
-          description: "Unique identifier for the contact"
+          description: "Unique identifier for the identity"
           examples:
-            - "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            - "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
           type: "string"
         logo_url:
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           examples:
             - "https://example.com/avatars/jane-doe.jpg"
           type: "string"
         metadata:
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           items:
             additionalProperties: {}
             type: "object"
@@ -33069,7 +33149,7 @@ components:
             - "array"
             - "null"
         tags:
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           items:
             type: "string"
           type:
@@ -34002,6 +34082,7 @@ components:
           description: "The name to display on the trace. If not specified, the default system name will be used."
           type: "string"
         orq:
+          description: "Set platform extension parameters at the top level. This endpoint ignores the `orq` object."
           properties:
             cache:
               description: "Cache configuration for the request."
@@ -34085,24 +34166,24 @@ components:
               description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
               properties:
                 display_name:
-                  description: "Display name of the contact"
+                  description: "Display name of the identity"
                   example: "Jane Doe"
                   type: "string"
                 email:
-                  description: "Email address of the contact"
+                  description: "Email address of the identity"
                   example: "jane.doe@example.com"
                   format: "email"
                   type: "string"
                 id:
-                  description: "Unique identifier for the contact"
-                  example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                  description: "Unique identifier for the identity"
+                  example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                   type: "string"
                 logo_url:
-                  description: "URL to the contact's avatar or logo"
+                  description: "URL to the identity's avatar or logo"
                   example: "https://example.com/avatars/jane-doe.jpg"
                   type: "string"
                 metadata:
-                  description: "A hash of key/value pairs containing any other data about the contact"
+                  description: "A hash of key/value pairs containing any other data about the identity"
                   example:
                     - department: "Engineering"
                       role: "Senior Developer"
@@ -34111,7 +34192,7 @@ components:
                     type: "object"
                   type: "array"
                 tags:
-                  description: "A list of tags associated with the contact"
+                  description: "A list of tags associated with the identity"
                   example:
                     - "hr"
                     - "engineering"
@@ -34339,28 +34420,28 @@ components:
       additionalProperties: false
       properties:
         display_name:
-          description: "Display name of the contact"
+          description: "Display name of the identity"
           examples:
             - "Jane Doe"
           type: "string"
         email:
-          description: "Email address of the contact"
+          description: "Email address of the identity"
           examples:
             - "jane.doe@example.com"
           format: "email"
           type: "string"
         id:
-          description: "Unique identifier for the contact"
+          description: "Unique identifier for the identity"
           examples:
-            - "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+            - "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
           type: "string"
         logo_url:
-          description: "URL to the contact's avatar or logo"
+          description: "URL to the identity's avatar or logo"
           examples:
             - "https://example.com/avatars/jane-doe.jpg"
           type: "string"
         metadata:
-          description: "A hash of key/value pairs containing any other data about the contact"
+          description: "A hash of key/value pairs containing any other data about the identity"
           items:
             additionalProperties: {}
             type: "object"
@@ -34368,7 +34449,7 @@ components:
             - "array"
             - "null"
         tags:
-          description: "A list of tags associated with the contact"
+          description: "A list of tags associated with the identity"
           items:
             type: "string"
           type:
@@ -34971,6 +35052,7 @@ components:
           type: "string"
         orq:
           additionalProperties: false
+          description: "Set platform extension parameters at the top level. This endpoint ignores the `orq` object."
           properties:
             contact:
               $ref: "#/components/schemas/EmbeddingContactParams"
@@ -35125,6 +35207,7 @@ components:
       type: "object"
     PublicSpeechOrqParams:
       additionalProperties: false
+      description: "Set platform extension parameters at the top level. This endpoint ignores the `orq` object."
       properties:
         contact:
           $ref: "#/components/schemas/EmbeddingContactParams"
@@ -35311,6 +35394,7 @@ components:
           type: "string"
         orq:
           additionalProperties: false
+          description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
           properties:
             contact:
               $ref: "#/components/schemas/EmbeddingContactParams"
@@ -35456,6 +35540,7 @@ components:
       type: "object"
     PublicTranscriptionOrqParams:
       additionalProperties: false
+      description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
       properties:
         contact:
           $ref: "#/components/schemas/EmbeddingContactParams"
@@ -35708,6 +35793,7 @@ components:
           type: "string"
         orq:
           additionalProperties: false
+          description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
           properties:
             contact:
               $ref: "#/components/schemas/EmbeddingContactParams"
@@ -35840,6 +35926,7 @@ components:
       type: "object"
     PublicTranslationOrqParams:
       additionalProperties: false
+      description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
       properties:
         contact:
           $ref: "#/components/schemas/EmbeddingContactParams"
@@ -41684,7 +41771,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MAM4S6PJQS2ME9YSNR51KBH8"
+                                default: "01MAY46MT5E8EWF674E1NPBBHT"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -49613,35 +49700,35 @@ paths:
                   properties:
                     id:
                       type: "string"
-                      description: "Unique identifier for the contact"
-                      example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                      description: "Unique identifier for the identity"
+                      example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                     display_name:
                       type: "string"
-                      description: "Display name of the contact"
+                      description: "Display name of the identity"
                       example: "Jane Doe"
                     email:
                       type: "string"
                       format: "email"
-                      description: "Email address of the contact"
+                      description: "Email address of the identity"
                       example: "jane.doe@example.com"
                     metadata:
                       type: "array"
                       items:
                         type: "object"
                         additionalProperties: {}
-                      description: "A hash of key/value pairs containing any other data about the contact"
+                      description: "A hash of key/value pairs containing any other data about the identity"
                       example:
                         - department: "Engineering"
                           role: "Senior Developer"
                     logo_url:
                       type: "string"
-                      description: "URL to the contact's avatar or logo"
+                      description: "URL to the identity's avatar or logo"
                       example: "https://example.com/avatars/jane-doe.jpg"
                     tags:
                       type: "array"
                       items:
                         type: "string"
-                      description: "A list of tags associated with the contact"
+                      description: "A list of tags associated with the identity"
                       example:
                         - "hr"
                         - "engineering"
@@ -50673,35 +50760,35 @@ paths:
                   properties:
                     id:
                       type: "string"
-                      description: "Unique identifier for the contact"
-                      example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                      description: "Unique identifier for the identity"
+                      example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                     display_name:
                       type: "string"
-                      description: "Display name of the contact"
+                      description: "Display name of the identity"
                       example: "Jane Doe"
                     email:
                       type: "string"
                       format: "email"
-                      description: "Email address of the contact"
+                      description: "Email address of the identity"
                       example: "jane.doe@example.com"
                     metadata:
                       type: "array"
                       items:
                         type: "object"
                         additionalProperties: {}
-                      description: "A hash of key/value pairs containing any other data about the contact"
+                      description: "A hash of key/value pairs containing any other data about the identity"
                       example:
                         - department: "Engineering"
                           role: "Senior Developer"
                     logo_url:
                       type: "string"
-                      description: "URL to the contact's avatar or logo"
+                      description: "URL to the identity's avatar or logo"
                       example: "https://example.com/avatars/jane-doe.jpg"
                     tags:
                       type: "array"
                       items:
                         type: "string"
-                      description: "A list of tags associated with the contact"
+                      description: "A list of tags associated with the identity"
                       example:
                         - "hr"
                         - "engineering"
@@ -51227,7 +51314,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MAM4S6RJY5VQRX9WJWJXK0QY"
+                                          default: "01MAY46MVB6M88TK4C0Y25HQZV"
                                         name:
                                           type: "string"
                                         description:
@@ -51480,7 +51567,7 @@ paths:
                     description: "Current task status information"
                   messages:
                     type: "array"
-                    description: "Array of messages in the task conversation. Only present when blocking mode is enabled."
+                    description: "This endpoint does not return messages."
                     items:
                       $ref: "#/components/schemas/ExtendedMessage"
                   metadata:
@@ -52326,35 +52413,35 @@ paths:
                   properties:
                     id:
                       type: "string"
-                      description: "Unique identifier for the contact"
-                      example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                      description: "Unique identifier for the identity"
+                      example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                     display_name:
                       type: "string"
-                      description: "Display name of the contact"
+                      description: "Display name of the identity"
                       example: "Jane Doe"
                     email:
                       type: "string"
                       format: "email"
-                      description: "Email address of the contact"
+                      description: "Email address of the identity"
                       example: "jane.doe@example.com"
                     metadata:
                       type: "array"
                       items:
                         type: "object"
                         additionalProperties: {}
-                      description: "A hash of key/value pairs containing any other data about the contact"
+                      description: "A hash of key/value pairs containing any other data about the identity"
                       example:
                         - department: "Engineering"
                           role: "Senior Developer"
                     logo_url:
                       type: "string"
-                      description: "URL to the contact's avatar or logo"
+                      description: "URL to the identity's avatar or logo"
                       example: "https://example.com/avatars/jane-doe.jpg"
                     tags:
                       type: "array"
                       items:
                         type: "string"
-                      description: "A list of tags associated with the contact"
+                      description: "A list of tags associated with the identity"
                       example:
                         - "hr"
                         - "engineering"
@@ -52880,7 +52967,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MAM4S6RYF36WAE1NAXPZFBNP"
+                                          default: "01MAY46MVHMGSH278ZC4NK20FJ"
                                         name:
                                           type: "string"
                                         description:
@@ -53217,35 +53304,35 @@ paths:
                   properties:
                     id:
                       type: "string"
-                      description: "Unique identifier for the contact"
-                      example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                      description: "Unique identifier for the identity"
+                      example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                     display_name:
                       type: "string"
-                      description: "Display name of the contact"
+                      description: "Display name of the identity"
                       example: "Jane Doe"
                     email:
                       type: "string"
                       format: "email"
-                      description: "Email address of the contact"
+                      description: "Email address of the identity"
                       example: "jane.doe@example.com"
                     metadata:
                       type: "array"
                       items:
                         type: "object"
                         additionalProperties: {}
-                      description: "A hash of key/value pairs containing any other data about the contact"
+                      description: "A hash of key/value pairs containing any other data about the identity"
                       example:
                         - department: "Engineering"
                           role: "Senior Developer"
                     logo_url:
                       type: "string"
-                      description: "URL to the contact's avatar or logo"
+                      description: "URL to the identity's avatar or logo"
                       example: "https://example.com/avatars/jane-doe.jpg"
                     tags:
                       type: "array"
                       items:
                         type: "string"
-                      description: "A list of tags associated with the contact"
+                      description: "A list of tags associated with the identity"
                       example:
                         - "hr"
                         - "engineering"
@@ -61953,7 +62040,7 @@ paths:
       x-orq-gateway-group: "true"
       operationId: "createChatCompletion"
       summary: "Create chat completion"
-      description: "Creates a model response for the given chat conversation with support for retries, fallbacks, prompts, and variables."
+      description: "Creates a model response for the given chat conversation with support for retries, fallbacks, and variables."
       requestBody:
         required: true
         content:
@@ -62734,7 +62821,8 @@ paths:
                           required:
                             - "id"
                             - "version"
-                          description: "Prompt configuration for the request"
+                          deprecated: true
+                          description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                         identity:
                           $ref: "#/components/schemas/PublicIdentity"
                         contact:
@@ -65200,7 +65288,8 @@ paths:
                           required:
                             - "id"
                             - "version"
-                          description: "Prompt configuration for the request"
+                          deprecated: true
+                          description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                         identity:
                           $ref: "#/components/schemas/PublicIdentity"
                         contact:
@@ -66637,7 +66726,8 @@ paths:
                       required:
                         - "id"
                         - "version"
-                      description: "Prompt configuration for the request"
+                      deprecated: true
+                      description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                     identity:
                       $ref: "#/components/schemas/PublicIdentity"
                     contact:
@@ -67011,7 +67101,8 @@ paths:
                       required:
                         - "id"
                         - "version"
-                      description: "Prompt configuration for the request"
+                      deprecated: true
+                      description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                     identity:
                       $ref: "#/components/schemas/PublicIdentity"
                     contact:
@@ -75164,6 +75255,10 @@ paths:
           in: "query"
           schema:
             type: "string"
+        - name: "all_accessible_projects"
+          in: "query"
+          schema:
+            type: "boolean"
       responses:
         "200":
           description: "OK"
@@ -84183,12 +84278,12 @@ paths:
               $ref: "#/components/schemas/CreateGuardrailRuleRequest"
         required: true
       responses:
-        "200":
-          description: "OK"
+        "201":
+          description: "Guardrail rule created successfully"
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CreateGuardrailRuleResponse"
+                $ref: "#/components/schemas/GuardrailRule"
         "400":
           description: "The rule is invalid: the display name is blank, a plugin or guardrail option is invalid, the decision model is missing, unsupported or not enabled in the workspace, or Prompt Injection is not on the Input stage."
           content:
@@ -84223,12 +84318,6 @@ paths:
         - lang: "curl"
           label: "Core - Create guardrail rule"
           source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/guardrail-rules' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Protect customer data\",\n    \"description\": \"Blocks sensitive customer data from model output.\",\n    \"enabled\": true,\n    \"guardrails\": [{\n      \"id\": \"orq_pii_detection\",\n      \"execute_on\": \"output\",\n      \"sample_rate\": 1,\n      \"is_guardrail\": true\n    }]\n  }'\n"
-        - lang: "python"
-          label: "Python - Create guardrail rule"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\nrule = client.guardrail_rules.create(\n    display_name=\"Protect customer data\",\n    description=\"Blocks sensitive customer data from model output.\",\n    enabled=True,\n    guardrails=[{\n        \"id\": \"orq_pii_detection\",\n        \"execute_on\": \"output\",\n        \"sample_rate\": 1,\n        \"is_guardrail\": True,\n    }],\n)\n\nprint(rule._id)\n"
-        - lang: "typescript"
-          label: "Node.js - Create guardrail rule"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst rule = await client.guardrailRules.create({\n  displayName: 'Protect customer data',\n  description: 'Blocks sensitive customer data from model output.',\n  enabled: true,\n  guardrails: [{\n    id: 'orq_pii_detection',\n    executeOn: 'output',\n    sampleRate: 1,\n    isGuardrail: true,\n  }],\n});\n\nconsole.log(rule.guardrailRule.id);\n"
       security:
         - ApiKey: []
   /v2/guardrail-rules/used-guardrails:
@@ -84287,7 +84376,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/GetGuardrailRuleResponse"
+                $ref: "#/components/schemas/GuardrailRule"
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
           content:
@@ -84325,12 +84414,8 @@ paths:
           schema:
             type: "string"
       responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/DeleteGuardrailRuleResponse"
+        "204":
+          description: "Guardrail rule deleted successfully"
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
           content:
@@ -84373,7 +84458,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UpdateGuardrailRuleResponse"
+                $ref: "#/components/schemas/GuardrailRule"
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
           content:
@@ -84499,6 +84584,7 @@ paths:
       parameters:
         - name: "limit"
           in: "query"
+          description: "Page size, 1-200. Unset uses the server default (50)."
           schema:
             type: "integer"
             format: "int32"
@@ -84536,12 +84622,12 @@ paths:
             type: "boolean"
         - name: "sort_by"
           in: "query"
-          description: "Field used to order the list."
+          description: "Field used to order the list. `IDENTITY_SORT_FIELD_DISPLAY_NAME` sorts by\n display name, ascending. `IDENTITY_SORT_FIELD_UPDATED` sorts by last update,\n newest first. Defaults to `IDENTITY_SORT_FIELD_UPDATED`."
           schema:
             $ref: "#/components/schemas/IdentitySortField"
         - name: "include_budget"
           in: "query"
-          description: "When true, embed the budget that applies to each identity (its own\n budget or the Identities budget profile; config and limits only, no\n live usage) on the returned records. Adds up to two budget lookups for\n the page; omit to skip them."
+          description: "When true, embed the budget that applies to each identity (its own\n budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);\n config and limits only, no live usage) on the returned records. Adds up to\n two budget lookups for the page; omit to skip them."
           schema:
             type: "boolean"
       responses:
@@ -84669,7 +84755,7 @@ paths:
             type: "boolean"
         - name: "include_budget"
           in: "query"
-          description: "When true, embed the budget that applies to the identity (its own\n budget or the Identities budget profile; config and limits only, no\n live usage) on the returned record."
+          description: "When true, embed the budget that applies to the identity (its own\n budget or the [Identities budget profile](/ai-gateway/budgets#budget-profiles);\n config and limits only, no live usage) on the returned record."
           schema:
             type: "boolean"
       responses:
@@ -87386,7 +87472,7 @@ paths:
           source: "curl --get 'https://my.orq.ai/v2/routing-rules' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=25'\n"
         - lang: "python"
           label: "Python - List routing rules"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\npage = client.routing_rules.list(limit=25)\n\nfor rule in page.data:\n    print(rule._id, rule.display_name)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\npage = client.routing_rules.list(limit=25)\n\nfor rule in page.data:\n    print(rule.id, rule.display_name)\n"
         - lang: "typescript"
           label: "Node.js - List routing rules"
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst page = await client.routingRules.list({ limit: 25 });\n\nfor (const rule of page.data) {\n  console.log(rule.id, rule.displayName);\n}\n"
@@ -87429,7 +87515,7 @@ paths:
           source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/routing-rules' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Private customer traffic\",\n    \"description\": \"Routes private customer requests through the guarded model path.\"\n  }'\n"
         - lang: "python"
           label: "Python - Create routing rule"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nrule = client.routing_rules.create(\n    display_name=\"Private customer traffic\",\n    description=\"Routes private customer requests through the guarded model path.\",\n)\n\nprint(rule._id)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nrule = client.routing_rules.create(\n    display_name=\"Private customer traffic\",\n    description=\"Routes private customer requests through the guarded model path.\",\n)\n\nprint(rule.id)\n"
         - lang: "typescript"
           label: "Node.js - Create routing rule"
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst rule = await client.routingRules.create({\n  displayName: 'Private customer traffic',\n  description:\n    'Routes private customer requests through the guarded model path.',\n});\n\nconsole.log(rule.id);\n"
@@ -87749,6 +87835,40 @@ paths:
           source: "curl \"$ORQ_BASE_URL/v3/sandboxes/images?project_id=$PROJECT_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
       security:
         - ApiKey: []
+  /v3/sandboxes/limits:
+    get:
+      tags:
+        - "Sandboxes"
+      summary: "Get sandbox limits"
+      description: "Read the quotas and retention policy that apply to a project. This call does not allocate compute. List images for runtime capabilities."
+      operationId: "GetSandboxLimits"
+      parameters:
+        - name: "project_id"
+          in: "query"
+          schema:
+            type: "string"
+          required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSandboxLimitsResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "getLimits"
+      x-code-samples:
+        - lang: "curl"
+          label: "Inspect project quotas and retention"
+          source: "curl \"$ORQ_BASE_URL/v3/sandboxes/limits?project_id=$PROJECT_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+      security:
+        - ApiKey: []
   /v3/sandboxes/{sandbox_id}:
     get:
       tags:
@@ -87919,6 +88039,9 @@ paths:
         - lang: "curl"
           label: "Run a script and release compute when it finishes"
           source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"idempotency_key\": \"report-318-step-1\",\n    \"argv\": [\"python3\", \"-c\", \"print(2 + 2)\"],\n    \"timeout_seconds\": 15,\n    \"suspend_after\": true\n  }'\n"
+        - lang: "curl"
+          label: "Run an uploaded script in the background"
+          source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --json '{\n    \"idempotency_key\": \"report-318-step-2\",\n    \"argv\": [\"python3\", \"report.py\"],\n    \"timeout_seconds\": 600,\n    \"detached\": true\n  }'\n"
       security:
         - ApiKey: []
   /v3/sandboxes/{sandbox_id}/commands/{command_id}:
@@ -87999,7 +88122,7 @@ paths:
       tags:
         - "Sandboxes"
       summary: "Read a file"
-      description: "Read a regular workspace file of at most 1 MiB. Data uses base64 in JSON."
+      description: "Read a regular workspace file. JSON returns up to 1 MiB of Base64-encoded data after decoding. On compatible images, send Accept: application/octet-stream to receive up to 25 MiB as raw bytes."
       operationId: "ReadSandboxFile"
       parameters:
         - name: "sandbox_id"
@@ -88019,21 +88142,34 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ReadSandboxFileResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
+            application/octet-stream:
               schema:
-                $ref: "#/components/schemas/ErrorResponse"
+                type: "string"
+                format: "binary"
+                maxLength: 26214400
+        "413":
+          description: "The requested file exceeds the binary transfer limit."
+        "503":
+          description: "The transfer is unavailable. If Retry-After is present, wait before retrying."
+          headers:
+            Retry-After:
+              schema:
+                type: "integer"
+                minimum: 1
+              description: "Seconds to wait when transfer capacity is full."
       x-speakeasy-group: "sandboxes"
       x-speakeasy-name-override: "readFile"
+      x-code-samples:
+        - lang: "curl"
+          label: "Download a binary file"
+          source: "curl --fail \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/files?path=report.csv\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Accept: application/octet-stream' \\\n  --output report.csv\n"
       security:
         - ApiKey: []
     put:
       tags:
         - "Sandboxes"
       summary: "Write a file"
-      description: "Atomically replace a workspace file with at most 1 MiB. Data uses base64 in JSON."
+      description: "Atomically replace a workspace file. Send path and Base64 data in JSON up to 1 MiB decoded. On compatible images, put path in the query and send up to 25 MiB as application/octet-stream."
       operationId: "WriteSandboxFile"
       parameters:
         - name: "sandbox_id"
@@ -88041,11 +88177,23 @@ paths:
           required: true
           schema:
             type: "string"
+        - name: "path"
+          in: "query"
+          description: "Required for binary transfers. For JSON, set path in the request body."
+          schema:
+            type: "string"
+            minLength: 1
+            maxLength: 1024
       requestBody:
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/WriteSandboxFileRequest"
+          application/octet-stream:
+            schema:
+              type: "string"
+              format: "binary"
+              maxLength: 26214400
         required: true
       responses:
         "200":
@@ -88054,18 +88202,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SandboxFileInfo"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
+        "413":
+          description: "The upload exceeds the request size limit. The current file is unchanged."
+        "503":
+          description: "The transfer is unavailable. If Retry-After is present, wait before retrying."
+          headers:
+            Retry-After:
               schema:
-                $ref: "#/components/schemas/ErrorResponse"
+                type: "integer"
+                minimum: 1
+              description: "Seconds to wait when transfer capacity is full."
       x-speakeasy-group: "sandboxes"
       x-speakeasy-name-override: "writeFile"
       x-code-samples:
         - lang: "curl"
           label: "Write a small file"
           source: "curl --request PUT \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/files\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\"path\":\"input.txt\",\"data\":\"aGVsbG8K\"}'\n"
+        - lang: "curl"
+          label: "Upload a binary file"
+          source: "curl --request PUT \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/files?path=report.csv\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/octet-stream' \\\n  --data-binary @report.csv\n"
       security:
         - ApiKey: []
     delete:
@@ -93019,7 +93174,7 @@ paths:
           source: "curl --get 'https://my.orq.ai/v2/webhooks' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'search=production' \\\n  --data-urlencode 'event=llm.response' \\\n  --data-urlencode 'content_type=application/json' \\\n  --data-urlencode 'enabled=true' \\\n  --data-urlencode 'page=1' \\\n  --data-urlencode 'limit=20' \\\n  --data-urlencode 'sort=created' \\\n  --data-urlencode 'direction=desc'\n"
         - lang: "python"
           label: "Python - List filtered webhooks"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.webhooks.list(\n    search=\"production\",\n    event=\"llm.response\",\n    content_type=\"application/json\",\n    enabled=True,\n    page=1,\n    limit=20,\n    sort=\"created\",\n    direction=\"desc\",\n)\n\nprint(f\"{page.count} matching webhooks\")\nfor webhook in page.items:\n    print(webhook._id, webhook.display_name)\nprint(f\"Has more: {page.has_more}\")\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.webhooks.list(\n    search=\"production\",\n    event=\"llm.response\",\n    content_type=\"application/json\",\n    enabled=True,\n    page=1,\n    limit=20,\n    sort=\"created\",\n    direction=\"desc\",\n)\n\nprint(f\"{page.count} matching webhooks\")\nfor webhook in page.items:\n    print(webhook.id, webhook.display_name)\nprint(f\"Has more: {page.has_more}\")\n"
         - lang: "typescript"
           label: "Node.js - List filtered webhooks"
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.webhooks.list({\n  search: 'production',\n  event: 'llm.response',\n  contentType: 'application/json',\n  enabled: true,\n  page: 1,\n  limit: 20,\n  sort: 'created',\n  direction: 'desc',\n});\n\nconsole.log(`${page.count} matching webhooks`);\nfor (const webhook of page.items) {\n  console.log(webhook.id, webhook.displayName);\n}\nconsole.log(`Has more: ${page.hasMore}`);\n"
@@ -93498,7 +93653,7 @@ paths:
       tags:
         - "Workspace Security"
       summary: "Delete a domain"
-      description: "Permanently removes a domain-verification record."
+      description: "Permanently removes a domain-verification record. Removing a verified domain also removes its verification signal for SSO workspace auto-join and MCP OAuth trusted-domain checks. The call returns HTTP 200 with an empty object."
       operationId: "WorkspaceSecurityDeleteDomain"
       parameters:
         - name: "workspace_key"
@@ -93517,6 +93672,12 @@ paths:
           content: {}
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: "The workspace or domain does not exist."
           content:
             application/json:
               schema:
@@ -93687,7 +93848,7 @@ paths:
       tags:
         - "Workspace Security"
       summary: "Delete an IP range"
-      description: "Permanently removes a CIDR range from the workspace allowlist."
+      description: "Permanently removes a CIDR range from the workspace allowlist. When the allowlist is enabled and other ranges remain, subsequent requests are blocked if their source IP does not match any remaining range. The call returns HTTP 200 with an empty object."
       operationId: "WorkspaceSecurityDeleteIPRange"
       parameters:
         - name: "workspace_key"
@@ -93706,6 +93867,12 @@ paths:
           content: {}
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: "The workspace or IP range does not exist."
           content:
             application/json:
               schema:
@@ -96995,6 +97162,7 @@ paths:
                   type: "string"
                 orq:
                   additionalProperties: false
+                  description: "Set platform extension parameters at the top level. This endpoint ignores the `orq` object."
                   properties:
                     contact:
                       $ref: "#/components/schemas/EmbeddingContactParams"
@@ -97211,6 +97379,7 @@ paths:
                   type: "string"
                 orq:
                   additionalProperties: false
+                  description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
                   properties:
                     contact:
                       $ref: "#/components/schemas/EmbeddingContactParams"
@@ -97463,6 +97632,7 @@ paths:
                   type: "string"
                 orq:
                   additionalProperties: false
+                  description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
                   properties:
                     contact:
                       $ref: "#/components/schemas/EmbeddingContactParams"
@@ -98484,7 +98654,7 @@ paths:
         - ApiKey: []
   /v3/router/chat/completions:
     post:
-      description: "Creates a model response for the given chat conversation with support for retries, fallbacks, prompts, and variables."
+      description: "Creates a model response for the given chat conversation with support for retries, fallbacks, and variables."
       operationId: "create-router-chat-completion"
       requestBody:
         content:
@@ -99437,7 +99607,8 @@ paths:
                       description: "The name to display on the trace. If not specified, the default system name will be used."
                       type: "string"
                     prompt:
-                      description: "Prompt configuration for the request"
+                      deprecated: true
+                      description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                       properties:
                         id:
                           description: "Unique identifier of the prompt to use"
@@ -101647,6 +101818,7 @@ paths:
                   description: "The name to display on the trace. If not specified, the default system name will be used."
                   type: "string"
                 orq:
+                  description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
                   properties:
                     cache:
                       description: "Cache configuration for the request."
@@ -101730,24 +101902,24 @@ paths:
                       description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
                       properties:
                         display_name:
-                          description: "Display name of the contact"
+                          description: "Display name of the identity"
                           example: "Jane Doe"
                           type: "string"
                         email:
-                          description: "Email address of the contact"
+                          description: "Email address of the identity"
                           example: "jane.doe@example.com"
                           format: "email"
                           type: "string"
                         id:
-                          description: "Unique identifier for the contact"
-                          example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                          description: "Unique identifier for the identity"
+                          example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                           type: "string"
                         logo_url:
-                          description: "URL to the contact's avatar or logo"
+                          description: "URL to the identity's avatar or logo"
                           example: "https://example.com/avatars/jane-doe.jpg"
                           type: "string"
                         metadata:
-                          description: "A hash of key/value pairs containing any other data about the contact"
+                          description: "A hash of key/value pairs containing any other data about the identity"
                           example:
                             - department: "Engineering"
                               role: "Senior Developer"
@@ -101756,7 +101928,7 @@ paths:
                             type: "object"
                           type: "array"
                         tags:
-                          description: "A list of tags associated with the contact"
+                          description: "A list of tags associated with the identity"
                           example:
                             - "hr"
                             - "engineering"
@@ -101807,7 +101979,8 @@ paths:
                       description: "The name to display on the trace. If not specified, the default system name will be used."
                       type: "string"
                     prompt:
-                      description: "Prompt configuration for the request"
+                      deprecated: true
+                      description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                       properties:
                         id:
                           description: "Unique identifier of the prompt to use"
@@ -102063,6 +102236,7 @@ paths:
                   description: "The name to display on the trace. If not specified, the default system name will be used."
                   type: "string"
                 orq:
+                  description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
                   properties:
                     cache:
                       description: "Cache configuration for the request."
@@ -102146,24 +102320,24 @@ paths:
                       description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
                       properties:
                         display_name:
-                          description: "Display name of the contact"
+                          description: "Display name of the identity"
                           example: "Jane Doe"
                           type: "string"
                         email:
-                          description: "Email address of the contact"
+                          description: "Email address of the identity"
                           example: "jane.doe@example.com"
                           format: "email"
                           type: "string"
                         id:
-                          description: "Unique identifier for the contact"
-                          example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                          description: "Unique identifier for the identity"
+                          example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                           type: "string"
                         logo_url:
-                          description: "URL to the contact's avatar or logo"
+                          description: "URL to the identity's avatar or logo"
                           example: "https://example.com/avatars/jane-doe.jpg"
                           type: "string"
                         metadata:
-                          description: "A hash of key/value pairs containing any other data about the contact"
+                          description: "A hash of key/value pairs containing any other data about the identity"
                           example:
                             - department: "Engineering"
                               role: "Senior Developer"
@@ -102172,7 +102346,7 @@ paths:
                             type: "object"
                           type: "array"
                         tags:
-                          description: "A list of tags associated with the contact"
+                          description: "A list of tags associated with the identity"
                           example:
                             - "hr"
                             - "engineering"
@@ -102505,6 +102679,7 @@ paths:
                   description: "The name to display on the trace. If not specified, the default system name will be used."
                   type: "string"
                 orq:
+                  description: "Platform extension parameters. If a field is set at both the top level and under `orq`, the top-level value takes priority."
                   properties:
                     cache:
                       description: "Cache configuration for the request."
@@ -102588,24 +102763,24 @@ paths:
                       description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
                       properties:
                         display_name:
-                          description: "Display name of the contact"
+                          description: "Display name of the identity"
                           example: "Jane Doe"
                           type: "string"
                         email:
-                          description: "Email address of the contact"
+                          description: "Email address of the identity"
                           example: "jane.doe@example.com"
                           format: "email"
                           type: "string"
                         id:
-                          description: "Unique identifier for the contact"
-                          example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                          description: "Unique identifier for the identity"
+                          example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                           type: "string"
                         logo_url:
-                          description: "URL to the contact's avatar or logo"
+                          description: "URL to the identity's avatar or logo"
                           example: "https://example.com/avatars/jane-doe.jpg"
                           type: "string"
                         metadata:
-                          description: "A hash of key/value pairs containing any other data about the contact"
+                          description: "A hash of key/value pairs containing any other data about the identity"
                           example:
                             - department: "Engineering"
                               role: "Senior Developer"
@@ -102614,7 +102789,7 @@ paths:
                             type: "object"
                           type: "array"
                         tags:
-                          description: "A list of tags associated with the contact"
+                          description: "A list of tags associated with the identity"
                           example:
                             - "hr"
                             - "engineering"
@@ -102665,7 +102840,8 @@ paths:
                       description: "The name to display on the trace. If not specified, the default system name will be used."
                       type: "string"
                     prompt:
-                      description: "Prompt configuration for the request"
+                      deprecated: true
+                      description: "Deprecated. Existing Prompts and the Prompt API continue to work. Use [Agents](https://docs.orq.ai/ai-studio/ai-engineering/build-agents.md) for new work."
                       properties:
                         id:
                           description: "Unique identifier of the prompt to use"
@@ -103659,6 +103835,7 @@ paths:
                   description: "The name to display on the trace. If not specified, the default system name will be used."
                   type: "string"
                 orq:
+                  description: "Set platform extension parameters at the top level. This endpoint ignores the `orq` object."
                   properties:
                     cache:
                       description: "Cache configuration for the request."
@@ -103742,24 +103919,24 @@ paths:
                       description: "Information about the identity making the request. If the identity does not exist, it will be created automatically."
                       properties:
                         display_name:
-                          description: "Display name of the contact"
+                          description: "Display name of the identity"
                           example: "Jane Doe"
                           type: "string"
                         email:
-                          description: "Email address of the contact"
+                          description: "Email address of the identity"
                           example: "jane.doe@example.com"
                           format: "email"
                           type: "string"
                         id:
-                          description: "Unique identifier for the contact"
-                          example: "contact_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+                          description: "Unique identifier for the identity"
+                          example: "identity_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                           type: "string"
                         logo_url:
-                          description: "URL to the contact's avatar or logo"
+                          description: "URL to the identity's avatar or logo"
                           example: "https://example.com/avatars/jane-doe.jpg"
                           type: "string"
                         metadata:
-                          description: "A hash of key/value pairs containing any other data about the contact"
+                          description: "A hash of key/value pairs containing any other data about the identity"
                           example:
                             - department: "Engineering"
                               role: "Senior Developer"
@@ -103768,7 +103945,7 @@ paths:
                             type: "object"
                           type: "array"
                         tags:
-                          description: "A list of tags associated with the contact"
+                          description: "A list of tags associated with the identity"
                           example:
                             - "hr"
                             - "engineering"
@@ -106491,7 +106668,7 @@ tags:
   - name: "Routing Rules"
     description: "Routing Rules conditionally select models and enforce request plugins for AI Gateway traffic. Rules are evaluated by ascending priority and may be scoped to a project or the whole workspace."
   - name: "Sandboxes"
-    description: "Project-scoped beta in explicitly enabled workspaces. Commands and file operations start compute on demand. A successful stop preserves files until expiry or deletion and releases compute. Status, history and usage requests leave the workspace suspended."
+    description: "Project sandboxes in explicitly enabled workspaces. Commands and file operations start compute on demand. A successful stop preserves files until expiry or deletion and releases compute. Status, history, usage and limits requests leave the sandbox suspended."
   - name: "Threads"
     description: "Threads group related trace invocations and their aggregate usage"
   - name: "Skills"
