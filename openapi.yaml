@@ -1230,7 +1230,7 @@ components:
           type: "string"
           enum:
             - "adaptive"
-          description: "Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request. Supported on Claude Opus 4.6 and Sonnet 4.6."
+          description: "Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request."
         display:
           type: "string"
           enum:
@@ -2595,7 +2595,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01mb0kjnd05dwm2d4hwpp7bdy3"
+              default: "reasoning_01mb0rxmwjdefq6a9wvt3tbqbw"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -6968,7 +6968,7 @@ components:
           $ref: "#/components/schemas/MemoryStoreEmbeddingConfig"
         _id:
           type: "string"
-          description: "The Memory's generated `_id` or its `entity_id` store"
+          description: "Unique identifier of the memory store."
     UpdateMemoryStoreRequest:
       required: []
       type: "object"
@@ -9276,6 +9276,210 @@ components:
             - "revoked"
           type: "string"
       type: "object"
+    CreateAnnotationDefinitionRequest:
+      required:
+        - "id"
+        - "type"
+        - "display_name"
+        - "description"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          description: "A ULID you generate for the definition."
+        key:
+          maxLength: 255
+          type: "string"
+          description: "Unique within the project, ignoring case. A definition without a project shares its key with every project. Generated as orq_ followed by 10 lowercase ULID characters when omitted. Any ASCII letters, numbers and symbols are allowed, except spaces and slashes (/)."
+        type:
+          enum:
+            - "range"
+            - "single_select"
+            - "multi_select"
+            - "correction"
+            - "boolean"
+            - "text"
+          type: "string"
+          description: "One of `range`, `single_select`, `multi_select`, `correction`, `boolean` or `text`."
+        display_name:
+          type: "string"
+        description:
+          type: "string"
+        project_id:
+          type: "string"
+          description: "Defaults to the project of the API key when the key is limited to one project. Required when the caller is restricted to multiple projects."
+        config:
+          $ref: "#/components/schemas/AnnotationDefinitionRangeConfig"
+        options:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/AnnotationDefinitionSelectOptionInput"
+      description: "`config` is required for `range` definitions and `options` for `single_select` and `multi_select` definitions. Other types ignore both."
+    AnnotationDefinition:
+      required:
+        - "id"
+        - "key"
+        - "type"
+        - "display_name"
+        - "description"
+        - "workspace_id"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+        key:
+          type: "string"
+        type:
+          enum:
+            - "range"
+            - "single_select"
+            - "multi_select"
+            - "correction"
+            - "boolean"
+            - "text"
+          type: "string"
+          description: "One of `range`, `single_select`, `multi_select`, `correction`, `boolean` or `text`."
+        display_name:
+          type: "string"
+        description:
+          type: "string"
+        workspace_id:
+          type: "string"
+        project_id:
+          type: "string"
+        domain_id:
+          type: "string"
+        created_by_id:
+          type: "string"
+        updated_by_id:
+          type: "string"
+        config:
+          $ref: "#/components/schemas/AnnotationDefinitionRangeConfig"
+        options:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/AnnotationDefinitionSelectOption"
+        created:
+          type: "string"
+          description: "Set only on definitions that already carried it. This API does not write it."
+        updated:
+          type: "string"
+          description: "Set only on definitions that already carried it. This API does not write it."
+      description: "An annotation definition. `options` is set only for `single_select` and `multi_select` definitions. `config` is set for `range` definitions and can remain after the type changes."
+    DeleteAnnotationDefinitionResponse:
+      required:
+        - "acknowledged"
+        - "deletedCount"
+      type: "object"
+      properties:
+        acknowledged:
+          type: "boolean"
+        deletedCount:
+          type: "integer"
+          format: "int32"
+      description: "`deletedCount` is 0 when no annotation definition matched the id."
+    UpdateAnnotationDefinitionRequest:
+      required:
+        - "type"
+        - "display_name"
+        - "description"
+      type: "object"
+      properties:
+        key:
+          maxLength: 255
+          minLength: 1
+          type: "string"
+          description: "A changed key follows the same rules as on create. A key saved before those rules keeps working as long as you do not change it."
+        type:
+          enum:
+            - "range"
+            - "single_select"
+            - "multi_select"
+            - "correction"
+            - "boolean"
+            - "text"
+          type: "string"
+          description: "One of `range`, `single_select`, `multi_select`, `correction`, `boolean` or `text`."
+        display_name:
+          type: "string"
+        description:
+          type: "string"
+        project_id:
+          type: "string"
+        config:
+          $ref: "#/components/schemas/AnnotationDefinitionRangeConfig"
+        options:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/AnnotationDefinitionSelectOptionInput"
+      description: "Sets `type`, `display_name` and `description`, and `key` and `project_id` when the body carries them. `config` is required when `type` is `range` and `options` is required when `type` is `single_select` or `multi_select`; other types ignore both. Omitting `key` or `project_id` keeps its stored value."
+    AnnotationDefinitionRangeConfig:
+      required:
+        - "min"
+        - "max"
+      type: "object"
+      properties:
+        min:
+          maximum: 100000
+          minimum: -100
+          type: "integer"
+          format: "int32"
+        max:
+          maximum: 100000
+          minimum: -100
+          type: "integer"
+          format: "int32"
+    AnnotationDefinitionSelectOptionInput:
+      required:
+        - "id"
+        - "value"
+        - "description"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          description: "A ULID you generate for the option."
+        value:
+          type: "string"
+        sentiment:
+          enum:
+            - "neutral"
+            - "positive"
+            - "negative"
+          type: "string"
+          description: "One of `neutral`, `positive` or `negative`. Defaults to `neutral` when omitted."
+        description:
+          type: "string"
+    AnnotationDefinitionSelectOption:
+      required:
+        - "id"
+        - "value"
+        - "sentiment"
+        - "description"
+        - "icon"
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          description: "Option identifier."
+        value:
+          type: "string"
+        sentiment:
+          enum:
+            - "neutral"
+            - "positive"
+            - "negative"
+          type: "string"
+          description: "One of `neutral`, `positive` or `negative`."
+        description:
+          type: "string"
+        icon:
+          enum:
+            - "thumb-up"
+            - "thumb-down"
+            - "minus"
+          type: "string"
+          description: "Icon derived from `sentiment`."
     ListInsightsResponse:
       type: "object"
       properties:
@@ -18940,27 +19144,6 @@ components:
       properties:
         mcp_server:
           $ref: "#/components/schemas/McpServer"
-    TestMcpServerToolRequest:
-      required:
-        - "tool_name"
-      type: "object"
-      properties:
-        tool_name:
-          type: "string"
-          description: "Bare upstream tool name, not a gateway's namespaced `exposed_name`."
-        arguments:
-          type: "object"
-          description: "Arguments passed to the tool, matching its `input_schema`."
-        discovery_variables:
-          type: "object"
-          additionalProperties:
-            type: "string"
-          description: "Values for the server's `template_variables`; treated as sensitive and not persisted."
-    TestMcpServerToolResponse:
-      type: "object"
-      properties:
-        result:
-          $ref: "#/components/schemas/McpGatewayToolTestResult"
     SyncMcpServerRequest:
       required: []
       type: "object"
@@ -19153,27 +19336,6 @@ components:
         recovery_period:
           type: "string"
           description: "How long an unhealthy server must pass checks before it counts as recovered; empty is 3 minutes."
-    McpGatewayToolTestResult:
-      type: "object"
-      properties:
-        ok:
-          type: "boolean"
-          description: "Whether the tool call completed successfully."
-        result:
-          type: "object"
-          description: "Payload returned by the upstream tool."
-        latency_ms:
-          type: "integer"
-          description: "Round trip time of the tool call in milliseconds."
-          format: "int32"
-        error_message:
-          type: "string"
-          description: "Human-readable reason the call failed."
-        errors:
-          type: "array"
-          items:
-            type: "string"
-          description: "Additional failure details collected during the call."
     McpSyncState:
       type: "object"
       properties:
@@ -41900,7 +42062,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MB0KJNC4X4EEMP78GY6SPF60"
+                                default: "01MB0RXMVNH56ZKZJTN2JTBGB9"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -51447,7 +51609,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MB0KJNE5BWF3Z96WDFR3J9GR"
+                                          default: "01MB0RXMXSAH4HRZH7Y7CNZ809"
                                         name:
                                           type: "string"
                                         description:
@@ -53101,7 +53263,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MB0KJNEHH3Y6CA2CJ1ER22QC"
+                                          default: "01MB0RXMY57JXYFWPAA8TD4JXJ"
                                         name:
                                           type: "string"
                                         description:
@@ -65355,7 +65517,7 @@ paths:
                         - $ref: "#/components/schemas/ThinkingConfigAdaptiveSchema"
                         - $ref: "#/components/schemas/ThinkingConfigBetweenToolsSchema"
                         - type: "null"
-                      description: "Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking (e.g. Claude Opus 4.6, Sonnet 4.6), or `enabled` with `budget_tokens` for manual control."
+                      description: "Configuration for the thinking mode capability. Set type to `adaptive` for models that support adaptive thinking, or `enabled` with `budget_tokens` for manual control."
                     plugins:
                       type: "array"
                       items:
@@ -74937,11 +75099,310 @@ paths:
           source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.apiKeys.update({\n  apiKeyId: '01HZXW2K7Y8Q9M0N1P2R3S4T5V',\n  requestBody: {\n    status: 'disabled',\n  },\n});\n\nconsole.log(result.status);\n"
       security:
         - ApiKey: []
+  /v2/annotations:
+    get:
+      tags:
+        - "Annotations"
+      summary: "List annotation definitions"
+      description: "List annotation definitions in the workspace, ordered by display name."
+      operationId: "AnnotationsList"
+      parameters:
+        - name: "project_id"
+          in: "query"
+          description: "Return only definitions assigned to this project (excludes workspace-level definitions)."
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/AnnotationDefinition"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "The API key lacks the human-evals.view permission or access to the requested project."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "annotationDefinitions"
+      x-speakeasy-name-override: "list"
+      x-cli-group: "annotations"
+      x-cli-name: "list"
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - List annotation definitions"
+          source: "curl --get 'https://my.orq.ai/v2/annotations' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'project_id=01KT1FCSA8N3YD1K8YBPVTAV9P'\n"
+        - lang: "typescript"
+          label: "Node.js - List annotation definitions"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst definitions = await orq.annotationDefinitions.list({\n  projectId: '01KT1FCSA8N3YD1K8YBPVTAV9P',\n});\n\nfor (const definition of definitions) {\n  console.log(definition.key, definition.type);\n}\n"
+        - lang: "python"
+          label: "Python - List annotation definitions"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\ndefinitions = client.annotation_definitions.list(\n    project_id=\"01KT1FCSA8N3YD1K8YBPVTAV9P\",\n)\n\nfor definition in definitions:\n    print(definition.key, definition.type)\n"
+      security:
+        - ApiKey: []
+    post:
+      tags:
+        - "Annotations"
+      summary: "Create an annotation definition"
+      description: "Create an annotation definition in the workspace."
+      operationId: "AnnotationsCreate"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnnotationDefinitionRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationDefinition"
+        "400":
+          description: "The definition is invalid: a required field is missing, project_id was omitted by a multi-project caller, an id is not a ULID, the key is blank, too long or has unsupported characters, the type or a sentiment is unknown, a range config is missing or has min greater than max, or a select definition has no options."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "The API key lacks the human-evals.create permission or access to the target project."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "A definition with this id already exists, or the key is taken in the target project, by a workspace-level definition, or (for a workspace-level or global key) by any project."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "annotationDefinitions"
+      x-speakeasy-name-override: "create"
+      x-cli-group: "annotations"
+      x-cli-name: "create"
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Create an annotation definition"
+          source: "curl --request POST 'https://my.orq.ai/v2/annotations' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"id\": \"01KT1FCSA8N3YD1K8YBPVTAV9Q\",\n    \"key\": \"star-rating\",\n    \"type\": \"range\",\n    \"display_name\": \"Star rating\",\n    \"description\": \"Rate the answer from 1 to 5\",\n    \"project_id\": \"01KT1FCSA8N3YD1K8YBPVTAV9P\",\n    \"config\": { \"min\": 1, \"max\": 5 }\n  }'\n"
+        - lang: "typescript"
+          label: "Node.js - Create an annotation definition"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst definition = await orq.annotationDefinitions.create({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9Q',\n  key: 'star-rating',\n  type: 'range',\n  displayName: 'Star rating',\n  description: 'Rate the answer from 1 to 5',\n  projectId: '01KT1FCSA8N3YD1K8YBPVTAV9P',\n  config: { min: 1, max: 5 },\n});\n\nconsole.log(definition.key);\n"
+        - lang: "python"
+          label: "Python - Create an annotation definition"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\ndefinition = client.annotation_definitions.create(\n    id=\"01KT1FCSA8N3YD1K8YBPVTAV9Q\",\n    key=\"star-rating\",\n    type=\"range\",\n    display_name=\"Star rating\",\n    description=\"Rate the answer from 1 to 5\",\n    project_id=\"01KT1FCSA8N3YD1K8YBPVTAV9P\",\n    config={\"min\": 1, \"max\": 5},\n)\n\nprint(definition.key)\n"
+      security:
+        - ApiKey: []
+  /v2/annotations/{id}:
+    get:
+      tags:
+        - "Annotations"
+      summary: "Retrieve an annotation definition"
+      description: "Retrieve one annotation definition by id."
+      operationId: "AnnotationsGet"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationDefinition"
+        "400":
+          description: "The annotation definition id is not a valid ULID."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "The API key lacks the human-evals.view permission."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: "The annotation definition does not exist."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "annotationDefinitions"
+      x-speakeasy-name-override: "get"
+      x-cli-group: "annotations"
+      x-cli-name: "get"
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Retrieve an annotation definition"
+          source: "curl 'https://my.orq.ai/v2/annotations/01KT1FCSA8N3YD1K8YBPVTAV9Q' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "typescript"
+          label: "Node.js - Retrieve an annotation definition"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst definition = await orq.annotationDefinitions.get({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9Q',\n});\n\nconsole.log(definition.displayName);\n"
+        - lang: "python"
+          label: "Python - Retrieve an annotation definition"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\ndefinition = client.annotation_definitions.get(\n    id=\"01KT1FCSA8N3YD1K8YBPVTAV9Q\",\n)\n\nprint(definition.display_name)\n"
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - "Annotations"
+      summary: "Delete an annotation definition"
+      description: "Delete an annotation definition by id. Answers 200 with deletedCount 0 when nothing matched."
+      operationId: "AnnotationsDelete"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteAnnotationDefinitionResponse"
+        "400":
+          description: "The annotation definition id is not a valid ULID."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "The API key lacks the human-evals.delete permission."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "annotationDefinitions"
+      x-speakeasy-name-override: "delete"
+      x-cli-group: "annotations"
+      x-cli-name: "delete"
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Delete an annotation definition"
+          source: "curl --request DELETE 'https://my.orq.ai/v2/annotations/01KT1FCSA8N3YD1K8YBPVTAV9Q' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "typescript"
+          label: "Node.js - Delete an annotation definition"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nawait orq.annotationDefinitions.delete({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9Q',\n});\n"
+        - lang: "python"
+          label: "Python - Delete an annotation definition"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclient.annotation_definitions.delete(\n    id=\"01KT1FCSA8N3YD1K8YBPVTAV9Q\",\n)\n"
+      security:
+        - ApiKey: []
+    patch:
+      tags:
+        - "Annotations"
+      summary: "Update an annotation definition"
+      description: "Update an annotation definition. Send `type`, `display_name` and `description` on every call, `config` when `type` is `range`, and `options` when `type` is `single_select` or `multi_select`. Omitting `key` or `project_id` keeps its stored value."
+      operationId: "AnnotationsUpdate"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAnnotationDefinitionRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationDefinition"
+        "400":
+          description: "The update is invalid: type, display_name or description is missing, the key is blank, too long or has unsupported characters, the type or a sentiment is unknown, a range config is missing or has min greater than max, or a select definition has no options."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: "The API key lacks the human-evals.update permission or access to the target project."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: "The annotation definition does not exist."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "The key is taken in the target project, by a workspace-level definition, or (for a workspace-level or global key) by any project."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "annotationDefinitions"
+      x-speakeasy-name-override: "update"
+      x-cli-group: "annotations"
+      x-cli-name: "update"
+      x-cli-help-section: "Observability"
+      x-code-samples:
+        - lang: "curl"
+          label: "Core - Update an annotation definition"
+          source: "curl --request PATCH 'https://my.orq.ai/v2/annotations/01KT1FCSA8N3YD1K8YBPVTAV9Q' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"type\": \"range\",\n    \"display_name\": \"Star rating\",\n    \"description\": \"Rate the answer from 1 to 10\",\n    \"config\": { \"min\": 1, \"max\": 10 }\n  }'\n"
+        - lang: "typescript"
+          label: "Node.js - Update an annotation definition"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst orq = new Orq({ apiKey: process.env.ORQ_API_KEY });\nconst definition = await orq.annotationDefinitions.update({\n  id: '01KT1FCSA8N3YD1K8YBPVTAV9Q',\n  updateAnnotationDefinitionRequest: {\n    type: 'range',\n    displayName: 'Star rating',\n    description: 'Rate the answer from 1 to 10',\n    config: { min: 1, max: 10 },\n  },\n});\n\nconsole.log(definition.config);\n"
+        - lang: "python"
+          label: "Python - Update an annotation definition"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\ndefinition = client.annotation_definitions.update(\n    id=\"01KT1FCSA8N3YD1K8YBPVTAV9Q\",\n    type=\"range\",\n    display_name=\"Star rating\",\n    description=\"Rate the answer from 1 to 10\",\n    config={\"min\": 1, \"max\": 10},\n)\n\nprint(definition.config)\n"
+      security:
+        - ApiKey: []
   /v2/traces/{trace_id}/spans/{span_id}/annotation:
     post:
-      tags: []
+      tags:
+        - "Annotations"
       summary: "Annotate a span"
-      description: "Attach one or more annotations to a specific span. A standard annotation references a human review by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema."
+      description: "Attach one or more annotations to a specific span. A standard annotation references an annotation definition by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema."
       operationId: "CreateAnnotation"
       parameters:
         - name: "trace_id"
@@ -75061,7 +75522,8 @@ paths:
       security:
         - ApiKey: []
     delete:
-      tags: []
+      tags:
+        - "Annotations"
       summary: "Remove an annotation from a span"
       description: "Remove one or more annotations from a specific span by their evaluator keys, or remove corrections by the eval ids of their parent annotations."
       operationId: "DeleteAnnotation"
@@ -77179,12 +77641,12 @@ paths:
       tags:
         - "Traces"
       summary: "List trace filters"
-      description: "List the evaluators, human reviews and metadata keys a trace filter can address."
+      description: "List the evaluators, annotations and metadata keys a trace filter can address."
       operationId: "TracesListFilters"
       parameters:
         - name: "include_all"
           in: "query"
-          description: "Every evaluator and human review in the workspace, not only recent ones."
+          description: "Every evaluator and annotation definition in the workspace, not only recent ones."
           schema:
             type: "boolean"
       responses:
@@ -85341,13 +85803,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - List MCP gateway clients"
-          source: "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - List MCP gateway clients"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclients = client.mcp_gateway_clients.list(mcp_gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor gateway_client in clients.data:\n    print(gateway_client.client_name, gateway_client.authorized_by)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nclients = client.mcp_gateway_clients.list(mcp_gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor gateway_client in clients.data:\n    print(gateway_client.client_name, gateway_client.authorized_by)\n"
         - lang: "typescript"
           label: "Node.js - List MCP gateway clients"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst clients = await client.mcpGatewayClients.list({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const gatewayClient of clients.data) {\n  console.log(gatewayClient.clientName, gatewayClient.authorizedBy);\n}\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst clients = await client.mcpGatewayClients.list({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const gatewayClient of clients.data) {\n  console.log(gatewayClient.clientName, gatewayClient.authorizedBy);\n}\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways/{mcp_gateway_id}/clients/{id}:
@@ -85384,7 +85846,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "403":
-          description: "The key lacks write access to MCP gateways, or it is limited to selected projects."
+          description: "The key is not a management key with the mcp-gateway.update permission."
           content:
             application/json:
               schema:
@@ -85403,13 +85865,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Revoke MCP gateway client"
-          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients/67d9f2c4a1b8e35f70c61d2a' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/clients/67d9f2c4a1b8e35f70c61d2a' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - Revoke MCP gateway client"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_gateway_clients.revoke(\n    mcp_gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"67d9f2c4a1b8e35f70c61d2a\",\n)\n\nprint(result.mcp_gateway_client.client_name)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_gateway_clients.revoke(\n    mcp_gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"67d9f2c4a1b8e35f70c61d2a\",\n)\n\nprint(result.mcp_gateway_client.client_name)\n"
         - lang: "typescript"
           label: "Node.js - Revoke MCP gateway client"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayClients.revoke({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: '67d9f2c4a1b8e35f70c61d2a',\n});\n\nconsole.log(result.mcpGatewayClient?.clientName);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayClients.revoke({\n  mcpGatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: '67d9f2c4a1b8e35f70c61d2a',\n});\n\nconsole.log(result.mcpGatewayClient?.clientName);\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways/{gateway_id}/policies:
@@ -85447,13 +85909,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - List MCP gateway policies"
-          source: "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --request GET \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - List MCP gateway policies"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npolicies = client.mcp_gateway_policies.list(gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor policy in policies.data:\n    print(policy.display_name, policy.action)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\npolicies = client.mcp_gateway_policies.list(gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor policy in policies.data:\n    print(policy.display_name, policy.action)\n"
         - lang: "typescript"
           label: "Node.js - List MCP gateway policies"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst policies = await client.mcpGatewayPolicies.list({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const policy of policies.data) {\n  console.log(policy.displayName, policy.action);\n}\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst policies = await client.mcpGatewayPolicies.list({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const policy of policies.data) {\n  console.log(policy.displayName, policy.action);\n}\n"
       security:
         - ApiKey: []
     post:
@@ -85496,13 +85958,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Create MCP gateway policy"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Only Core Team deletes issues\",\n    \"action\": \"MCP_GATEWAY_POLICY_ACTION_BLOCK\",\n    \"condition\": \"\\\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\\\" in item.refs && !(\\\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\\\" in caller.principals)\"\n  }'\n"
+          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"Only Core Team deletes issues\",\n    \"action\": \"MCP_GATEWAY_POLICY_ACTION_BLOCK\",\n    \"condition\": \"\\\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\\\" in item.refs && !(\\\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\\\" in caller.principals)\"\n  }'\n"
         - lang: "python"
           label: "Python - Create MCP gateway policy"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_gateway_policies.create(\n    display_name=\"Only Core Team deletes issues\",\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    action=\"MCP_GATEWAY_POLICY_ACTION_BLOCK\",\n    condition='\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\" in item.refs && !(\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\" in caller.principals)',\n)\n\nprint(result.policy.id)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_gateway_policies.create(\n    display_name=\"Only Core Team deletes issues\",\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    action=\"MCP_GATEWAY_POLICY_ACTION_BLOCK\",\n    condition='\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\" in item.refs && !(\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\" in caller.principals)',\n)\n\nprint(result.policy.id)\n"
         - lang: "typescript"
           label: "Node.js - Create MCP gateway policy"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.create({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  createMcpGatewayPolicyRequest: {\n    displayName: 'Only Core Team deletes issues',\n    action: 'MCP_GATEWAY_POLICY_ACTION_BLOCK',\n    condition: '\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\" in item.refs && !(\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\" in caller.principals)',\n  },\n});\n\nconsole.log(result.policy?.id);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.create({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  createMcpGatewayPolicyRequest: {\n    displayName: 'Only Core Team deletes issues',\n    action: 'MCP_GATEWAY_POLICY_ACTION_BLOCK',\n    condition: '\"tool:mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:delete_issue\" in item.refs && !(\"team:3f0c6a52-8d0e-4c1b-9a55-2f6b1f7c9d10\" in caller.principals)',\n  },\n});\n\nconsole.log(result.policy?.id);\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways/{gateway_id}/policies/{id}:
@@ -85546,13 +86008,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Delete MCP gateway policy"
-          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies/mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies/mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - Delete MCP gateway policy"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nclient.mcp_gateway_policies.delete(\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ\",\n)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nclient.mcp_gateway_policies.delete(\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ\",\n)\n"
         - lang: "typescript"
           label: "Node.js - Delete MCP gateway policy"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nawait client.mcpGatewayPolicies.delete({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: 'mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ',\n});\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nawait client.mcpGatewayPolicies.delete({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: 'mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ',\n});\n"
       security:
         - ApiKey: []
     patch:
@@ -85601,13 +86063,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Update MCP gateway policy"
-          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies/mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"action\": \"MCP_GATEWAY_POLICY_ACTION_MONITOR\" }'\n"
+          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD/policies/mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{ \"action\": \"MCP_GATEWAY_POLICY_ACTION_MONITOR\" }'\n"
         - lang: "python"
           label: "Python - Update MCP gateway policy"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_gateway_policies.update(\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ\",\n    action=\"MCP_GATEWAY_POLICY_ACTION_MONITOR\",\n)\n\nprint(result.policy.action)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_gateway_policies.update(\n    gateway_id=\"mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    id=\"mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ\",\n    action=\"MCP_GATEWAY_POLICY_ACTION_MONITOR\",\n)\n\nprint(result.policy.action)\n"
         - lang: "typescript"
           label: "Node.js - Update MCP gateway policy"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.update({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: 'mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ',\n  updateMcpGatewayPolicyRequest: { action: 'MCP_GATEWAY_POLICY_ACTION_MONITOR' },\n});\n\nconsole.log(result.policy?.action);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGatewayPolicies.update({\n  gatewayId: 'mcp_gateway_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  id: 'mcp_gateway_policy_01JQ0M2D7Y4V9K3X8T5W1R6PQZ',\n  updateMcpGatewayPolicyRequest: { action: 'MCP_GATEWAY_POLICY_ACTION_MONITOR' },\n});\n\nconsole.log(result.policy?.action);\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways:
@@ -85665,13 +86127,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - List MCP gateways"
-          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=25'\n"
+          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --data-urlencode 'limit=25'\n"
         - lang: "python"
           label: "Python - List MCP gateways"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.mcp_gateways.list(limit=25)\n\nfor gateway in page.data:\n    print(gateway.key, gateway.public_url, gateway.exposed_tools_count)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\npage = client.mcp_gateways.list(limit=25)\n\nfor gateway in page.data:\n    print(gateway.key, gateway.public_url, gateway.exposed_tools_count)\n"
         - lang: "typescript"
           label: "Node.js - List MCP gateways"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.mcpGateways.list({\n  limit: 25,\n});\n\nfor (const gateway of page.data) {\n  console.log(gateway.key, gateway.publicUrl, gateway.exposedToolsCount);\n}\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst page = await client.mcpGateways.list({\n  limit: 25,\n});\n\nfor (const gateway of page.data) {\n  console.log(gateway.key, gateway.publicUrl, gateway.exposedToolsCount);\n}\n"
       security:
         - ApiKey: []
     post:
@@ -85719,13 +86181,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Create MCP gateway"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-gateways' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"key\": \"support-desk\",\n    \"display_name\": \"Support Desk\",\n    \"description\": \"Tools the support agent is allowed to call.\",\n    \"server_links\": [\n      {\n        \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n        \"alias\": \"github\",\n        \"enabled\": true,\n        \"tool_exposure\": { \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\" }\n      }\n    ],\n    \"tool_naming\": \"MCP_TOOL_NAMING_PREFIX_ON_COLLISION\",\n    \"mode\": \"MCP_GATEWAY_MODE_DIRECT\"\n  }'\n"
+          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-gateways' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"key\": \"support-desk\",\n    \"display_name\": \"Support Desk\",\n    \"description\": \"Tools the support agent is allowed to call.\",\n    \"server_links\": [\n      {\n        \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n        \"alias\": \"github\",\n        \"enabled\": true,\n        \"tool_exposure\": { \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\" }\n      }\n    ],\n    \"tool_naming\": \"MCP_TOOL_NAMING_PREFIX_ON_COLLISION\",\n    \"mode\": \"MCP_GATEWAY_MODE_DIRECT\"\n  }'\n"
         - lang: "python"
           label: "Python - Create MCP gateway"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\n# Each link needs an alias and a tool_exposure; both are required.\nresult = client.mcp_gateways.create(\n    key=\"support-desk\",\n    display_name=\"Support Desk\",\n    description=\"Tools the support agent is allowed to call.\",\n    server_links=[\n        {\n            \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n            \"alias\": \"github\",\n            \"enabled\": True,\n            \"tool_exposure\": {\"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\"},\n        },\n    ],\n    tool_naming=\"MCP_TOOL_NAMING_PREFIX_ON_COLLISION\",\n    mode=\"MCP_GATEWAY_MODE_DIRECT\",\n)\n\nprint(result.mcp_gateway.public_url)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\n# Each link needs an alias and a tool_exposure; both are required.\nresult = client.mcp_gateways.create(\n    key=\"support-desk\",\n    display_name=\"Support Desk\",\n    description=\"Tools the support agent is allowed to call.\",\n    server_links=[\n        {\n            \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n            \"alias\": \"github\",\n            \"enabled\": True,\n            \"tool_exposure\": {\"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\"},\n        },\n    ],\n    tool_naming=\"MCP_TOOL_NAMING_PREFIX_ON_COLLISION\",\n    mode=\"MCP_GATEWAY_MODE_DIRECT\",\n)\n\nprint(result.mcp_gateway.public_url)\n"
         - lang: "typescript"
           label: "Node.js - Create MCP gateway"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// Each link needs an alias and a toolExposure; both are required.\nconst result = await client.mcpGateways.create({\n  key: 'support-desk',\n  displayName: 'Support Desk',\n  description: 'Tools the support agent is allowed to call.',\n  serverLinks: [\n    {\n      mcpServerId: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n      alias: 'github',\n      enabled: true,\n      toolExposure: { mode: 'MCP_TOOL_EXPOSURE_MODE_ALL' },\n    },\n  ],\n  toolNaming: 'MCP_TOOL_NAMING_PREFIX_ON_COLLISION',\n  mode: 'MCP_GATEWAY_MODE_DIRECT',\n});\n\nconsole.log(result.mcpGateway.publicUrl);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\n// Each link needs an alias and a toolExposure; both are required.\nconst result = await client.mcpGateways.create({\n  key: 'support-desk',\n  displayName: 'Support Desk',\n  description: 'Tools the support agent is allowed to call.',\n  serverLinks: [\n    {\n      mcpServerId: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n      alias: 'github',\n      enabled: true,\n      toolExposure: { mode: 'MCP_TOOL_EXPOSURE_MODE_ALL' },\n    },\n  ],\n  toolNaming: 'MCP_TOOL_NAMING_PREFIX_ON_COLLISION',\n  mode: 'MCP_GATEWAY_MODE_DIRECT',\n});\n\nconsole.log(result.mcpGateway.publicUrl);\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways/{gateway_id}/tools:
@@ -85790,16 +86252,16 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - List the tools a gateway exposes"
-          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC/tools' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=100'\n"
+          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC/tools' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --data-urlencode 'limit=100'\n"
         - lang: "curl"
           label: "Core - List the tools contributed by one server"
-          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC/tools' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'mcp_server_id=mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD'\n"
+          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC/tools' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --data-urlencode 'mcp_server_id=mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD'\n"
         - lang: "python"
           label: "Python - List the tools a gateway exposes"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.mcp_gateways.list_tools(\n    gateway_id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\",\n    limit=100,\n)\n\n# exposed_name is what MCP clients call; upstream_tool_name is the original.\nfor tool in page.data:\n    print(tool.exposed_name, \"->\", tool.upstream_tool_name)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\npage = client.mcp_gateways.list_tools(\n    gateway_id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\",\n    limit=100,\n)\n\n# exposed_name is what MCP clients call; upstream_tool_name is the original.\nfor tool in page.data:\n    print(tool.exposed_name, \"->\", tool.upstream_tool_name)\n"
         - lang: "typescript"
           label: "Node.js - List the tools a gateway exposes"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.mcpGateways.listTools({\n  gatewayId: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC',\n  limit: 100,\n});\n\n// exposedName is what MCP clients call; upstreamToolName is the original.\nfor (const tool of page.data) {\n  console.log(tool.exposedName, '->', tool.upstreamToolName);\n}\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst page = await client.mcpGateways.listTools({\n  gatewayId: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC',\n  limit: 100,\n});\n\n// exposedName is what MCP clients call; upstreamToolName is the original.\nfor (const tool of page.data) {\n  console.log(tool.exposedName, '->', tool.upstreamToolName);\n}\n"
       security:
         - ApiKey: []
   /v2/mcp-gateways/{id}:
@@ -85843,13 +86305,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Retrieve an MCP gateway"
-          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --get 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - Retrieve an MCP gateway"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_gateways.retrieve(id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\")\n\n# public_url is the endpoint MCP clients connect to.\nprint(result.mcp_gateway.public_url)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_gateways.retrieve(id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\")\n\n# public_url is the endpoint MCP clients connect to.\nprint(result.mcp_gateway.public_url)\n"
         - lang: "typescript"
           label: "Node.js - Retrieve an MCP gateway"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpGateways.retrieve({\n  id: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC',\n});\n\n// publicUrl is the endpoint MCP clients connect to.\nconsole.log(result.mcpGateway.publicUrl);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpGateways.retrieve({\n  id: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC',\n});\n\n// publicUrl is the endpoint MCP clients connect to.\nconsole.log(result.mcpGateway.publicUrl);\n"
       security:
         - ApiKey: []
     delete:
@@ -85892,13 +86354,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Delete an MCP gateway"
-          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - Delete an MCP gateway"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\n# Connected MCP clients start receiving \"gateway not found\".\nclient.mcp_gateways.delete(id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\")\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\n# Connected MCP clients start receiving \"gateway not found\".\nclient.mcp_gateways.delete(id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\")\n"
         - lang: "typescript"
           label: "Node.js - Delete an MCP gateway"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// Connected MCP clients start receiving \"gateway not found\".\nawait client.mcpGateways.delete({ id: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' });\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\n// Connected MCP clients start receiving \"gateway not found\".\nawait client.mcpGateways.delete({ id: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' });\n"
       security:
         - ApiKey: []
     patch:
@@ -85959,13 +86421,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Narrow the tools a gateway exposes"
-          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"server_links\": [\n      {\n        \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n        \"alias\": \"github\",\n        \"enabled\": true,\n        \"tool_exposure\": {\n          \"mode\": \"MCP_TOOL_EXPOSURE_MODE_SELECTED\",\n          \"tool_ids\": [\n            \"01JQ0KA2M7VD9E4R6T8Y1U3XSB\",\n            \"01JQ0KB5P9WF2G7H4J6K8L1NQD\"\n          ]\n        }\n      }\n    ]\n  }'\n"
+          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-gateways/mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"server_links\": [\n      {\n        \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n        \"alias\": \"github\",\n        \"enabled\": true,\n        \"tool_exposure\": {\n          \"mode\": \"MCP_TOOL_EXPOSURE_MODE_SELECTED\",\n          \"tool_ids\": [\n            \"01JQ0KA2M7VD9E4R6T8Y1U3XSB\",\n            \"01JQ0KB5P9WF2G7H4J6K8L1NQD\"\n          ]\n        }\n      }\n    ]\n  }'\n"
         - lang: "python"
           label: "Python - Narrow the tools a gateway exposes"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\n# tool_ids come from McpTool.id. A tool renamed upstream gets a new id\n# on the next sync, which drops it from this allowlist.\nresult = client.mcp_gateways.update(\n    id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\",\n    server_links=[\n        {\n            \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n            \"alias\": \"github\",\n            \"enabled\": True,\n            \"tool_exposure\": {\n                \"mode\": \"MCP_TOOL_EXPOSURE_MODE_SELECTED\",\n                \"tool_ids\": [\n                    \"01JQ0KA2M7VD9E4R6T8Y1U3XSB\",\n                    \"01JQ0KB5P9WF2G7H4J6K8L1NQD\",\n                ],\n            },\n        },\n    ],\n)\n\nprint(result.mcp_gateway.exposed_tools_count)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\n# tool_ids come from McpTool.id. A tool renamed upstream gets a new id\n# on the next sync, which drops it from this allowlist.\nresult = client.mcp_gateways.update(\n    id=\"mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC\",\n    server_links=[\n        {\n            \"mcp_server_id\": \"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n            \"alias\": \"github\",\n            \"enabled\": True,\n            \"tool_exposure\": {\n                \"mode\": \"MCP_TOOL_EXPOSURE_MODE_SELECTED\",\n                \"tool_ids\": [\n                    \"01JQ0KA2M7VD9E4R6T8Y1U3XSB\",\n                    \"01JQ0KB5P9WF2G7H4J6K8L1NQD\",\n                ],\n            },\n        },\n    ],\n)\n\nprint(result.mcp_gateway.exposed_tools_count)\n"
         - lang: "typescript"
           label: "Node.js - Narrow the tools a gateway exposes"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// toolIds come from McpTool.id. A tool renamed upstream gets a new id\n// on the next sync, which drops it from this allowlist.\nconst result = await client.mcpGateways.update({\n  id: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC',\n  updateMcpGatewayRequest: {\n    serverLinks: [\n      {\n        mcpServerId: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n        alias: 'github',\n        enabled: true,\n        toolExposure: {\n          mode: 'MCP_TOOL_EXPOSURE_MODE_SELECTED',\n          toolIds: [\n            '01JQ0KA2M7VD9E4R6T8Y1U3XSB',\n            '01JQ0KB5P9WF2G7H4J6K8L1NQD',\n          ],\n        },\n      },\n    ],\n  },\n});\n\nconsole.log(result.mcpGateway.exposedToolsCount);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\n// toolIds come from McpTool.id. A tool renamed upstream gets a new id\n// on the next sync, which drops it from this allowlist.\nconst result = await client.mcpGateways.update({\n  id: 'mcp_gateway_01JQ0M8W4T5YB2Q7N1F6K3PZRC',\n  updateMcpGatewayRequest: {\n    serverLinks: [\n      {\n        mcpServerId: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n        alias: 'github',\n        enabled: true,\n        toolExposure: {\n          mode: 'MCP_TOOL_EXPOSURE_MODE_SELECTED',\n          toolIds: [\n            '01JQ0KA2M7VD9E4R6T8Y1U3XSB',\n            '01JQ0KB5P9WF2G7H4J6K8L1NQD',\n          ],\n        },\n      },\n    ],\n  },\n});\n\nconsole.log(result.mcpGateway.exposedToolsCount);\n"
       security:
         - ApiKey: []
   /v2/mcp-servers:
@@ -86023,13 +86485,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - List MCP servers"
-          source: "curl --get 'https://my.orq.ai/v2/mcp-servers' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --data-urlencode 'limit=25' \\\n  --data-urlencode 'search=github'\n"
+          source: "curl --get 'https://my.orq.ai/v2/mcp-servers' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --data-urlencode 'limit=25' \\\n  --data-urlencode 'search=github'\n"
         - lang: "python"
           label: "Python - List MCP servers"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\npage = client.mcp_servers.list(\n    limit=25,\n    search=\"github\",\n)\n\nfor server in page.data:\n    print(server.key, server.sync_state.tools_total)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\npage = client.mcp_servers.list(\n    limit=25,\n    search=\"github\",\n)\n\nfor server in page.data:\n    print(server.key, server.sync_state.tools_total)\n"
         - lang: "typescript"
           label: "Node.js - List MCP servers"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst page = await client.mcpServers.list({\n  limit: 25,\n  search: 'github',\n});\n\nfor (const server of page.data) {\n  console.log(server.key, server.syncState.toolsTotal);\n}\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst page = await client.mcpServers.list({\n  limit: 25,\n  search: 'github',\n});\n\nfor (const server of page.data) {\n  console.log(server.key, server.syncState.toolsTotal);\n}\n"
       security:
         - ApiKey: []
     post:
@@ -86065,13 +86527,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Create MCP server"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"key\": \"github\",\n    \"display_name\": \"GitHub\",\n    \"description\": \"Repository and issue tools for the platform team.\",\n    \"connection\": {\n      \"type\": \"MCP_CONNECTION_TYPE_HTTP\",\n      \"url\": \"https://api.githubcopilot.com/mcp/\"\n    },\n    \"auth\": {\n      \"type\": \"MCP_AUTH_TYPE_STATIC_HEADERS\",\n      \"static_headers\": [\n        { \"key\": \"Authorization\", \"value\": \"Bearer ghp_example_token\" }\n      ]\n    },\n    \"default_tool_exposure\": { \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\" }\n  }'\n"
+          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"key\": \"github\",\n    \"display_name\": \"GitHub\",\n    \"description\": \"Repository and issue tools for the platform team.\",\n    \"connection\": {\n      \"type\": \"MCP_CONNECTION_TYPE_HTTP\",\n      \"url\": \"https://api.githubcopilot.com/mcp/\"\n    },\n    \"auth\": {\n      \"type\": \"MCP_AUTH_TYPE_STATIC_HEADERS\",\n      \"static_headers\": [\n        { \"key\": \"Authorization\", \"value\": \"Bearer ghp_example_token\" }\n      ]\n    },\n    \"default_tool_exposure\": { \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\" }\n  }'\n"
         - lang: "python"
           label: "Python - Create MCP server"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_servers.create(\n    key=\"github\",\n    display_name=\"GitHub\",\n    description=\"Repository and issue tools for the platform team.\",\n    connection={\n        \"type\": \"MCP_CONNECTION_TYPE_HTTP\",\n        \"url\": \"https://api.githubcopilot.com/mcp/\",\n    },\n    auth={\n        \"type\": \"MCP_AUTH_TYPE_STATIC_HEADERS\",\n        \"static_headers\": [\n            {\"key\": \"Authorization\", \"value\": \"Bearer ghp_example_token\"},\n        ],\n    },\n    default_tool_exposure={\"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\"},\n)\n\n# A new server has no tools until it is synced.\nprint(result.mcp_server.key)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_servers.create(\n    key=\"github\",\n    display_name=\"GitHub\",\n    description=\"Repository and issue tools for the platform team.\",\n    connection={\n        \"type\": \"MCP_CONNECTION_TYPE_HTTP\",\n        \"url\": \"https://api.githubcopilot.com/mcp/\",\n    },\n    auth={\n        \"type\": \"MCP_AUTH_TYPE_STATIC_HEADERS\",\n        \"static_headers\": [\n            {\"key\": \"Authorization\", \"value\": \"Bearer ghp_example_token\"},\n        ],\n    },\n    default_tool_exposure={\"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\"},\n)\n\n# A new server has no tools until it is synced.\nprint(result.mcp_server.key)\n"
         - lang: "typescript"
           label: "Node.js - Create MCP server"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.create({\n  key: 'github',\n  displayName: 'GitHub',\n  description: 'Repository and issue tools for the platform team.',\n  connection: {\n    type: 'MCP_CONNECTION_TYPE_HTTP',\n    url: 'https://api.githubcopilot.com/mcp/',\n  },\n  auth: {\n    type: 'MCP_AUTH_TYPE_STATIC_HEADERS',\n    staticHeaders: [\n      { key: 'Authorization', value: 'Bearer ghp_example_token' },\n    ],\n  },\n  defaultToolExposure: { mode: 'MCP_TOOL_EXPOSURE_MODE_ALL' },\n});\n\n// A new server has no tools until it is synced.\nconsole.log(result.mcpServer.key);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpServers.create({\n  key: 'github',\n  displayName: 'GitHub',\n  description: 'Repository and issue tools for the platform team.',\n  connection: {\n    type: 'MCP_CONNECTION_TYPE_HTTP',\n    url: 'https://api.githubcopilot.com/mcp/',\n  },\n  auth: {\n    type: 'MCP_AUTH_TYPE_STATIC_HEADERS',\n    staticHeaders: [\n      { key: 'Authorization', value: 'Bearer ghp_example_token' },\n    ],\n  },\n  defaultToolExposure: { mode: 'MCP_TOOL_EXPOSURE_MODE_ALL' },\n});\n\n// A new server has no tools until it is synced.\nconsole.log(result.mcpServer.key);\n"
       security:
         - ApiKey: []
   /v2/mcp-servers/{id}:
@@ -86115,13 +86577,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Retrieve an MCP server"
-          source: "curl --get 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --get 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - Retrieve an MCP server"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_servers.retrieve(id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor tool in result.mcp_server.tools:\n    print(tool.name, tool.status)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_servers.retrieve(id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nfor tool in result.mcp_server.tools:\n    print(tool.name, tool.status)\n"
         - lang: "typescript"
           label: "Node.js - Retrieve an MCP server"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.retrieve({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const tool of result.mcpServer.tools) {\n  console.log(tool.name, tool.status);\n}\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpServers.retrieve({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n});\n\nfor (const tool of result.mcpServer.tools) {\n  console.log(tool.name, tool.status);\n}\n"
       security:
         - ApiKey: []
     delete:
@@ -86170,13 +86632,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Delete an MCP server"
-          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+          source: "curl --request DELETE \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\"\n"
         - lang: "python"
           label: "Python - Delete an MCP server"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\n# Fails while any gateway still links this server.\nclient.mcp_servers.delete(id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\n# Fails while any gateway still links this server.\nclient.mcp_servers.delete(id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n"
         - lang: "typescript"
           label: "Node.js - Delete an MCP server"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// Fails while any gateway still links this server.\nawait client.mcpServers.delete({ id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' });\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\n// Fails while any gateway still links this server.\nawait client.mcpServers.delete({ id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' });\n"
       security:
         - ApiKey: []
     patch:
@@ -86237,75 +86699,13 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Update an MCP server"
-          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"GitHub (read only)\",\n    \"default_tool_exposure\": {\n      \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\",\n      \"read_only\": true\n    }\n  }'\n"
+          source: "curl --request PATCH \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"display_name\": \"GitHub (read only)\",\n    \"default_tool_exposure\": {\n      \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\",\n      \"read_only\": true\n    }\n  }'\n"
         - lang: "python"
           label: "Python - Update an MCP server"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\n# The key is immutable; sending a different one is rejected.\nresult = client.mcp_servers.update(\n    id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    display_name=\"GitHub (read only)\",\n    default_tool_exposure={\n        \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\",\n        \"read_only\": True,\n    },\n)\n\nprint(result.mcp_server.display_name)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\n# The key is immutable; sending a different one is rejected.\nresult = client.mcp_servers.update(\n    id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    display_name=\"GitHub (read only)\",\n    default_tool_exposure={\n        \"mode\": \"MCP_TOOL_EXPOSURE_MODE_ALL\",\n        \"read_only\": True,\n    },\n)\n\nprint(result.mcp_server.display_name)\n"
         - lang: "typescript"
           label: "Node.js - Update an MCP server"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// The key is immutable; sending a different one is rejected.\nconst result = await client.mcpServers.update({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  updateMcpServerRequest: {\n    displayName: 'GitHub (read only)',\n    defaultToolExposure: {\n      mode: 'MCP_TOOL_EXPOSURE_MODE_ALL',\n      readOnly: true,\n    },\n  },\n});\n\nconsole.log(result.mcpServer.displayName);\n"
-      security:
-        - ApiKey: []
-  /v2/mcp-servers/{id}/tools:test:
-    post:
-      tags:
-        - "MCP Gateway"
-      summary: "Test an MCP server tool"
-      description: "Executes a single tool on an upstream MCP server for testing. Connects to the server, invokes the tool with the provided arguments, and returns the result."
-      operationId: "McpServerTestTool"
-      parameters:
-        - name: "id"
-          in: "path"
-          description: "Unique identifier of the MCP server."
-          required: true
-          schema:
-            type: "string"
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/TestMcpServerToolRequest"
-        required: true
-      responses:
-        "200":
-          description: "OK"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/TestMcpServerToolResponse"
-        "400":
-          description: "The server cannot be reached: it has no stored connection, is a stdio server, or a required discovery variable is missing."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "401":
-          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "404":
-          description: "The MCP server does not exist."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-      x-speakeasy-group: "mcpServers"
-      x-speakeasy-name-override: "testTool"
-      x-cli-group: "mcpServers"
-      x-cli-name: "testTool"
-      x-cli-help-section: "AI Gateway"
-      x-code-samples:
-        - lang: "curl"
-          label: "Core - Test a single tool"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD/tools:test' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"tool_name\": \"search_issues\",\n    \"arguments\": { \"query\": \"repo:orq-ai/orq-cli is:open label:bug\" }\n  }'\n"
-        - lang: "python"
-          label: "Python - Test a single tool"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\n# tool_name is the upstream name, not a gateway's namespaced exposed_name.\nresult = client.mcp_servers.test_tool(\n    id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\",\n    tool_name=\"search_issues\",\n    arguments={\"query\": \"repo:orq-ai/orq-cli is:open label:bug\"},\n)\n\nprint(result.result.ok, result.result.latency_ms)\n"
-        - lang: "typescript"
-          label: "Node.js - Test a single tool"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\n// toolName is the upstream name, not a gateway's namespaced exposedName.\nconst { result } = await client.mcpServers.testTool({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  testMcpServerToolRequest: {\n    toolName: 'search_issues',\n    arguments: { query: 'repo:orq-ai/orq-cli is:open label:bug' },\n  },\n});\n\nconsole.log(result.ok, result.latencyMs);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\n// The key is immutable; sending a different one is rejected.\nconst result = await client.mcpServers.update({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  updateMcpServerRequest: {\n    displayName: 'GitHub (read only)',\n    defaultToolExposure: {\n      mode: 'MCP_TOOL_EXPOSURE_MODE_ALL',\n      readOnly: true,\n    },\n  },\n});\n\nconsole.log(result.mcpServer.displayName);\n"
       security:
         - ApiKey: []
   /v2/mcp-servers/{id}:sync:
@@ -86367,16 +86767,16 @@ paths:
       x-code-samples:
         - lang: "curl"
           label: "Core - Sync the tool catalog"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:sync' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{}'\n"
+          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:sync' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{}'\n"
         - lang: "curl"
           label: "Core - Sync a server that uses template variables"
-          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:sync' \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"discovery_variables\": { \"github_token\": \"ghp_example_token\" }\n  }'\n"
+          source: "curl --request POST \\\n  --url 'https://my.orq.ai/v2/mcp-servers/mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD:sync' \\\n  --header \"Authorization: Bearer $ORQ_MANAGEMENT_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"discovery_variables\": { \"github_token\": \"ghp_example_token\" }\n  }'\n"
         - lang: "python"
           label: "Python - Sync the tool catalog"
-          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_API_KEY\"])\n\nresult = client.mcp_servers.sync(id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nstate = result.mcp_server.sync_state\n# A sync that discovers nothing still reports SYNCED with tools_total 0.\nprint(state.status, state.tools_added, state.tools_removed)\n"
+          source: "import os\nfrom orq_ai_sdk import Orq\n\nclient = Orq(api_key=os.environ[\"ORQ_MANAGEMENT_KEY\"])\n\nresult = client.mcp_servers.sync(id=\"mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD\")\n\nstate = result.mcp_server.sync_state\n# A sync that discovers nothing still reports SYNCED with tools_total 0.\nprint(state.status, state.tools_added, state.tools_removed)\n"
         - lang: "typescript"
           label: "Node.js - Sync the tool catalog"
-          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_API_KEY,\n});\n\nconst result = await client.mcpServers.sync({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  syncMcpServerRequest: {},\n});\n\nconst state = result.mcpServer.syncState;\n// A sync that discovers nothing still reports SYNCED with toolsTotal 0.\nconsole.log(state.status, state.toolsAdded, state.toolsRemoved);\n"
+          source: "import { Orq } from '@orq-ai/node';\n\nconst client = new Orq({\n  apiKey: process.env.ORQ_MANAGEMENT_KEY,\n});\n\nconst result = await client.mcpServers.sync({\n  id: 'mcp_server_01JQ0K5R8N2ZC7X4M9T3V6HWBD',\n  syncMcpServerRequest: {},\n});\n\nconst state = result.mcpServer.syncState;\n// A sync that discovers nothing still reports SYNCED with toolsTotal 0.\nconsole.log(state.status, state.toolsAdded, state.toolsRemoved);\n"
       security:
         - ApiKey: []
   /v2/model-catalog:
@@ -106904,6 +107304,8 @@ tags:
     description: "Run an evaluator against a conversation and its result"
   - description: "API keys authenticate programmatic access to the workspace. They expose opaque tokens, per-domain access grants, and budget and rate-limit constraints."
     name: "API keys"
+  - name: "Annotations"
+    description: "Annotation definitions and the annotations they describe on spans."
   - name: "Insights"
     description: "Analyze a project's conversations on a schedule or on demand, then read the resulting runs, clusters, quality measurements and recommended actions. This API is in beta. The Node.js examples use the 4.20 release candidate of `@orq-ai/node`."
   - name: "Logs"
