@@ -1,0 +1,27 @@
+# UpdateAnnotationDefinitionRequest
+
+Sets `type`, `display_name` and `description`, and `key` and `project_id` when the body carries them. `config` is required when `type` is `range` and `options` is required when `type` is `single_select` or `multi_select`; other types ignore both. Omitting `key` or `project_id` keeps its stored value.
+
+## Example Usage
+
+```typescript
+import { UpdateAnnotationDefinitionRequest } from "@orq-ai/node/models/components";
+
+let value: UpdateAnnotationDefinitionRequest = {
+  type: "range",
+  displayName: "Susanna_Johnson",
+  description: "needily warmly dimly",
+};
+```
+
+## Fields
+
+| Field                                                                                                                            | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `key`                                                                                                                            | *string*                                                                                                                         | :heavy_minus_sign:                                                                                                               | A changed key follows the same rules as on create. A key saved before those rules keeps working as long as you do not change it. |
+| `type`                                                                                                                           | [components.UpdateAnnotationDefinitionRequestType](../../models/components/updateannotationdefinitionrequesttype.md)             | :heavy_check_mark:                                                                                                               | One of `range`, `single_select`, `multi_select`, `correction`, `boolean` or `text`.                                              |
+| `displayName`                                                                                                                    | *string*                                                                                                                         | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
+| `description`                                                                                                                    | *string*                                                                                                                         | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
+| `projectId`                                                                                                                      | *string*                                                                                                                         | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
+| `config`                                                                                                                         | [components.AnnotationDefinitionRangeConfig](../../models/components/annotationdefinitionrangeconfig.md)                         | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
+| `options`                                                                                                                        | [components.AnnotationDefinitionSelectOptionInput](../../models/components/annotationdefinitionselectoptioninput.md)[]           | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |

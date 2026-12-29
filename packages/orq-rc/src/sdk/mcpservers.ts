@@ -7,7 +7,6 @@ import { mcpServersDelete } from "../funcs/mcpServersDelete.js";
 import { mcpServersList } from "../funcs/mcpServersList.js";
 import { mcpServersRetrieve } from "../funcs/mcpServersRetrieve.js";
 import { mcpServersSync } from "../funcs/mcpServersSync.js";
-import { mcpServersTestTool } from "../funcs/mcpServersTestTool.js";
 import { mcpServersUpdate } from "../funcs/mcpServersUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -94,23 +93,6 @@ export class McpServers extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.UpdateMcpServerResponse> {
     return unwrapAsync(mcpServersUpdate(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Test an MCP server tool
-   *
-   * @remarks
-   * Executes a single tool on an upstream MCP server for testing. Connects to the server, invokes the tool with the provided arguments, and returns the result.
-   */
-  async testTool(
-    request: operations.McpServerTestToolRequest,
-    options?: RequestOptions,
-  ): Promise<components.TestMcpServerToolResponse> {
-    return unwrapAsync(mcpServersTestTool(
       this,
       request,
       options,

@@ -6,6 +6,7 @@ import { ClientSDK } from "../lib/sdks.js";
 import { AgentDeployments } from "./agentdeployments.lazy.js";
 import { Agents } from "./agents.lazy.js";
 import { Alerts } from "./alerts.lazy.js";
+import { AnnotationDefinitions } from "./annotationdefinitions.lazy.js";
 import { AnnotationQueues } from "./annotationqueues.lazy.js";
 import { Annotations } from "./annotations.lazy.js";
 import { Anthropic } from "./anthropic.lazy.js";
@@ -119,6 +120,13 @@ export class Orq extends ClientSDK {
   private _apiKeys?: ApiKeys;
   get apiKeys(): ApiKeys {
     return (this._apiKeys ??= new ApiKeys(this._options));
+  }
+
+  private _annotationDefinitions?: AnnotationDefinitions;
+  get annotationDefinitions(): AnnotationDefinitions {
+    return (this._annotationDefinitions ??= new AnnotationDefinitions(
+      this._options,
+    ));
   }
 
   private _annotations?: Annotations;

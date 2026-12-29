@@ -8,7 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type TracesListFiltersRequest = {
   /**
-   * Every evaluator and human review in the workspace, not only recent ones.
+   * Every evaluator and annotation definition in the workspace, not only recent ones.
    */
   includeAll?: boolean | undefined;
 };

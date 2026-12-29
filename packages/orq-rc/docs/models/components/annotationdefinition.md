@@ -1,0 +1,38 @@
+# AnnotationDefinition
+
+An annotation definition. `options` is set only for `single_select` and `multi_select` definitions. `config` is set for `range` definitions and can remain after the type changes.
+
+## Example Usage
+
+```typescript
+import { AnnotationDefinition } from "@orq-ai/node/models/components";
+
+let value: AnnotationDefinition = {
+  id: "<id>",
+  key: "<key>",
+  type: "multi_select",
+  displayName: "Francis49",
+  description:
+    "hypothesise although aching swanling hexagon sinful a ick concerning likewise",
+  workspaceId: "<id>",
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                         | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `key`                                                                                                        | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `type`                                                                                                       | [components.AnnotationDefinitionType](../../models/components/annotationdefinitiontype.md)                   | :heavy_check_mark:                                                                                           | One of `range`, `single_select`, `multi_select`, `correction`, `boolean` or `text`.                          |
+| `displayName`                                                                                                | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `description`                                                                                                | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `workspaceId`                                                                                                | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `projectId`                                                                                                  | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `domainId`                                                                                                   | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `createdById`                                                                                                | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `updatedById`                                                                                                | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `config`                                                                                                     | [components.AnnotationDefinitionRangeConfig](../../models/components/annotationdefinitionrangeconfig.md)     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `options`                                                                                                    | [components.AnnotationDefinitionSelectOption](../../models/components/annotationdefinitionselectoption.md)[] | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `created`                                                                                                    | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | Set only on definitions that already carried it. This API does not write it.                                 |
+| `updated`                                                                                                    | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | Set only on definitions that already carried it. This API does not write it.                                 |

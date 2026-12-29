@@ -28,7 +28,7 @@ export type ThinkingConfigAdaptiveSchemaDisplay = ClosedEnum<
  */
 export type ThinkingConfigAdaptiveSchema = {
   /**
-   * Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request. Supported on Claude Opus 4.6 and Sonnet 4.6.
+   * Lets the model dynamically determine when and how much to use extended thinking based on the complexity of each request.
    */
   type: "adaptive";
   /**

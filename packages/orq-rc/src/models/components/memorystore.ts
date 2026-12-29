@@ -40,7 +40,7 @@ export type MemoryStore = {
   ttl?: number | null | undefined;
   embeddingConfig: MemoryStoreEmbeddingConfig;
   /**
-   * The Memory's generated `_id` or its `entity_id` store
+   * Unique identifier of the memory store.
    */
   id: string;
 };

@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Annotate a span
  *
  * @remarks
- * Attach one or more annotations to a specific span. A standard annotation references a human review by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema.
+ * Attach one or more annotations to a specific span. A standard annotation references an annotation definition by key and supplies a value. A correction references an existing evaluator output by parent_annotation_id and supplies the corrected value, validated against that evaluator's output schema.
  */
 export function annotationsCreate(
   client: OrqCore,

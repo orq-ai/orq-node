@@ -90,7 +90,7 @@ export class Traces extends ClientSDK {
    * List trace filters
    *
    * @remarks
-   * List the evaluators, human reviews and metadata keys a trace filter can address.
+   * List the evaluators, annotations and metadata keys a trace filter can address.
    */
   async listFilters(
     request?: operations.TracesListFiltersRequest | undefined,

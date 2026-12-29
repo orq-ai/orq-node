@@ -6,6 +6,7 @@ import { ClientSDK } from "../lib/sdks.js";
 import { AgentDeployments } from "./agentdeployments.js";
 import { Agents } from "./agents.js";
 import { Alerts } from "./alerts.js";
+import { AnnotationDefinitions } from "./annotationdefinitions.js";
 import { AnnotationQueues } from "./annotationqueues.js";
 import { Annotations } from "./annotations.js";
 import { Anthropic } from "./anthropic.js";
@@ -119,6 +120,13 @@ export class Orq extends ClientSDK {
   private _apiKeys?: ApiKeys;
   get apiKeys(): ApiKeys {
     return (this._apiKeys ??= new ApiKeys(this._options));
+  }
+
+  private _annotationDefinitions?: AnnotationDefinitions;
+  get annotationDefinitions(): AnnotationDefinitions {
+    return (this._annotationDefinitions ??= new AnnotationDefinitions(
+      this._options,
+    ));
   }
 
   private _annotations?: Annotations;

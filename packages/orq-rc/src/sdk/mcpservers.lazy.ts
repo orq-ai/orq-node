@@ -97,23 +97,6 @@ const mcpServersUpdate =
       )).then((module) => module.mcpServersUpdate(...args).$inspect()),
     )) as typeof import("../funcs/mcpServersUpdate.js").mcpServersUpdate;
 
-let mcpServersTestTool$module:
-  | Promise<typeof import("../funcs/mcpServersTestTool.js")>
-  | undefined;
-const mcpServersTestTool =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/mcpServersTestTool.js").mcpServersTestTool
-    >
-  ) =>
-    new APIPromise(
-      (mcpServersTestTool$module ??= import("../funcs/mcpServersTestTool.js")
-        .catch((error: unknown) => {
-          mcpServersTestTool$module = undefined;
-          throw error;
-        })).then((module) => module.mcpServersTestTool(...args).$inspect()),
-    )) as typeof import("../funcs/mcpServersTestTool.js").mcpServersTestTool;
-
 let mcpServersSync$module:
   | Promise<typeof import("../funcs/mcpServersSync.js")>
   | undefined;
@@ -212,23 +195,6 @@ export class McpServers extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.UpdateMcpServerResponse> {
     return unwrapAsync(mcpServersUpdate(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Test an MCP server tool
-   *
-   * @remarks
-   * Executes a single tool on an upstream MCP server for testing. Connects to the server, invokes the tool with the provided arguments, and returns the result.
-   */
-  async testTool(
-    request: operations.McpServerTestToolRequest,
-    options?: RequestOptions,
-  ): Promise<components.TestMcpServerToolResponse> {
-    return unwrapAsync(mcpServersTestTool(
       this,
       request,
       options,

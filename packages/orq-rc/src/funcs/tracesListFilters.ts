@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * List trace filters
  *
  * @remarks
- * List the evaluators, human reviews and metadata keys a trace filter can address.
+ * List the evaluators, annotations and metadata keys a trace filter can address.
  */
 export function tracesListFilters(
   client: OrqCore,
