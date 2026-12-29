@@ -94,7 +94,6 @@ async function $do(
   const path = pathToFunc("/v2/mcp-servers")();
 
   const query = encodeFormQuery({
-    "all_accessible_projects": payload?.all_accessible_projects,
     "ending_before": payload?.ending_before,
     "limit": payload?.limit,
     "search": payload?.search,
@@ -169,7 +168,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.ListMcpServersResponse$inboundSchema),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.jsonErr([400, 401], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

@@ -80,12 +80,30 @@ const mcpGatewayPoliciesUpdate =
       })).then((module) => module.mcpGatewayPoliciesUpdate(...args).$inspect()),
     )) as typeof import("../funcs/mcpGatewayPoliciesUpdate.js").mcpGatewayPoliciesUpdate;
 
+let mcpGatewayPoliciesTest$module:
+  | Promise<typeof import("../funcs/mcpGatewayPoliciesTest.js")>
+  | undefined;
+const mcpGatewayPoliciesTest =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/mcpGatewayPoliciesTest.js").mcpGatewayPoliciesTest
+    >
+  ) =>
+    new APIPromise(
+      (mcpGatewayPoliciesTest$module ??= import(
+        "../funcs/mcpGatewayPoliciesTest.js"
+      ).catch((error: unknown) => {
+        mcpGatewayPoliciesTest$module = undefined;
+        throw error;
+      })).then((module) => module.mcpGatewayPoliciesTest(...args).$inspect()),
+    )) as typeof import("../funcs/mcpGatewayPoliciesTest.js").mcpGatewayPoliciesTest;
+
 export class McpGatewayPolicies extends ClientSDK {
   /**
    * List MCP gateway policies
    *
    * @remarks
-   * Returns the policies that block or monitor what callers use inside a gateway.
+   * Returns all the policies of an MCP gateway, oldest first. The list is not paginated.
    */
   async list(
     request: operations.McpGatewayPolicyListRequest,
@@ -143,6 +161,23 @@ export class McpGatewayPolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.UpdateMcpGatewayPolicyResponse> {
     return unwrapAsync(mcpGatewayPoliciesUpdate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Test MCP gateway policies
+   *
+   * @remarks
+   * Evaluates the saved policies of an MCP gateway for one caller and returns the decision for each item. The items are not called.
+   */
+  async test(
+    request: operations.McpGatewayPolicyTestRequest,
+    options?: RequestOptions,
+  ): Promise<components.TestMcpGatewayPoliciesResponse> {
+    return unwrapAsync(mcpGatewayPoliciesTest(
       this,
       request,
       options,

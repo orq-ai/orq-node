@@ -13,23 +13,23 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  */
 export type McpToolAnnotations = {
   /**
-   * Upstream claims the tool does not modify state.
+   * The tool does not modify state.
    */
   readOnly?: boolean | undefined;
   /**
-   * Upstream claims the tool can perform destructive updates; unset when the upstream sent no hint, which MCP reads as true.
+   * The tool can perform destructive updates; unset when no hint was sent, which MCP reads as true.
    */
   destructive?: boolean | undefined;
   /**
-   * Upstream claims repeated calls with the same arguments have no extra effect.
+   * Repeated calls with the same arguments have no extra effect.
    */
   idempotent?: boolean | undefined;
   /**
-   * Upstream claims the tool reaches systems outside its own domain; unset when the upstream sent no hint, which MCP reads as true.
+   * The tool reaches systems outside its own domain; unset when no hint was sent, which MCP reads as true.
    */
   openWorld?: boolean | undefined;
   /**
-   * Display name the upstream sent in its annotations.
+   * Display name sent in the tool's annotations.
    */
   title?: string | undefined;
 };

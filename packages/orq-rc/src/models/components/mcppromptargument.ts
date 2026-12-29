@@ -8,8 +8,17 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type McpPromptArgument = {
+  /**
+   * Name of the argument.
+   */
   name?: string | undefined;
+  /**
+   * What the argument is for.
+   */
   description?: string | undefined;
+  /**
+   * Whether the argument is required.
+   */
   required?: boolean | undefined;
 };
 

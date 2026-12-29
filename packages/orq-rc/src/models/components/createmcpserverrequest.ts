@@ -6,20 +6,20 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
-  McpAuthConfig,
-  McpAuthConfig$Outbound,
-  McpAuthConfig$outboundSchema,
-} from "./mcpauthconfig.js";
+  McpAuthConfigInput,
+  McpAuthConfigInput$Outbound,
+  McpAuthConfigInput$outboundSchema,
+} from "./mcpauthconfiginput.js";
 import {
   McpConnection,
   McpConnection$Outbound,
   McpConnection$outboundSchema,
 } from "./mcpconnection.js";
 import {
-  McpHealthCheckConfigInput,
-  McpHealthCheckConfigInput$Outbound,
-  McpHealthCheckConfigInput$outboundSchema,
-} from "./mcphealthcheckconfiginput.js";
+  McpHealthCheckConfig,
+  McpHealthCheckConfig$Outbound,
+  McpHealthCheckConfig$outboundSchema,
+} from "./mcphealthcheckconfig.js";
 import {
   McpOpenApiConfigInput,
   McpOpenApiConfigInput$Outbound,
@@ -50,17 +50,17 @@ export type CreateMcpServerRequest = {
    */
   description?: string | undefined;
   /**
-   * How the gateway dials the upstream server.
+   * How the gateway connects to the server.
    */
   connection: McpConnection;
   /**
-   * Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
+   * Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
    */
-  auth: McpAuthConfig;
+  auth: McpAuthConfigInput;
   /**
-   * Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
+   * Tools a gateway exposes when its link to this server has no `tool_exposure`. Defaults to every tool. New links must set `tool_exposure`.
    */
-  defaultToolExposure: McpToolExposure;
+  defaultToolExposure?: McpToolExposure | undefined;
   /**
    * Which projects in the workspace may use this server. Defaults to every project.
    */
@@ -69,7 +69,10 @@ export type CreateMcpServerRequest = {
    * Required when `connection.type` is `MCP_CONNECTION_TYPE_OPENAPI`; set `document` or `document_url`.
    */
   openapi?: McpOpenApiConfigInput | undefined;
-  healthCheck?: McpHealthCheckConfigInput | undefined;
+  /**
+   * Scheduled health checks of the server. Omit it to leave them off.
+   */
+  healthCheck?: McpHealthCheckConfig | undefined;
 };
 
 /** @internal */
@@ -78,11 +81,11 @@ export type CreateMcpServerRequest$Outbound = {
   display_name: string;
   description?: string | undefined;
   connection: McpConnection$Outbound;
-  auth: McpAuthConfig$Outbound;
-  default_tool_exposure: McpToolExposure$Outbound;
+  auth: McpAuthConfigInput$Outbound;
+  default_tool_exposure?: McpToolExposure$Outbound | undefined;
   sharing?: Sharing$Outbound | undefined;
   openapi?: McpOpenApiConfigInput$Outbound | undefined;
-  health_check?: McpHealthCheckConfigInput$Outbound | undefined;
+  health_check?: McpHealthCheckConfig$Outbound | undefined;
 };
 
 /** @internal */
@@ -96,11 +99,11 @@ export const CreateMcpServerRequest$outboundSchema: z.ZodType<
     displayName: z.string(),
     description: z.string().optional(),
     connection: McpConnection$outboundSchema,
-    auth: McpAuthConfig$outboundSchema,
-    defaultToolExposure: McpToolExposure$outboundSchema,
+    auth: McpAuthConfigInput$outboundSchema,
+    defaultToolExposure: McpToolExposure$outboundSchema.optional(),
     sharing: Sharing$outboundSchema.optional(),
     openapi: McpOpenApiConfigInput$outboundSchema.optional(),
-    healthCheck: McpHealthCheckConfigInput$outboundSchema.optional(),
+    healthCheck: McpHealthCheckConfig$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",

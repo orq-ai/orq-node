@@ -12,4 +12,4 @@ let value: UpdateMcpGatewayResponse = {};
 
 | Field                                                          | Type                                                           | Required                                                       | Description                                                    |
 | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| `mcpGateway`                                                   | [components.McpGateway](../../models/components/mcpgateway.md) | :heavy_minus_sign:                                             | N/A                                                            |
+| `mcpGateway`                                                   | [components.McpGateway](../../models/components/mcpgateway.md) | :heavy_minus_sign:                                             | The MCP gateway.                                               |

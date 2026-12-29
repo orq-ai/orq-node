@@ -1,6 +1,6 @@
 # OpenAIMCPTool
 
-An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never.
+An MCP server or connector. On compatible non-native routes, use server_url. The Router requests approval by default. Resend the server declarations and credentials with one or more mcp_approval_response items. Use previous_response_id or include prior output items in input, including mcp_list_tools to reuse discovery. Unanswered approvals remain pending. Approvals are single-use and expire with workspace retention. Set require_approval to never to allow automatic calls.
 
 ## Example Usage
 

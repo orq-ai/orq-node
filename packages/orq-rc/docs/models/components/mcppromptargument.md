@@ -10,8 +10,8 @@ let value: McpPromptArgument = {};
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `name`             | *string*           | :heavy_minus_sign: | N/A                |
-| `description`      | *string*           | :heavy_minus_sign: | N/A                |
-| `required`         | *boolean*          | :heavy_minus_sign: | N/A                |
+| Field                             | Type                              | Required                          | Description                       |
+| --------------------------------- | --------------------------------- | --------------------------------- | --------------------------------- |
+| `name`                            | *string*                          | :heavy_minus_sign:                | Name of the argument.             |
+| `description`                     | *string*                          | :heavy_minus_sign:                | What the argument is for.         |
+| `required`                        | *boolean*                         | :heavy_minus_sign:                | Whether the argument is required. |

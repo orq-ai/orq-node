@@ -56,10 +56,6 @@ export type McpTool = {
    */
   inputSchema?: McpToolInputSchema | undefined;
   /**
-   * `ACTIVE`, or `MISSING` when the last sync no longer found the tool upstream.
-   */
-  status?: string | undefined;
-  /**
    * Assigned once on first discovery and preserved across sync.
    */
   id?: string | undefined;
@@ -166,7 +162,6 @@ export const McpTool$inboundSchema: z.ZodType<McpTool, z.ZodTypeDef, unknown> =
       name: z.string().optional(),
       description: z.string().optional(),
       input_schema: z.lazy(() => McpToolInputSchema$inboundSchema).optional(),
-      status: z.string().optional(),
       _id: z.string().optional(),
       title: z.string().optional(),
       annotations: McpToolAnnotations$inboundSchema.optional(),

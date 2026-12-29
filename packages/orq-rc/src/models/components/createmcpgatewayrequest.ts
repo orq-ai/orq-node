@@ -68,7 +68,7 @@ export type CreateMcpGatewayRequest = {
    */
   description?: string | undefined;
   /**
-   * Upstream servers this gateway aggregates.
+   * MCP servers linked to this gateway.
    */
   serverLinks?: Array<McpGatewayServerLink> | undefined;
   toolNaming?: McpToolNaming | undefined;

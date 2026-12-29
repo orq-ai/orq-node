@@ -988,6 +988,7 @@ export const ModelType = {
   Embedding: "embedding",
   Image: "image",
   Video: "video",
+  Realtime: "realtime",
   Tts: "tts",
   Stt: "stt",
   Rerank: "rerank",

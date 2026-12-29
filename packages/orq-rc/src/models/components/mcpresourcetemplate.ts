@@ -19,22 +19,40 @@ import {
 export type McpResourceTemplateMeta = {};
 
 export type McpResourceTemplate = {
+  /**
+   * URI template (RFC 6570) of the resources.
+   */
   uriTemplate?: string | undefined;
+  /**
+   * Name of the template.
+   */
   name?: string | undefined;
+  /**
+   * Human-readable name of the template.
+   */
   title?: string | undefined;
+  /**
+   * What the template's resources contain.
+   */
   description?: string | undefined;
+  /**
+   * MIME type of the template's resources.
+   */
   mimeType?: string | undefined;
   /**
-   * Upstream annotations shared by resource and resource template descriptors.
+   * Hints about who the resources are for and how important they are.
    */
   annotations?: McpResourceAnnotations | undefined;
+  /**
+   * Icons of the template.
+   */
   icons?: Array<McpIcon> | undefined;
   /**
    * Resource template `_meta` advertised upstream.
    */
   meta?: McpResourceTemplateMeta | undefined;
   /**
-   * Opaque ID for strict selection on a saved server. Omitted on probes and when template variables cannot be matched unambiguously.
+   * Opaque ID that selects this template in `resource_template_ids` of a gateway link. Omitted when the template cannot be selected.
    */
   selectionId?: string | undefined;
 };

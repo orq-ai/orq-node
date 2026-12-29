@@ -6,20 +6,20 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
-  McpAuthConfig,
-  McpAuthConfig$Outbound,
-  McpAuthConfig$outboundSchema,
-} from "./mcpauthconfig.js";
+  McpAuthConfigInput,
+  McpAuthConfigInput$Outbound,
+  McpAuthConfigInput$outboundSchema,
+} from "./mcpauthconfiginput.js";
 import {
   McpConnection,
   McpConnection$Outbound,
   McpConnection$outboundSchema,
 } from "./mcpconnection.js";
 import {
-  McpHealthCheckConfigInput,
-  McpHealthCheckConfigInput$Outbound,
-  McpHealthCheckConfigInput$outboundSchema,
-} from "./mcphealthcheckconfiginput.js";
+  McpHealthCheckConfig,
+  McpHealthCheckConfig$Outbound,
+  McpHealthCheckConfig$outboundSchema,
+} from "./mcphealthcheckconfig.js";
 import {
   McpOpenApiConfigInput,
   McpOpenApiConfigInput$Outbound,
@@ -38,14 +38,6 @@ import {
 
 export type UpdateMcpServerRequest = {
   /**
-   * Rejected with INVALID_ARGUMENT: the key prefixes this server's tools in
-   *
-   * @remarks
-   *  every gateway that exposes it, so it is immutable after creation. Retained
-   *  so callers get an error rather than a silently ignored field.
-   */
-  key?: string | undefined;
-  /**
    * Human readable name shown in the workspace.
    */
   displayName?: string | undefined;
@@ -54,19 +46,19 @@ export type UpdateMcpServerRequest = {
    */
   description?: string | undefined;
   /**
-   * How the gateway dials the upstream server.
+   * How the gateway connects to the server.
    */
   connection?: McpConnection | undefined;
   /**
-   * Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
+   * Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
    */
-  auth?: McpAuthConfig | undefined;
+  auth?: McpAuthConfigInput | undefined;
   /**
-   * Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
+   * Tools a gateway exposes when its link to this server has no `tool_exposure`. New links must set `tool_exposure`.
    */
   defaultToolExposure?: McpToolExposure | undefined;
   /**
-   * Which projects in the workspace may use this server. Defaults to every project.
+   * Which projects in the workspace may use this server. Omit to keep the current setting.
    */
   sharing?: Sharing | undefined;
   /**
@@ -76,20 +68,19 @@ export type UpdateMcpServerRequest = {
   /**
    * Replaces the stored health check configuration; fields left unset take their defaults.
    */
-  healthCheck?: McpHealthCheckConfigInput | undefined;
+  healthCheck?: McpHealthCheckConfig | undefined;
 };
 
 /** @internal */
 export type UpdateMcpServerRequest$Outbound = {
-  key?: string | undefined;
   display_name?: string | undefined;
   description?: string | undefined;
   connection?: McpConnection$Outbound | undefined;
-  auth?: McpAuthConfig$Outbound | undefined;
+  auth?: McpAuthConfigInput$Outbound | undefined;
   default_tool_exposure?: McpToolExposure$Outbound | undefined;
   sharing?: Sharing$Outbound | undefined;
   openapi?: McpOpenApiConfigInput$Outbound | undefined;
-  health_check?: McpHealthCheckConfigInput$Outbound | undefined;
+  health_check?: McpHealthCheckConfig$Outbound | undefined;
 };
 
 /** @internal */
@@ -99,15 +90,14 @@ export const UpdateMcpServerRequest$outboundSchema: z.ZodType<
   UpdateMcpServerRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    key: z.string().optional(),
     displayName: z.string().optional(),
     description: z.string().optional(),
     connection: McpConnection$outboundSchema.optional(),
-    auth: McpAuthConfig$outboundSchema.optional(),
+    auth: McpAuthConfigInput$outboundSchema.optional(),
     defaultToolExposure: McpToolExposure$outboundSchema.optional(),
     sharing: Sharing$outboundSchema.optional(),
     openapi: McpOpenApiConfigInput$outboundSchema.optional(),
-    healthCheck: McpHealthCheckConfigInput$outboundSchema.optional(),
+    healthCheck: McpHealthCheckConfig$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",

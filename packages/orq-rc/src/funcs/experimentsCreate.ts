@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create an experiment
  *
  * @remarks
- * Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects.
+ * Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects. Returns 409 when another experiment in the workspace has the same display_name.
  */
 export function experimentsCreate(
   client: OrqCore,

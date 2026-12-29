@@ -40,15 +40,15 @@ import {
 
 export type McpGatewayServerLink = {
   /**
-   * Upstream MCP server this gateway aggregates.
+   * Unique identifier of the linked MCP server. It must be synced before it is linked, and shared with every project of the gateway.
    */
   mcpServerId: string;
   /**
-   * Prefix used instead of the server key when namespacing this server's tool names. Must be unique within the gateway.
+   * Name of the link, unique within the gateway. It prefixes the URIs of the server's skills; tool names use the server key.
    */
   alias: string;
   /**
-   * Whether this link contributes tools to the gateway. Defaults to false, so omitting it leaves the link disabled.
+   * Whether the gateway exposes this server's tools, prompts, resources and skills. Defaults to false.
    */
   enabled?: boolean | undefined;
   /**
@@ -63,6 +63,9 @@ export type McpGatewayServerLink = {
    * Which upstream resources and templates this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link.
    */
   resourceExposure?: McpResourceExposure | undefined;
+  /**
+   * Which of the server's prompts this gateway exposes. Omission preserves an existing link's selection and exposes none on a new link.
+   */
   promptExposure?: McpPromptExposure | undefined;
   /**
    * What this server learns about the caller of each request. Omission preserves an existing link's setting and sends nothing on a new link.

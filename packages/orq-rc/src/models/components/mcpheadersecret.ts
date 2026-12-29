@@ -4,7 +4,9 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type McpHeaderSecret = {
   /**
@@ -12,41 +14,33 @@ export type McpHeaderSecret = {
    */
   key?: string | undefined;
   /**
-   * Header value; accepted on write and never returned.
-   */
-  value?: string | undefined;
-  /**
    * Redacted preview of `value`, returned in its place.
    */
   maskedValue?: string | undefined;
 };
 
 /** @internal */
-export type McpHeaderSecret$Outbound = {
-  key?: string | undefined;
-  value?: string | undefined;
-  masked_value?: string | undefined;
-};
-
-/** @internal */
-export const McpHeaderSecret$outboundSchema: z.ZodType<
-  McpHeaderSecret$Outbound,
+export const McpHeaderSecret$inboundSchema: z.ZodType<
+  McpHeaderSecret,
   z.ZodTypeDef,
-  McpHeaderSecret
+  unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     key: z.string().optional(),
-    value: z.string().optional(),
-    maskedValue: z.string().optional(),
+    masked_value: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
-      maskedValue: "masked_value",
+      "masked_value": "maskedValue",
     });
   })
 );
 
-export function mcpHeaderSecretToJSON(
-  mcpHeaderSecret: McpHeaderSecret,
-): string {
-  return JSON.stringify(McpHeaderSecret$outboundSchema.parse(mcpHeaderSecret));
+export function mcpHeaderSecretFromJSON(
+  jsonString: string,
+): SafeParseResult<McpHeaderSecret, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => McpHeaderSecret$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'McpHeaderSecret' from JSON`,
+  );
 }

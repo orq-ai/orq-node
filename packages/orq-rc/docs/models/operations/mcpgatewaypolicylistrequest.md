@@ -12,6 +12,6 @@ let value: McpGatewayPolicyListRequest = {
 
 ## Fields
 
-| Field                                 | Type                                  | Required                              | Description                           |
-| ------------------------------------- | ------------------------------------- | ------------------------------------- | ------------------------------------- |
-| `gatewayId`                           | *string*                              | :heavy_check_mark:                    | Unique identifier of the MCP gateway. |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `gatewayId`                                  | *string*                                     | :heavy_check_mark:                           | Unique identifier or key of the MCP gateway. |

@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List MCP gateway policies
  *
  * @remarks
- * Returns the policies that block or monitor what callers use inside a gateway.
+ * Returns all the policies of an MCP gateway, oldest first. The list is not paginated.
  */
 export function mcpGatewayPoliciesList(
   client: OrqCore,
@@ -172,7 +172,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.ListMcpGatewayPoliciesResponse$inboundSchema),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.jsonErr([401, 403, 404], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

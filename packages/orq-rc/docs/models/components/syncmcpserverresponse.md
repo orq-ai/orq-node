@@ -12,4 +12,4 @@ let value: SyncMcpServerResponse = {};
 
 | Field                                                        | Type                                                         | Required                                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `mcpServer`                                                  | [components.McpServer](../../models/components/mcpserver.md) | :heavy_minus_sign:                                           | N/A                                                          |
+| `mcpServer`                                                  | [components.McpServer](../../models/components/mcpserver.md) | :heavy_minus_sign:                                           | The MCP server.                                              |

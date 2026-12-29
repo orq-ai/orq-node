@@ -235,6 +235,7 @@ export * from "./mcpgatewaylisttools.js";
 export * from "./mcpgatewaypolicycreate.js";
 export * from "./mcpgatewaypolicydelete.js";
 export * from "./mcpgatewaypolicylist.js";
+export * from "./mcpgatewaypolicytest.js";
 export * from "./mcpgatewaypolicyupdate.js";
 export * from "./mcpgatewayupdate.js";
 export * from "./mcpserverdelete.js";

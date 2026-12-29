@@ -94,6 +94,7 @@ export type ModelMetadata = {
   perVideoSecondCost?: number | undefined;
   perVideoSecondCost1080p?: number | undefined;
   pricing?: Pricing | undefined;
+  primaryPricingModality?: string | undefined;
   reasoningCost?: number | undefined;
   reasoningTokens?: number | undefined;
   region?: string | undefined;
@@ -241,6 +242,7 @@ export const ModelMetadata$inboundSchema: z.ZodType<
     per_video_second_cost: z.number().optional(),
     per_video_second_cost_1080p: z.number().optional(),
     pricing: Pricing$inboundSchema.optional(),
+    primary_pricing_modality: z.string().optional(),
     reasoning_cost: z.number().optional(),
     reasoning_tokens: z.number().int().optional(),
     region: z.string().optional(),
@@ -383,6 +385,7 @@ export const ModelMetadata$inboundSchema: z.ZodType<
       "million_tokens_reasoning_cost": "millionTokensReasoningCost",
       "per_video_second_cost": "perVideoSecondCost",
       "per_video_second_cost_1080p": "perVideoSecondCost1080p",
+      "primary_pricing_modality": "primaryPricingModality",
       "reasoning_cost": "reasoningCost",
       "reasoning_tokens": "reasoningTokens",
       "speed_rating": "speedRating",
@@ -527,6 +530,7 @@ export type ModelMetadata$Outbound = {
   per_video_second_cost?: number | undefined;
   per_video_second_cost_1080p?: number | undefined;
   pricing?: Pricing$Outbound | undefined;
+  primary_pricing_modality?: string | undefined;
   reasoning_cost?: number | undefined;
   reasoning_tokens?: number | undefined;
   region?: string | undefined;
@@ -676,6 +680,7 @@ export const ModelMetadata$outboundSchema: z.ZodType<
     perVideoSecondCost: z.number().optional(),
     perVideoSecondCost1080p: z.number().optional(),
     pricing: Pricing$outboundSchema.optional(),
+    primaryPricingModality: z.string().optional(),
     reasoningCost: z.number().optional(),
     reasoningTokens: z.number().int().optional(),
     region: z.string().optional(),
@@ -816,6 +821,7 @@ export const ModelMetadata$outboundSchema: z.ZodType<
       millionTokensReasoningCost: "million_tokens_reasoning_cost",
       perVideoSecondCost: "per_video_second_cost",
       perVideoSecondCost1080p: "per_video_second_cost_1080p",
+      primaryPricingModality: "primary_pricing_modality",
       reasoningCost: "reasoning_cost",
       reasoningTokens: "reasoning_tokens",
       speedRating: "speed_rating",

@@ -78,12 +78,12 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401             | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## create
 
-Creates a new upstream MCP server connection in the workspace.
+Adds an MCP server to the workspace without connecting to it. Its tools are available after the first sync, or immediately for an OPENAPI server.
 
 ### Example Usage
 
@@ -105,9 +105,6 @@ async function run() {
     },
     auth: {
       type: "MCP_AUTH_TYPE_OAUTH_CLIENT_CREDENTIALS",
-    },
-    defaultToolExposure: {
-      mode: "MCP_TOOL_EXPOSURE_MODE_SELECTED",
     },
   });
 
@@ -142,9 +139,6 @@ async function run() {
     auth: {
       type: "MCP_AUTH_TYPE_OAUTH_CLIENT_CREDENTIALS",
     },
-    defaultToolExposure: {
-      mode: "MCP_TOOL_EXPOSURE_MODE_SELECTED",
-    },
   });
   if (res.ok) {
     const { value: result } = res;
@@ -174,7 +168,7 @@ run();
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 401                  | application/json     |
+| errors.ErrorResponse | 400, 401, 403, 409   | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## retrieve
@@ -403,7 +397,7 @@ run();
 
 ## sync
 
-Syncs the upstream catalogs and returns discovery outcomes. Resource catalogs and capabilities discovered with user-specific credentials or discovery variables are returned only to the caller. A discovery failure that comes from the upstream server, such as a refused connection or rejected credentials, does not fail the request: the call answers 200 with sync_state.status SYNC_STATUS_FAILED and the reason in sync_state.errors, and the server's tools stay out of every gateway until a sync succeeds.
+Reads the tools, skills, prompts, resources and capabilities of an MCP server and stores them. If the server cannot be reached or rejects the credentials, the call returns 200 with SYNC_STATUS_FAILED in `sync_state.status`, and gateways leave out its tools and skills until a sync succeeds.
 
 ### Example Usage
 

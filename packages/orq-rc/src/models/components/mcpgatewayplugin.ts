@@ -10,16 +10,31 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type McpGatewayPlugin = {
   /**
-   * Plugin discriminator.
+   * Which plugin runs: `pii_redaction` masks personal data, and `trace_scrubbing` hides fields of the stored traces.
    */
   id?: string | undefined;
+  /**
+   * Language of the text for `pii_redaction`: `en` or `nl`. Detected automatically when omitted.
+   */
   language?: string | undefined;
+  /**
+   * Types of personal data that `pii_redaction` masks.
+   */
   entities?: Array<string> | undefined;
+  /**
+   * What `pii_redaction` does when it cannot run: `block` stops the call, and `passthrough` lets it through unmasked. Defaults to `block`.
+   */
   onFailure?: string | undefined;
+  /**
+   * Minimum confidence, from 0 to 1, for `pii_redaction` to mask a value.
+   */
   threshold?: number | undefined;
+  /**
+   * Trace fields that `trace_scrubbing` hides: `system`, `input`, `output`, `metadata`, `variables` or `all`.
+   */
   mask?: Array<string> | undefined;
   /**
-   * Regions of coverage by ISO 3166-1 alpha-2 code, or ["all"]. Combines with entities: the two selections are unioned.
+   * Regions whose personal data formats `pii_redaction` detects, by ISO 3166-1 alpha-2 code, or ["all"]. Adds to `entities`.
    */
   regions?: Array<string> | undefined;
   /**

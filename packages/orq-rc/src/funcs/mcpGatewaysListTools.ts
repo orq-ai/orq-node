@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List exposed tools for a gateway
  *
  * @remarks
- * Returns the namespaced tool view for a gateway.
+ * Returns the tools an MCP gateway exposes, with the name that MCP clients call. Policies are not applied to this list.
  */
 export function mcpGatewaysListTools(
   client: OrqCore,
@@ -180,7 +180,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.ListMcpGatewayToolsResponse$inboundSchema),
-    M.jsonErr([401, 404], errors.ErrorResponse$inboundSchema),
+    M.jsonErr([400, 401, 404], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

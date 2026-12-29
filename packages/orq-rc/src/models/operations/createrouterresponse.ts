@@ -837,6 +837,7 @@ export const InputStatus = {
   InProgress: "in_progress",
   Completed: "completed",
   Incomplete: "incomplete",
+  Failed: "failed",
 } as const;
 /**
  * The status of a model-generated input item.
@@ -947,6 +948,14 @@ export type CreateRouterResponseInputResponsesType = ClosedEnum<
  */
 export type CreateRouterResponseInput2 = {
   /**
+   * ID of the MCP approval request being answered.
+   */
+  approvalRequestId?: string | undefined;
+  /**
+   * Approve or decline this MCP tool call.
+   */
+  approve?: boolean | undefined;
+  /**
    * A JSON string for function calls, or an object for OpenAI tool search calls.
    */
   arguments?: string | { [k: string]: any } | undefined;
@@ -985,6 +994,10 @@ export type CreateRouterResponseInput2 = {
    */
   encryptedContent?: string | undefined;
   /**
+   * Error reported by MCP discovery or a tool call.
+   */
+  error?: string | undefined;
+  /**
    * Execution mode of a tool search item.
    */
   execution?: Execution | undefined;
@@ -1005,6 +1018,10 @@ export type CreateRouterResponseInput2 = {
    */
   output?: string | undefined;
   /**
+   * Optional reason for the approval decision.
+   */
+  reason?: string | undefined;
+  /**
    * Reasoning settings applied by a configuration_update item.
    */
   reasoning?: Reasoning | undefined;
@@ -1016,6 +1033,10 @@ export type CreateRouterResponseInput2 = {
    * The role of the message sender (for message items).
    */
   role?: CreateRouterResponseInputRole | undefined;
+  /**
+   * Label of the MCP server.
+   */
+  serverLabel?: string | undefined;
   /**
    * A provider signature over the reasoning content (for reasoning items).
    */
@@ -1037,7 +1058,7 @@ export type CreateRouterResponseInput2 = {
    */
   thoughtSignature?: string | undefined;
   /**
-   * Tool definitions returned in tool_search_output or provided by additional_tools.
+   * Tool definitions returned in tool_search_output or mcp_list_tools, or provided by additional_tools.
    */
   tools?: Array<{ [k: string]: any }> | undefined;
   /**
@@ -1171,11 +1192,11 @@ export type ToolChoiceTools = {
   additionalProperties?: { [k: string]: any } | undefined;
 };
 
-export const CreateRouterResponseToolChoiceResponsesType = {
+export const CreateRouterResponseToolChoiceResponsesRequestType = {
   AllowedTools: "allowed_tools",
 } as const;
-export type CreateRouterResponseToolChoiceResponsesType = ClosedEnum<
-  typeof CreateRouterResponseToolChoiceResponsesType
+export type CreateRouterResponseToolChoiceResponsesRequestType = ClosedEnum<
+  typeof CreateRouterResponseToolChoiceResponsesRequestType
 >;
 
 /**
@@ -1184,6 +1205,28 @@ export type CreateRouterResponseToolChoiceResponsesType = ClosedEnum<
 export type AllowedTools = {
   mode: ToolChoiceMode;
   tools: Array<ToolChoiceTools>;
+  type: CreateRouterResponseToolChoiceResponsesRequestType;
+};
+
+export const CreateRouterResponseToolChoiceResponsesType = {
+  Mcp: "mcp",
+} as const;
+export type CreateRouterResponseToolChoiceResponsesType = ClosedEnum<
+  typeof CreateRouterResponseToolChoiceResponsesType
+>;
+
+/**
+ * Select an MCP server and optionally a specific tool.
+ */
+export type MCPTool = {
+  /**
+   * Name of the tool to call on this server.
+   */
+  name?: string | undefined;
+  /**
+   * Label of the MCP server.
+   */
+  serverLabel: string;
   type: CreateRouterResponseToolChoiceResponsesType;
 };
 
@@ -1224,6 +1267,7 @@ export type Shorthand = ClosedEnum<typeof Shorthand>;
 export type CreateRouterResponseToolChoice =
   | AllowedTools
   | SpecificFunction
+  | MCPTool
   | Shorthand;
 
 /**
@@ -1249,7 +1293,7 @@ export type CreateRouterResponseToolsResponsesRequestRequestBody9Type =
 /**
  * An MCP (Model Context Protocol) server tool. Provide server_url for inline mode, or key to reference a pre-configured MCP server.
  */
-export type MCPTool = {
+export type ToolsMCPTool = {
   /**
    * Filter which tools from the MCP server are exposed.
    */
@@ -1415,7 +1459,7 @@ export type CreateRouterResponseToolsResponsesRequestRequestBody4Type =
   ClosedEnum<typeof CreateRouterResponseToolsResponsesRequestRequestBody4Type>;
 
 /**
- * An MCP server or connector called by native OpenAI Responses. For other model routes, the Router can call a remote server specified by server_url when require_approval is explicitly set to never.
+ * An MCP server or connector. On compatible non-native routes, use server_url. The Router requests approval by default. Resend the server declarations and credentials with one or more mcp_approval_response items. Use previous_response_id or include prior output items in input, including mcp_list_tools to reuse discovery. Unanswered approvals remain pending. Approvals are single-use and expire with workspace retention. Set require_approval to never to allow automatic calls.
  */
 export type OpenAIMCPTool = {
   allowedTools?: Array<string> | { [k: string]: any } | undefined;
@@ -1712,7 +1756,7 @@ export type CreateRouterResponseTools =
   | components.OrqSidekickTool
   | OpenAIToolSearch
   | OrqAiTool
-  | MCPTool;
+  | ToolsMCPTool;
 
 export type CreateRouterResponseRequestBody = {
   /**
@@ -1851,7 +1895,12 @@ export type CreateRouterResponseRequestBody = {
   /**
    * How the model should use the provided tools. Native OpenAI requests can restrict the allowed tools.
    */
-  toolChoice?: AllowedTools | SpecificFunction | Shorthand | undefined;
+  toolChoice?:
+    | AllowedTools
+    | SpecificFunction
+    | MCPTool
+    | Shorthand
+    | undefined;
   /**
    * Tools available to the model.
    */
@@ -1865,7 +1914,7 @@ export type CreateRouterResponseRequestBody = {
       | components.OrqSidekickTool
       | OpenAIToolSearch
       | OrqAiTool
-      | MCPTool
+      | ToolsMCPTool
     >
     | undefined;
   /**
@@ -3191,6 +3240,8 @@ export const CreateRouterResponseInputResponsesType$outboundSchema:
 
 /** @internal */
 export type CreateRouterResponseInput2$Outbound = {
+  approval_request_id?: string | undefined;
+  approve?: boolean | undefined;
   arguments?: string | { [k: string]: any } | undefined;
   async?: boolean | undefined;
   author?: string | undefined;
@@ -3211,14 +3262,17 @@ export type CreateRouterResponseInput2$Outbound = {
     >
     | undefined;
   encrypted_content?: string | undefined;
+  error?: string | undefined;
   execution?: string | undefined;
   id?: string | undefined;
   name?: string | undefined;
   namespace?: string | undefined;
   output?: string | undefined;
+  reason?: string | undefined;
   reasoning?: Reasoning$Outbound | undefined;
   recipient?: string | undefined;
   role?: string | undefined;
+  server_label?: string | undefined;
   signature?: string | undefined;
   status?: string | undefined;
   summary?: Array<SummaryText$Outbound> | undefined;
@@ -3235,6 +3289,8 @@ export const CreateRouterResponseInput2$outboundSchema: z.ZodType<
   CreateRouterResponseInput2
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    approvalRequestId: z.string().optional(),
+    approve: z.boolean().optional(),
     arguments: z.union([z.string(), z.record(z.any())]).optional(),
     async: z.boolean().optional(),
     author: z.string().optional(),
@@ -3259,14 +3315,17 @@ export const CreateRouterResponseInput2$outboundSchema: z.ZodType<
       ),
     ]).optional(),
     encryptedContent: z.string().optional(),
+    error: z.string().optional(),
     execution: Execution$outboundSchema.optional(),
     id: z.string().optional(),
     name: z.string().optional(),
     namespace: z.string().optional(),
     output: z.string().optional(),
+    reason: z.string().optional(),
     reasoning: z.lazy(() => Reasoning$outboundSchema).optional(),
     recipient: z.string().optional(),
     role: CreateRouterResponseInputRole$outboundSchema.optional(),
+    serverLabel: z.string().optional(),
     signature: z.string().optional(),
     status: InputStatus$outboundSchema.optional(),
     summary: z.array(z.lazy(() => SummaryText$outboundSchema)).optional(),
@@ -3276,8 +3335,10 @@ export const CreateRouterResponseInput2$outboundSchema: z.ZodType<
     type: CreateRouterResponseInputResponsesType$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
+      approvalRequestId: "approval_request_id",
       callId: "call_id",
       encryptedContent: "encrypted_content",
+      serverLabel: "server_label",
       thoughtSignature: "thought_signature",
     });
   })
@@ -3491,10 +3552,10 @@ export function toolChoiceToolsToJSON(
 }
 
 /** @internal */
-export const CreateRouterResponseToolChoiceResponsesType$outboundSchema:
-  z.ZodNativeEnum<typeof CreateRouterResponseToolChoiceResponsesType> =
+export const CreateRouterResponseToolChoiceResponsesRequestType$outboundSchema:
+  z.ZodNativeEnum<typeof CreateRouterResponseToolChoiceResponsesRequestType> =
     /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateRouterResponseToolChoiceResponsesType)
+      z.nativeEnum(CreateRouterResponseToolChoiceResponsesRequestType)
     );
 
 /** @internal */
@@ -3513,12 +3574,47 @@ export const AllowedTools$outboundSchema: z.ZodType<
   z.object({
     mode: ToolChoiceMode$outboundSchema,
     tools: z.array(z.lazy(() => ToolChoiceTools$outboundSchema)),
-    type: CreateRouterResponseToolChoiceResponsesType$outboundSchema,
+    type: CreateRouterResponseToolChoiceResponsesRequestType$outboundSchema,
   })
 );
 
 export function allowedToolsToJSON(allowedTools: AllowedTools): string {
   return JSON.stringify(AllowedTools$outboundSchema.parse(allowedTools));
+}
+
+/** @internal */
+export const CreateRouterResponseToolChoiceResponsesType$outboundSchema:
+  z.ZodNativeEnum<typeof CreateRouterResponseToolChoiceResponsesType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateRouterResponseToolChoiceResponsesType)
+    );
+
+/** @internal */
+export type MCPTool$Outbound = {
+  name?: string | undefined;
+  server_label: string;
+  type: string;
+};
+
+/** @internal */
+export const MCPTool$outboundSchema: z.ZodType<
+  MCPTool$Outbound,
+  z.ZodTypeDef,
+  MCPTool
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    serverLabel: z.string(),
+    type: CreateRouterResponseToolChoiceResponsesType$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      serverLabel: "server_label",
+    });
+  })
+);
+
+export function mcpToolToJSON(mcpTool: MCPTool): string {
+  return JSON.stringify(MCPTool$outboundSchema.parse(mcpTool));
 }
 
 /** @internal */
@@ -3562,6 +3658,7 @@ export const Shorthand$outboundSchema: z.ZodNativeEnum<typeof Shorthand> =
 export type CreateRouterResponseToolChoice$Outbound =
   | AllowedTools$Outbound
   | SpecificFunction$Outbound
+  | MCPTool$Outbound
   | string;
 
 /** @internal */
@@ -3573,6 +3670,7 @@ export const CreateRouterResponseToolChoice$outboundSchema: z.ZodType<
   z.union([
     z.lazy(() => AllowedTools$outboundSchema),
     z.lazy(() => SpecificFunction$outboundSchema),
+    z.lazy(() => MCPTool$outboundSchema),
     Shorthand$outboundSchema,
   ])
 );
@@ -3629,7 +3727,7 @@ export const CreateRouterResponseToolsResponsesRequestRequestBody9Type$outboundS
   );
 
 /** @internal */
-export type MCPTool$Outbound = {
+export type ToolsMCPTool$Outbound = {
   allowed_tools?: CreateRouterResponseToolsAllowedTools$Outbound | undefined;
   headers?: { [k: string]: string } | undefined;
   key?: string | undefined;
@@ -3639,10 +3737,10 @@ export type MCPTool$Outbound = {
 };
 
 /** @internal */
-export const MCPTool$outboundSchema: z.ZodType<
-  MCPTool$Outbound,
+export const ToolsMCPTool$outboundSchema: z.ZodType<
+  ToolsMCPTool$Outbound,
   z.ZodTypeDef,
-  MCPTool
+  ToolsMCPTool
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allowedTools: z.lazy(() =>
@@ -3663,8 +3761,8 @@ export const MCPTool$outboundSchema: z.ZodType<
   })
 );
 
-export function mcpToolToJSON(mcpTool: MCPTool): string {
-  return JSON.stringify(MCPTool$outboundSchema.parse(mcpTool));
+export function toolsMCPToolToJSON(toolsMCPTool: ToolsMCPTool): string {
+  return JSON.stringify(ToolsMCPTool$outboundSchema.parse(toolsMCPTool));
 }
 
 /** @internal */
@@ -4239,7 +4337,7 @@ export type CreateRouterResponseTools$Outbound =
   | components.OrqSidekickTool$Outbound
   | OpenAIToolSearch$Outbound
   | OrqAiTool$Outbound
-  | MCPTool$Outbound;
+  | ToolsMCPTool$Outbound;
 
 /** @internal */
 export const CreateRouterResponseTools$outboundSchema: z.ZodType<
@@ -4256,7 +4354,7 @@ export const CreateRouterResponseTools$outboundSchema: z.ZodType<
     components.OrqSidekickTool$outboundSchema,
     z.lazy(() => OpenAIToolSearch$outboundSchema),
     z.lazy(() => OrqAiTool$outboundSchema),
-    z.lazy(() => MCPTool$outboundSchema),
+    z.lazy(() => ToolsMCPTool$outboundSchema),
   ])
 );
 
@@ -4321,6 +4419,7 @@ export type CreateRouterResponseRequestBody$Outbound = {
   tool_choice?:
     | AllowedTools$Outbound
     | SpecificFunction$Outbound
+    | MCPTool$Outbound
     | string
     | undefined;
   tools?:
@@ -4333,7 +4432,7 @@ export type CreateRouterResponseRequestBody$Outbound = {
       | components.OrqSidekickTool$Outbound
       | OpenAIToolSearch$Outbound
       | OrqAiTool$Outbound
-      | MCPTool$Outbound
+      | ToolsMCPTool$Outbound
     >
     | undefined;
   top_k?: number | undefined;
@@ -4404,6 +4503,7 @@ export const CreateRouterResponseRequestBody$outboundSchema: z.ZodType<
     toolChoice: z.union([
       z.lazy(() => AllowedTools$outboundSchema),
       z.lazy(() => SpecificFunction$outboundSchema),
+      z.lazy(() => MCPTool$outboundSchema),
       Shorthand$outboundSchema,
     ]).optional(),
     tools: z.array(z.union([
@@ -4415,7 +4515,7 @@ export const CreateRouterResponseRequestBody$outboundSchema: z.ZodType<
       components.OrqSidekickTool$outboundSchema,
       z.lazy(() => OpenAIToolSearch$outboundSchema),
       z.lazy(() => OrqAiTool$outboundSchema),
-      z.lazy(() => MCPTool$outboundSchema),
+      z.lazy(() => ToolsMCPTool$outboundSchema),
     ])).optional(),
     topK: z.number().int().optional(),
     topLogprobs: z.number().int().optional(),

@@ -1,6 +1,6 @@
 # Capabilities
 
-Capabilities from shared MCP discovery or the caller's current sync.
+Capabilities the server advertised in the last sync. When they depend on the caller's credentials or variables, only the sync response includes them.
 
 ## Example Usage
 
@@ -12,9 +12,9 @@ let value: Capabilities = {};
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `tools`            | *boolean*          | :heavy_minus_sign: | N/A                |
-| `resources`        | *boolean*          | :heavy_minus_sign: | N/A                |
-| `prompts`          | *boolean*          | :heavy_minus_sign: | N/A                |
-| `completions`      | *boolean*          | :heavy_minus_sign: | N/A                |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `tools`                                                                        | *boolean*                                                                      | :heavy_minus_sign:                                                             | Whether the server offers tools.                                               |
+| `resources`                                                                    | *boolean*                                                                      | :heavy_minus_sign:                                                             | Whether the server offers resources.                                           |
+| `prompts`                                                                      | *boolean*                                                                      | :heavy_minus_sign:                                                             | Whether the server offers prompts.                                             |
+| `completions`                                                                  | *boolean*                                                                      | :heavy_minus_sign:                                                             | Whether the server suggests values for prompt and resource template arguments. |

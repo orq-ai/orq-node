@@ -13,7 +13,7 @@ import {
 
 export type UpdateMcpGatewayPolicyResponse = {
   /**
-   * McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches.
+   * The updated policy.
    */
   policy?: McpGatewayPolicy | undefined;
 };

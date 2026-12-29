@@ -1,0 +1,22 @@
+# McpOAuthConfigInput
+
+OAuth client the gateway uses to get access tokens for the server.
+
+## Example Usage
+
+```typescript
+import { McpOAuthConfigInput } from "@orq-ai/node/models/components";
+
+let value: McpOAuthConfigInput = {};
+```
+
+## Fields
+
+| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `clientId`                                                                                                                         | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | OAuth client identifier presented to the upstream authorization server.                                                            |
+| `clientSecret`                                                                                                                     | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | OAuth client secret; accepted on write and never returned.                                                                         |
+| `tokenUrl`                                                                                                                         | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | Token endpoint for OAUTH_CLIENT_CREDENTIALS; PER_USER_OAUTH and ENTERPRISE_MANAGED discover it from `resource`.                    |
+| `scopes`                                                                                                                           | *string*[]                                                                                                                         | :heavy_minus_sign:                                                                                                                 | Scopes requested when minting upstream access tokens.                                                                              |
+| `issuer`                                                                                                                           | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | Issuer URL of the authorization server, for PER_USER_OAUTH and ENTERPRISE_MANAGED. When omitted, it is discovered from `resource`. |
+| `resource`                                                                                                                         | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | Protected resource identifier; defaults to the upstream connection URL.                                                            |

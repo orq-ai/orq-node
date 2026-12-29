@@ -20,6 +20,15 @@ const value: operations.SpecificFunction = {
 };
 ```
 
+### `operations.MCPTool`
+
+```typescript
+const value: operations.MCPTool = {
+  serverLabel: "<value>",
+  type: "mcp",
+};
+```
+
 ### `operations.AllowedTools`
 
 ```typescript

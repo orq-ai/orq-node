@@ -10,6 +10,9 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { McpGateway, McpGateway$inboundSchema } from "./mcpgateway.js";
 
 export type UpdateMcpGatewayResponse = {
+  /**
+   * The MCP gateway.
+   */
   mcpGateway?: McpGateway | undefined;
 };
 

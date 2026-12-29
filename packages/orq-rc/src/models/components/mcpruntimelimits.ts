@@ -22,7 +22,7 @@ export type McpRuntimeLimits = {
    */
   maxRequestBytes?: number | undefined;
   /**
-   * Largest response in bytes accepted from an MCP server, and largest tools/list result returned. Defaults to 1048576. 0 turns this limit off.
+   * Largest response in bytes accepted from an MCP server, and largest tools/list result returned. Defaults to 1048576. The maximum is 16777216, which also applies when it is 0.
    */
   maxResponseBytes?: number | undefined;
   /**

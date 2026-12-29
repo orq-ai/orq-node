@@ -4,23 +4,18 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * McpOAuthConfig is the OAuth client orq presents to the upstream authorization
- *
- * @remarks
- *  server for OAUTH_CLIENT_CREDENTIALS, PER_USER_OAUTH and ENTERPRISE_MANAGED.
+ * OAuth client the gateway uses to get access tokens for the server.
  */
 export type McpOAuthConfig = {
   /**
    * OAuth client identifier presented to the upstream authorization server.
    */
   clientId?: string | undefined;
-  /**
-   * OAuth client secret; accepted on write and never returned.
-   */
-  clientSecret?: string | undefined;
   /**
    * Token endpoint for OAUTH_CLIENT_CREDENTIALS; PER_USER_OAUTH and ENTERPRISE_MANAGED discover it from `resource`.
    */
@@ -34,7 +29,7 @@ export type McpOAuthConfig = {
    */
   maskedValue?: string | undefined;
   /**
-   * Exact authorization-server issuer; pins discovery for PER_USER_OAUTH and ENTERPRISE_MANAGED.
+   * Issuer URL of the authorization server, for PER_USER_OAUTH and ENTERPRISE_MANAGED. When omitted, it is discovered from `resource`.
    */
   issuer?: string | undefined;
   /**
@@ -44,40 +39,33 @@ export type McpOAuthConfig = {
 };
 
 /** @internal */
-export type McpOAuthConfig$Outbound = {
-  client_id?: string | undefined;
-  client_secret?: string | undefined;
-  token_url?: string | undefined;
-  scopes?: Array<string> | undefined;
-  masked_value?: string | undefined;
-  issuer?: string | undefined;
-  resource?: string | undefined;
-};
-
-/** @internal */
-export const McpOAuthConfig$outboundSchema: z.ZodType<
-  McpOAuthConfig$Outbound,
+export const McpOAuthConfig$inboundSchema: z.ZodType<
+  McpOAuthConfig,
   z.ZodTypeDef,
-  McpOAuthConfig
+  unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    clientId: z.string().optional(),
-    clientSecret: z.string().optional(),
-    tokenUrl: z.string().optional(),
+    client_id: z.string().optional(),
+    token_url: z.string().optional(),
     scopes: z.array(z.string()).optional(),
-    maskedValue: z.string().optional(),
+    masked_value: z.string().optional(),
     issuer: z.string().optional(),
     resource: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
-      clientId: "client_id",
-      clientSecret: "client_secret",
-      tokenUrl: "token_url",
-      maskedValue: "masked_value",
+      "client_id": "clientId",
+      "token_url": "tokenUrl",
+      "masked_value": "maskedValue",
     });
   })
 );
 
-export function mcpOAuthConfigToJSON(mcpOAuthConfig: McpOAuthConfig): string {
-  return JSON.stringify(McpOAuthConfig$outboundSchema.parse(mcpOAuthConfig));
+export function mcpOAuthConfigFromJSON(
+  jsonString: string,
+): SafeParseResult<McpOAuthConfig, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => McpOAuthConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'McpOAuthConfig' from JSON`,
+  );
 }

@@ -7,11 +7,11 @@ The status of a model-generated input item.
 ```typescript
 import { InputStatus } from "@orq-ai/node/models/operations";
 
-let value: InputStatus = "completed";
+let value: InputStatus = "incomplete";
 ```
 
 ## Values
 
 ```typescript
-"in_progress" | "completed" | "incomplete"
+"in_progress" | "completed" | "incomplete" | "failed"
 ```

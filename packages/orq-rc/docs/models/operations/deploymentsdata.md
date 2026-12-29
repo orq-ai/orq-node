@@ -25,7 +25,7 @@ let value: DeploymentsData = {
       },
     ],
     model: "LeBaron",
-    modelType: "ocr",
+    modelType: "rerank",
     modelParameters: {},
     provider: "togetherai",
     messages: [],

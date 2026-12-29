@@ -13,24 +13,24 @@ import {
 } from "./mcpgatewaypolicyaction.js";
 
 /**
- * Policy builder state that produced `condition`, kept so Studio can edit it again.
- */
-export type ConditionConfig = {};
-
-/**
- * McpGatewayPolicy blocks or monitors what callers use inside an MCP gateway. Everything a caller reaches through the gateway stays usable unless a BLOCK policy matches.
+ * Blocks or monitors the use of a gateway's tools, prompts, resources and skills. They stay available unless a BLOCK policy matches.
  */
 export type McpGatewayPolicy = {
   /**
    * Unique identifier of the policy.
    */
   id?: string | undefined;
-  workspaceId?: string | undefined;
   /**
    * Gateway the policy belongs to.
    */
   gatewayId?: string | undefined;
+  /**
+   * Name of the policy.
+   */
   displayName?: string | undefined;
+  /**
+   * Note about what the policy is for.
+   */
   description?: string | undefined;
   action?: McpGatewayPolicyAction | undefined;
   /**
@@ -38,31 +38,22 @@ export type McpGatewayPolicy = {
    */
   condition?: string | undefined;
   /**
-   * Policy builder state that produced `condition`, kept so Studio can edit it again.
+   * Time when the policy was created, in RFC 3339 format.
    */
-  conditionConfig?: ConditionConfig | undefined;
   createdAt?: Date | undefined;
+  /**
+   * Time of the last change to the policy, in RFC 3339 format.
+   */
   updatedAt?: Date | undefined;
+  /**
+   * ID of the user or Management Key that created the policy.
+   */
   createdById?: string | undefined;
+  /**
+   * ID of the user or Management Key that last changed the policy.
+   */
   updatedById?: string | undefined;
 };
-
-/** @internal */
-export const ConditionConfig$inboundSchema: z.ZodType<
-  ConditionConfig,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function conditionConfigFromJSON(
-  jsonString: string,
-): SafeParseResult<ConditionConfig, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => ConditionConfig$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ConditionConfig' from JSON`,
-  );
-}
 
 /** @internal */
 export const McpGatewayPolicy$inboundSchema: z.ZodType<
@@ -72,13 +63,11 @@ export const McpGatewayPolicy$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     _id: z.string().optional(),
-    workspace_id: z.string().optional(),
     gateway_id: z.string().optional(),
     display_name: z.string().optional(),
     description: z.string().optional(),
     action: McpGatewayPolicyAction$inboundSchema.optional(),
     condition: z.string().optional(),
-    condition_config: z.lazy(() => ConditionConfig$inboundSchema).optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
@@ -90,10 +79,8 @@ export const McpGatewayPolicy$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",
-      "workspace_id": "workspaceId",
       "gateway_id": "gatewayId",
       "display_name": "displayName",
-      "condition_config": "conditionConfig",
       "created_at": "createdAt",
       "updated_at": "updatedAt",
       "created_by_id": "createdById",

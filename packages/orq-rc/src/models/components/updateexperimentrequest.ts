@@ -8,7 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type UpdateExperimentRequest = {
   /**
-   * New experiment name, 1 to 255 characters.
+   * New experiment name, 1 to 255 characters. Must be unique in the workspace.
    */
   displayName?: string | undefined;
   /**

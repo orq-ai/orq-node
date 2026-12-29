@@ -17,7 +17,7 @@ let value: ListDeploymentVersionsResponseBody = {
       promptConfig: {
         model: "PT Cruiser",
         modelDbId: "<id>",
-        modelType: "image",
+        modelType: "video",
         modelParameters: {},
         provider: "openai",
         messages: [

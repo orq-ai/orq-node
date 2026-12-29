@@ -83,7 +83,7 @@ run();
 
 ## revoke
 
-Revokes an MCP client's OAuth access to a gateway. The client cannot refresh, and its current access token stops working once it expires.
+Revokes an MCP client's OAuth access to a gateway. Its access token and refresh token stop working immediately.
 
 ### Example Usage
 

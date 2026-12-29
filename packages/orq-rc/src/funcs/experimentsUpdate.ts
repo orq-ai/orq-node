@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Update an experiment
  *
  * @remarks
- * Updates experiment metadata. Omitted optional fields keep their current values.
+ * Updates experiment metadata. Omitted optional fields keep their current values. Returns 409 when another experiment in the workspace already has the new display_name.
  */
 export function experimentsUpdate(
   client: OrqCore,

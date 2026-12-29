@@ -19,23 +19,44 @@ import {
 export type McpResourceMeta = {};
 
 export type McpResource = {
+  /**
+   * URI of the resource.
+   */
   uri?: string | undefined;
+  /**
+   * Name of the resource.
+   */
   name?: string | undefined;
+  /**
+   * Human-readable name of the resource.
+   */
   title?: string | undefined;
+  /**
+   * What the resource contains.
+   */
   description?: string | undefined;
+  /**
+   * MIME type of the resource.
+   */
   mimeType?: string | undefined;
+  /**
+   * Size of the resource in bytes.
+   */
   size?: string | undefined;
   /**
-   * Upstream annotations shared by resource and resource template descriptors.
+   * Hints about who the resource is for and how important it is.
    */
   annotations?: McpResourceAnnotations | undefined;
+  /**
+   * Icons of the resource.
+   */
   icons?: Array<McpIcon> | undefined;
   /**
    * Resource `_meta` advertised upstream.
    */
   meta?: McpResourceMeta | undefined;
   /**
-   * Opaque selection ID scoped to this saved server and its upstream origin. Omitted on connection probes.
+   * Opaque ID that selects this resource in `resource_ids` of a gateway link.
    */
   selectionId?: string | undefined;
 };

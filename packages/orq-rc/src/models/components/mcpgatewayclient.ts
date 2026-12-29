@@ -45,13 +45,9 @@ export type McpGatewayClient = {
    */
   authorizedAt?: string | undefined;
   /**
-   * Project the client's calls run in.
+   * Project that the client's usage is attributed to.
    */
   projectId?: string | undefined;
-  /**
-   * True when calls are refused until another project is chosen, because the project is unset, deleted, not shared with the gateway or out of reach for the user who approved the client. Set only when listing clients.
-   */
-  projectUnavailable?: boolean | undefined;
 };
 
 /** @internal */
@@ -70,7 +66,6 @@ export const McpGatewayClient$inboundSchema: z.ZodType<
     scope: z.array(z.string()).optional(),
     authorized_at: z.string().optional(),
     project_id: z.string().optional(),
-    project_unavailable: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",
@@ -81,7 +76,6 @@ export const McpGatewayClient$inboundSchema: z.ZodType<
       "created_by_id": "createdById",
       "authorized_at": "authorizedAt",
       "project_id": "projectId",
-      "project_unavailable": "projectUnavailable",
     });
   })
 );

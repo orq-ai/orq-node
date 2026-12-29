@@ -1,11 +1,11 @@
-# McpHeaderSecretOutput
+# McpHeaderSecretInput
 
 ## Example Usage
 
 ```typescript
-import { McpHeaderSecretOutput } from "@orq-ai/node/models/components";
+import { McpHeaderSecretInput } from "@orq-ai/node/models/components";
 
-let value: McpHeaderSecretOutput = {};
+let value: McpHeaderSecretInput = {};
 ```
 
 ## Fields
@@ -13,4 +13,4 @@ let value: McpHeaderSecretOutput = {};
 | Field                                               | Type                                                | Required                                            | Description                                         |
 | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
 | `key`                                               | *string*                                            | :heavy_minus_sign:                                  | Header name sent to the upstream server.            |
-| `maskedValue`                                       | *string*                                            | :heavy_minus_sign:                                  | Redacted preview of `value`, returned in its place. |
+| `value`                                             | *string*                                            | :heavy_minus_sign:                                  | Header value; accepted on write and never returned. |

@@ -37,24 +37,6 @@ export type WorkspaceTool = {
   key?: string | undefined;
 };
 
-/**
- * Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool.
- */
-export type Upstream = {
-  /**
-   * Human-readable label, when the source sends one.
-   */
-  title?: string | undefined;
-  /**
-   * Tool description.
-   */
-  description?: string | undefined;
-  /**
-   * Behaviour hints.
-   */
-  annotations?: McpToolAnnotations | undefined;
-};
-
 export type McpGatewayTool = {
   /**
    * Key of the upstream server the tool comes from.
@@ -65,7 +47,7 @@ export type McpGatewayTool = {
    */
   alias?: string | undefined;
   /**
-   * Name MCP clients call; namespaced per the gateway's `tool_naming` and capped at 64 characters.
+   * Name that MCP clients call, built with the gateway's `tool_naming` and shortened to 64 characters.
    */
   exposedName?: string | undefined;
   /**
@@ -81,7 +63,7 @@ export type McpGatewayTool = {
    */
   mcpServerId?: string | undefined;
   /**
-   * Bare tool name on the upstream server, before namespacing.
+   * Name of the tool on its server.
    */
   upstreamToolName?: string | undefined;
   /**
@@ -104,10 +86,6 @@ export type McpGatewayTool = {
    * `McpTool.id` of the tool, or the ID of the agent or deployment; identifies the tool in `tool_overrides`.
    */
   toolId?: string | undefined;
-  /**
-   * Values before the gateway's `tool_overrides`; set only when the gateway overrides the tool.
-   */
-  upstream?: Upstream | undefined;
 };
 
 /** @internal */
@@ -151,29 +129,6 @@ export function workspaceToolFromJSON(
 }
 
 /** @internal */
-export const Upstream$inboundSchema: z.ZodType<
-  Upstream,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    title: z.string().optional(),
-    description: z.string().optional(),
-    annotations: McpToolAnnotations$inboundSchema.optional(),
-  })
-);
-
-export function upstreamFromJSON(
-  jsonString: string,
-): SafeParseResult<Upstream, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Upstream$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Upstream' from JSON`,
-  );
-}
-
-/** @internal */
 export const McpGatewayTool$inboundSchema: z.ZodType<
   McpGatewayTool,
   z.ZodTypeDef,
@@ -192,7 +147,6 @@ export const McpGatewayTool$inboundSchema: z.ZodType<
     icons: z.array(McpIcon$inboundSchema).optional(),
     workspace_tool: z.lazy(() => WorkspaceTool$inboundSchema).optional(),
     tool_id: z.string().optional(),
-    upstream: z.lazy(() => Upstream$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_key": "serverKey",

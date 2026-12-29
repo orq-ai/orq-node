@@ -51,6 +51,7 @@ export const ListDeploymentVersionsModelType = {
   Embedding: "embedding",
   Image: "image",
   Video: "video",
+  Realtime: "realtime",
   Tts: "tts",
   Stt: "stt",
   Rerank: "rerank",
@@ -651,6 +652,7 @@ export const ListDeploymentVersionsDeploymentsModelType = {
   Embedding: "embedding",
   Image: "image",
   Video: "video",
+  Realtime: "realtime",
   Tts: "tts",
   Stt: "stt",
   Rerank: "rerank",
@@ -2702,7 +2704,7 @@ export const ListDeploymentVersionsKnowledgeBases$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().default("01MB0RXMVNH56ZKZJTN2JTBGB9"),
+    id: z.string().default("01MB1ZT1DWQRG4EN5ZKSGC3DBX"),
     knowledge_id: z.string(),
     configuration: z.union([
       z.lazy(() => KnowledgeBaseLastUserMessage$inboundSchema),

@@ -15,6 +15,9 @@ import {
 
 export type McpPromptExposure = {
   mode: McpToolExposureMode;
+  /**
+   * `McpPrompt.selection_id` values to expose when mode is SELECTED.
+   */
   promptIds?: Array<string> | undefined;
 };
 

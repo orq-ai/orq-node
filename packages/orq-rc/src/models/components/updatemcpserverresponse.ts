@@ -10,6 +10,9 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { McpServer, McpServer$inboundSchema } from "./mcpserver.js";
 
 export type UpdateMcpServerResponse = {
+  /**
+   * The MCP server.
+   */
   mcpServer?: McpServer | undefined;
 };
 

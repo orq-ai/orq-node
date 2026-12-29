@@ -23,14 +23,6 @@ export type McpGatewayListRequest = {
    * Case-insensitive match against the gateway key and display name.
    */
   search?: string | undefined;
-  /**
-   * Spans every project the caller belongs to instead of a single active
-   *
-   * @remarks
-   *  project. An API key uses its `project_scope`, not a header; a key created
-   *  without one reaches every project.
-   */
-  allAccessibleProjects?: boolean | undefined;
 };
 
 /** @internal */
@@ -39,7 +31,6 @@ export type McpGatewayListRequest$Outbound = {
   starting_after?: string | undefined;
   ending_before?: string | undefined;
   search?: string | undefined;
-  all_accessible_projects?: boolean | undefined;
 };
 
 /** @internal */
@@ -53,12 +44,10 @@ export const McpGatewayListRequest$outboundSchema: z.ZodType<
     startingAfter: z.string().optional(),
     endingBefore: z.string().optional(),
     search: z.string().optional(),
-    allAccessibleProjects: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       startingAfter: "starting_after",
       endingBefore: "ending_before",
-      allAccessibleProjects: "all_accessible_projects",
     });
   })
 );

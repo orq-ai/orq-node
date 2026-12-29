@@ -1,5 +1,7 @@
 # McpPromptMeta
 
+Prompt `_meta` sent by the server.
+
 ## Example Usage
 
 ```typescript

@@ -12,15 +12,15 @@ import { SyncStatus, SyncStatus$inboundSchema } from "./syncstatus.js";
 export type McpSyncState = {
   status?: SyncStatus | undefined;
   /**
-   * Tools in the catalog after the last sync.
+   * Active tools in the catalog after the last sync.
    */
   toolsTotal?: number | undefined;
   /**
-   * Tools the last sync discovered for the first time.
+   * Tools that the last sync added.
    */
   toolsAdded?: number | undefined;
   /**
-   * Tools the last sync no longer found upstream and marked MISSING.
+   * Tools that the last sync no longer found on the server.
    */
   toolsRemoved?: number | undefined;
   /**
@@ -28,7 +28,7 @@ export type McpSyncState = {
    */
   lastSyncedAt?: string | undefined;
   /**
-   * Failures reported by the last sync.
+   * Problems found in the last sync. A successful sync can report some too.
    */
   errors?: Array<string> | undefined;
   /**

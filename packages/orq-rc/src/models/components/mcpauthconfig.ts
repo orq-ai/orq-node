@@ -4,46 +4,18 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
-import { McpAuthType, McpAuthType$outboundSchema } from "./mcpauthtype.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { McpAuthType, McpAuthType$inboundSchema } from "./mcpauthtype.js";
 import {
   McpHeaderSecret,
-  McpHeaderSecret$Outbound,
-  McpHeaderSecret$outboundSchema,
+  McpHeaderSecret$inboundSchema,
 } from "./mcpheadersecret.js";
 import {
   McpOAuthConfig,
-  McpOAuthConfig$Outbound,
-  McpOAuthConfig$outboundSchema,
+  McpOAuthConfig$inboundSchema,
 } from "./mcpoauthconfig.js";
-
-/**
- * Superseded by `oauth` for ENTERPRISE_MANAGED; accepted on write and mirrored on read.
- *
- * @deprecated class: This will be removed in a future release, please migrate away from it as soon as possible.
- */
-export type Enterprise = {
-  /**
-   * RFC 9728 resource identifier the tokens are bound to; defaults to the connection URL.
-   */
-  resource?: string | undefined;
-  /**
-   * OAuth client identifier registered at the upstream authorization server.
-   */
-  clientId?: string | undefined;
-  /**
-   * OAuth client secret; accepted on write and never returned.
-   */
-  clientSecret?: string | undefined;
-  /**
-   * Redacted preview of `client_secret`, returned in its place.
-   */
-  maskedValue?: string | undefined;
-  /**
-   * Scopes requested when redeeming the identity assertion grant.
-   */
-  scopes?: Array<string> | undefined;
-};
 
 export type McpAuthConfig = {
   type: McpAuthType;
@@ -56,80 +28,36 @@ export type McpAuthConfig = {
    */
   oauth?: McpOAuthConfig | undefined;
   /**
-   * Superseded by `oauth` for ENTERPRISE_MANAGED; accepted on write and mirrored on read.
-   *
-   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
-   */
-  enterprise?: Enterprise | undefined;
-  /**
    * Outbound workload federation connection that supplies the bearer token; set when type is WORKLOAD_FEDERATION.
    */
   outboundConnectionId?: string | undefined;
 };
 
 /** @internal */
-export type Enterprise$Outbound = {
-  resource?: string | undefined;
-  client_id?: string | undefined;
-  client_secret?: string | undefined;
-  masked_value?: string | undefined;
-  scopes?: Array<string> | undefined;
-};
-
-/** @internal */
-export const Enterprise$outboundSchema: z.ZodType<
-  Enterprise$Outbound,
+export const McpAuthConfig$inboundSchema: z.ZodType<
+  McpAuthConfig,
   z.ZodTypeDef,
-  Enterprise
+  unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    resource: z.string().optional(),
-    clientId: z.string().optional(),
-    clientSecret: z.string().optional(),
-    maskedValue: z.string().optional(),
-    scopes: z.array(z.string()).optional(),
+    type: McpAuthType$inboundSchema,
+    static_headers: z.array(McpHeaderSecret$inboundSchema).optional(),
+    oauth: McpOAuthConfig$inboundSchema.optional(),
+    outbound_connection_id: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
-      clientId: "client_id",
-      clientSecret: "client_secret",
-      maskedValue: "masked_value",
+      "static_headers": "staticHeaders",
+      "outbound_connection_id": "outboundConnectionId",
     });
   })
 );
 
-export function enterpriseToJSON(enterprise: Enterprise): string {
-  return JSON.stringify(Enterprise$outboundSchema.parse(enterprise));
-}
-
-/** @internal */
-export type McpAuthConfig$Outbound = {
-  type: string;
-  static_headers?: Array<McpHeaderSecret$Outbound> | undefined;
-  oauth?: McpOAuthConfig$Outbound | undefined;
-  enterprise?: Enterprise$Outbound | undefined;
-  outbound_connection_id?: string | undefined;
-};
-
-/** @internal */
-export const McpAuthConfig$outboundSchema: z.ZodType<
-  McpAuthConfig$Outbound,
-  z.ZodTypeDef,
-  McpAuthConfig
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: McpAuthType$outboundSchema,
-    staticHeaders: z.array(McpHeaderSecret$outboundSchema).optional(),
-    oauth: McpOAuthConfig$outboundSchema.optional(),
-    enterprise: z.lazy(() => Enterprise$outboundSchema).optional(),
-    outboundConnectionId: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      staticHeaders: "static_headers",
-      outboundConnectionId: "outbound_connection_id",
-    });
-  })
-);
-
-export function mcpAuthConfigToJSON(mcpAuthConfig: McpAuthConfig): string {
-  return JSON.stringify(McpAuthConfig$outboundSchema.parse(mcpAuthConfig));
+export function mcpAuthConfigFromJSON(
+  jsonString: string,
+): SafeParseResult<McpAuthConfig, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => McpAuthConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'McpAuthConfig' from JSON`,
+  );
 }

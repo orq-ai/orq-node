@@ -9,8 +9,17 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type McpHealthCheckResult = {
+  /**
+   * Time of the check, in RFC 3339 format.
+   */
   checkedAt?: string | undefined;
+  /**
+   * Whether the check passed.
+   */
   ok?: boolean | undefined;
+  /**
+   * Duration of the check in milliseconds.
+   */
   latencyMs?: number | undefined;
 };
 

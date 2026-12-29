@@ -12,7 +12,13 @@ import {
 } from "./mcpgatewaypolicy.js";
 
 export type ListMcpGatewayPoliciesResponse = {
+  /**
+   * Always "list".
+   */
   object?: string | undefined;
+  /**
+   * Policies of the gateway.
+   */
   data?: Array<McpGatewayPolicy> | undefined;
 };
 

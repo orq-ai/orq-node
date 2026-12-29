@@ -9,7 +9,7 @@ import { RunRef, RunRef$Outbound, RunRef$outboundSchema } from "./runref.js";
 
 export type CreateExperimentRequest = {
   /**
-   * Experiment name, 1 to 255 characters.
+   * Experiment name, 1 to 255 characters. Must be unique in the workspace.
    */
   displayName: string;
   /**

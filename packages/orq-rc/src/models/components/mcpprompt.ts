@@ -13,15 +13,39 @@ import {
   McpPromptArgument$inboundSchema,
 } from "./mcppromptargument.js";
 
+/**
+ * Prompt `_meta` sent by the server.
+ */
 export type McpPromptMeta = {};
 
 export type McpPrompt = {
+  /**
+   * Name of the prompt on its server.
+   */
   name?: string | undefined;
+  /**
+   * Human-readable name of the prompt.
+   */
   title?: string | undefined;
+  /**
+   * What the prompt does.
+   */
   description?: string | undefined;
+  /**
+   * Arguments that the prompt accepts.
+   */
   arguments?: Array<McpPromptArgument> | undefined;
+  /**
+   * Icons of the prompt.
+   */
   icons?: Array<McpIcon> | undefined;
+  /**
+   * Prompt `_meta` sent by the server.
+   */
   meta?: McpPromptMeta | undefined;
+  /**
+   * ID that selects this prompt in `prompt_ids` of a gateway link.
+   */
   selectionId?: string | undefined;
 };
 

@@ -15,7 +15,7 @@ import {
 export type McpConnection = {
   type: McpConnectionType;
   /**
-   * Upstream endpoint; must use the http or https scheme.
+   * URL of the MCP server, or base URL of the API for OPENAPI. Must use the http or https scheme.
    */
   url: string;
 };

@@ -30,7 +30,7 @@ let value: DeploymentsResponseBody = {
           },
         ],
         model: "LeBaron",
-        modelType: "ocr",
+        modelType: "rerank",
         modelParameters: {},
         provider: "togetherai",
         messages: [],

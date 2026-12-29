@@ -7,10 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import {
-  McpAuthConfigOutput,
-  McpAuthConfigOutput$inboundSchema,
-} from "./mcpauthconfigoutput.js";
+import { McpAuthConfig, McpAuthConfig$inboundSchema } from "./mcpauthconfig.js";
 import { McpConnection, McpConnection$inboundSchema } from "./mcpconnection.js";
 import {
   McpDiscoveryStatus,
@@ -20,24 +17,29 @@ import {
   McpHealthCheckConfig,
   McpHealthCheckConfig$inboundSchema,
 } from "./mcphealthcheckconfig.js";
+import {
+  McpHealthCheckResult,
+  McpHealthCheckResult$inboundSchema,
+} from "./mcphealthcheckresult.js";
+import {
+  McpHealthCoverage,
+  McpHealthCoverage$inboundSchema,
+} from "./mcphealthcoverage.js";
+import {
+  McpHealthStatus,
+  McpHealthStatus$inboundSchema,
+} from "./mcphealthstatus.js";
 import { McpIcon, McpIcon$inboundSchema } from "./mcpicon.js";
 import {
   McpOpenApiConfig,
   McpOpenApiConfig$inboundSchema,
 } from "./mcpopenapiconfig.js";
-import {
-  McpPromptCatalog,
-  McpPromptCatalog$inboundSchema,
-} from "./mcppromptcatalog.js";
+import { McpPrompt, McpPrompt$inboundSchema } from "./mcpprompt.js";
 import { McpResource, McpResource$inboundSchema } from "./mcpresource.js";
 import {
   McpResourceTemplate,
   McpResourceTemplate$inboundSchema,
 } from "./mcpresourcetemplate.js";
-import {
-  McpServerHealth,
-  McpServerHealth$inboundSchema,
-} from "./mcpserverhealth.js";
 import { McpSkill, McpSkill$inboundSchema } from "./mcpskill.js";
 import { McpSyncState, McpSyncState$inboundSchema } from "./mcpsyncstate.js";
 import { McpTool, McpTool$inboundSchema } from "./mcptool.js";
@@ -48,23 +50,84 @@ import {
 import { Sharing, Sharing$inboundSchema } from "./sharing.js";
 
 /**
- * Capabilities from shared MCP discovery or the caller's current sync.
+ * Capabilities the server advertised in the last sync. When they depend on the caller's credentials or variables, only the sync response includes them.
  */
 export type Capabilities = {
+  /**
+   * Whether the server offers tools.
+   */
   tools?: boolean | undefined;
+  /**
+   * Whether the server offers resources.
+   */
   resources?: boolean | undefined;
+  /**
+   * Whether the server offers prompts.
+   */
   prompts?: boolean | undefined;
+  /**
+   * Whether the server suggests values for prompt and resource template arguments.
+   */
   completions?: boolean | undefined;
 };
 
 /**
- * Get returns the shared catalog. Sync returns the caller's catalog for user-specific credentials or discovery variables. List omits this field.
+ * Resources and resource templates found in the last sync, omitted when listing servers. When they depend on the caller's credentials or variables, only the sync response includes them.
  */
 export type ResourceCatalog = {
+  /**
+   * Resources that the server offers.
+   */
   resources?: Array<McpResource> | undefined;
+  /**
+   * Resource templates that the server offers.
+   */
   resourceTemplates?: Array<McpResourceTemplate> | undefined;
   resourcesStatus?: McpDiscoveryStatus | undefined;
   resourceTemplatesStatus?: McpDiscoveryStatus | undefined;
+};
+
+/**
+ * Prompts found in the last sync, omitted when listing servers. When they depend on the caller's credentials or variables, only the sync response includes them.
+ */
+export type PromptCatalog = {
+  /**
+   * Prompts that the server offers.
+   */
+  prompts?: Array<McpPrompt> | undefined;
+  status?: McpDiscoveryStatus | undefined;
+};
+
+/**
+ * Result of the health checks.
+ */
+export type Health = {
+  status?: McpHealthStatus | undefined;
+  coverage?: McpHealthCoverage | undefined;
+  /**
+   * Time of the last check, in RFC 3339 format.
+   */
+  lastCheckedAt?: string | undefined;
+  /**
+   * Time of the last check that passed, in RFC 3339 format.
+   */
+  lastHealthyAt?: string | undefined;
+  /**
+   * Duration of the last check in milliseconds.
+   */
+  latencyMs?: number | undefined;
+  /**
+   * Failed checks in a row.
+   */
+  consecutiveFailures?: number | undefined;
+  /**
+   * Why the last check failed.
+   */
+  errorMessage?: string | undefined;
+  /**
+   * Last 48 checks, oldest first.
+   */
+  recentChecks?: Array<McpHealthCheckResult> | undefined;
 };
 
 export type McpServer = {
@@ -85,19 +148,19 @@ export type McpServer = {
    */
   description?: string | undefined;
   /**
-   * How the gateway dials the upstream server.
+   * How the gateway connects to the server.
    */
   connection?: McpConnection | undefined;
   /**
-   * Credentials the gateway sends upstream; send `type: NONE` explicitly for public servers.
+   * Credentials the gateway sends upstream; send `type: MCP_AUTH_TYPE_NONE` explicitly for public servers.
    */
-  auth?: McpAuthConfigOutput | undefined;
+  auth?: McpAuthConfig | undefined;
   /**
-   * Fallback exposure for a stored gateway link that has no `tool_exposure`. New links must set `tool_exposure`.
+   * Tools a gateway exposes when its link to this server has no `tool_exposure`. New links must set `tool_exposure`.
    */
   defaultToolExposure?: McpToolExposure | undefined;
   /**
-   * Result of the last `:sync`; a new server has no tools until synced.
+   * Result of the last sync. Unset until the first sync.
    */
   syncState?: McpSyncState | undefined;
   /**
@@ -117,7 +180,7 @@ export type McpServer = {
    */
   sharing?: Sharing | undefined;
   /**
-   * Account that created the server.
+   * ID of the user or Management Key that created the server.
    */
   createdById?: string | undefined;
   /**
@@ -137,15 +200,24 @@ export type McpServer = {
    */
   websiteUrl?: string | undefined;
   /**
-   * Capabilities from shared MCP discovery or the caller's current sync.
+   * Capabilities the server advertised in the last sync. When they depend on the caller's credentials or variables, only the sync response includes them.
    */
   capabilities?: Capabilities | undefined;
   /**
-   * Get returns the shared catalog. Sync returns the caller's catalog for user-specific credentials or discovery variables. List omits this field.
+   * Resources and resource templates found in the last sync, omitted when listing servers. When they depend on the caller's credentials or variables, only the sync response includes them.
    */
   resourceCatalog?: ResourceCatalog | undefined;
-  promptCatalog?: McpPromptCatalog | undefined;
-  health?: McpServerHealth | undefined;
+  /**
+   * Prompts found in the last sync, omitted when listing servers. When they depend on the caller's credentials or variables, only the sync response includes them.
+   */
+  promptCatalog?: PromptCatalog | undefined;
+  /**
+   * Result of the health checks.
+   */
+  health?: Health | undefined;
+  /**
+   * Scheduled health checks of the server.
+   */
   healthCheck?: McpHealthCheckConfig | undefined;
 };
 
@@ -204,6 +276,62 @@ export function resourceCatalogFromJSON(
 }
 
 /** @internal */
+export const PromptCatalog$inboundSchema: z.ZodType<
+  PromptCatalog,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prompts: z.array(McpPrompt$inboundSchema).optional(),
+    status: McpDiscoveryStatus$inboundSchema.optional(),
+  })
+);
+
+export function promptCatalogFromJSON(
+  jsonString: string,
+): SafeParseResult<PromptCatalog, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PromptCatalog$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PromptCatalog' from JSON`,
+  );
+}
+
+/** @internal */
+export const Health$inboundSchema: z.ZodType<Health, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      status: McpHealthStatus$inboundSchema.optional(),
+      coverage: McpHealthCoverage$inboundSchema.optional(),
+      last_checked_at: z.string().optional(),
+      last_healthy_at: z.string().optional(),
+      latency_ms: z.number().int().optional(),
+      consecutive_failures: z.number().int().optional(),
+      error_message: z.string().optional(),
+      recent_checks: z.array(McpHealthCheckResult$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "last_checked_at": "lastCheckedAt",
+        "last_healthy_at": "lastHealthyAt",
+        "latency_ms": "latencyMs",
+        "consecutive_failures": "consecutiveFailures",
+        "error_message": "errorMessage",
+        "recent_checks": "recentChecks",
+      });
+    })
+  );
+
+export function healthFromJSON(
+  jsonString: string,
+): SafeParseResult<Health, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Health$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Health' from JSON`,
+  );
+}
+
+/** @internal */
 export const McpServer$inboundSchema: z.ZodType<
   McpServer,
   z.ZodTypeDef,
@@ -215,7 +343,7 @@ export const McpServer$inboundSchema: z.ZodType<
     display_name: z.string().optional(),
     description: z.string().optional(),
     connection: McpConnection$inboundSchema.optional(),
-    auth: McpAuthConfigOutput$inboundSchema.optional(),
+    auth: McpAuthConfig$inboundSchema.optional(),
     default_tool_exposure: McpToolExposure$inboundSchema.optional(),
     sync_state: McpSyncState$inboundSchema.optional(),
     tools: z.array(McpTool$inboundSchema).optional(),
@@ -229,8 +357,8 @@ export const McpServer$inboundSchema: z.ZodType<
     website_url: z.string().optional(),
     capabilities: z.lazy(() => Capabilities$inboundSchema).optional(),
     resource_catalog: z.lazy(() => ResourceCatalog$inboundSchema).optional(),
-    prompt_catalog: McpPromptCatalog$inboundSchema.optional(),
-    health: McpServerHealth$inboundSchema.optional(),
+    prompt_catalog: z.lazy(() => PromptCatalog$inboundSchema).optional(),
+    health: z.lazy(() => Health$inboundSchema).optional(),
     health_check: McpHealthCheckConfig$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {

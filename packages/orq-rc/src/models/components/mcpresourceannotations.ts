@@ -12,8 +12,17 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  * Upstream annotations shared by resource and resource template descriptors.
  */
 export type McpResourceAnnotations = {
+  /**
+   * Who the resource is for: `user`, `assistant` or both.
+   */
   audience?: Array<string> | undefined;
+  /**
+   * Time of the last change to the resource, in ISO 8601 format.
+   */
   lastModified?: string | undefined;
+  /**
+   * Importance of the resource, from 0 to 1. Omitted when the server sent none or 0.
+   */
   priority?: number | undefined;
 };
 

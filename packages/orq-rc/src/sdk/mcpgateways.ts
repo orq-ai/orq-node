@@ -35,7 +35,7 @@ export class McpGateways extends ClientSDK {
    * Create an MCP gateway
    *
    * @remarks
-   * Creates a client-facing MCP gateway that links one or more synced upstream servers and exposes a unified MCP endpoint.
+   * Creates an MCP gateway: one endpoint for the tools, prompts, resources and skills of its linked MCP servers.
    */
   async create(
     request: components.CreateMcpGatewayRequest,
@@ -52,7 +52,7 @@ export class McpGateways extends ClientSDK {
    * List exposed tools for a gateway
    *
    * @remarks
-   * Returns the namespaced tool view for a gateway.
+   * Returns the tools an MCP gateway exposes, with the name that MCP clients call. Policies are not applied to this list.
    */
   async listTools(
     request: operations.McpGatewayListToolsRequest,

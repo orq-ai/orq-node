@@ -9,13 +9,14 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type McpHealthCheckConfig = {
+  /**
+   * Whether the server is checked on a schedule. Defaults to false.
+   */
   enabled?: boolean | undefined;
   /**
-   * Defaults to 5m. Intervals below 5m require Enterprise.
+   * Time between checks, 5m by default. Intervals below 5m require Enterprise.
    */
   interval?: string | undefined;
-  minInterval?: string | undefined;
-  defaultInterval?: string | undefined;
   /**
    * Workspace notifiers told when the server becomes unhealthy or recovers.
    */
@@ -35,20 +36,49 @@ export const McpHealthCheckConfig$inboundSchema: z.ZodType<
   z.object({
     enabled: z.boolean().optional(),
     interval: z.string().optional(),
-    min_interval: z.string().optional(),
-    default_interval: z.string().optional(),
     notifier_ids: z.array(z.string()).optional(),
     recovery_period: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
-      "min_interval": "minInterval",
-      "default_interval": "defaultInterval",
       "notifier_ids": "notifierIds",
       "recovery_period": "recoveryPeriod",
     });
   })
 );
+/** @internal */
+export type McpHealthCheckConfig$Outbound = {
+  enabled?: boolean | undefined;
+  interval?: string | undefined;
+  notifier_ids?: Array<string> | undefined;
+  recovery_period?: string | undefined;
+};
 
+/** @internal */
+export const McpHealthCheckConfig$outboundSchema: z.ZodType<
+  McpHealthCheckConfig$Outbound,
+  z.ZodTypeDef,
+  McpHealthCheckConfig
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    enabled: z.boolean().optional(),
+    interval: z.string().optional(),
+    notifierIds: z.array(z.string()).optional(),
+    recoveryPeriod: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      notifierIds: "notifier_ids",
+      recoveryPeriod: "recovery_period",
+    });
+  })
+);
+
+export function mcpHealthCheckConfigToJSON(
+  mcpHealthCheckConfig: McpHealthCheckConfig,
+): string {
+  return JSON.stringify(
+    McpHealthCheckConfig$outboundSchema.parse(mcpHealthCheckConfig),
+  );
+}
 export function mcpHealthCheckConfigFromJSON(
   jsonString: string,
 ): SafeParseResult<McpHealthCheckConfig, SDKValidationError> {

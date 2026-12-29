@@ -56,14 +56,6 @@ import {
 
 export type UpdateMcpGatewayRequest = {
   /**
-   * Rejected with INVALID_ARGUMENT: the key backs the gateway's public MCP URL
-   *
-   * @remarks
-   *  and is immutable after creation. Retained so callers get an error rather
-   *  than a silently ignored field.
-   */
-  key?: string | undefined;
-  /**
    * Human readable name shown in the workspace.
    */
   displayName?: string | undefined;
@@ -90,10 +82,7 @@ export type UpdateMcpGatewayRequest = {
    */
   clearServerLinks?: boolean | undefined;
   /**
-   * Plugins run on every tool call this gateway serves. An omitted field leaves
-   *
-   * @remarks
-   *  the list unchanged; an explicit empty array removes every plugin.
+   * Plugins run on every tool call this gateway serves. An omitted field leaves the list unchanged, and an explicit empty array removes every plugin.
    */
   plugins?: Array<McpGatewayPlugin> | undefined;
   /**
@@ -109,7 +98,7 @@ export type UpdateMcpGatewayRequest = {
    */
   icons?: Array<McpIcon> | undefined;
   /**
-   * Set true with an empty icons list to restore default ORQ branding.
+   * Set true with an empty `icons` list to restore the default orq.ai icons.
    */
   replaceIcons?: boolean | undefined;
   /**
@@ -117,11 +106,7 @@ export type UpdateMcpGatewayRequest = {
    */
   websiteUrl?: string | undefined;
   /**
-   * Guardrails run on the arguments and result of every tool call this gateway
-   *
-   * @remarks
-   *  serves. An omitted field leaves the list unchanged; an explicit empty array
-   *  removes every guardrail.
+   * Guardrails run on the arguments and result of every tool call this gateway serves. An omitted field leaves the list unchanged, and an explicit empty array removes every guardrail.
    */
   guardrails?: Array<GuardrailRuleGuardrail> | undefined;
   /**
@@ -129,26 +114,17 @@ export type UpdateMcpGatewayRequest = {
    */
   expectedUpdated?: string | undefined;
   /**
-   * Replaces the served agents and deployments. An empty array is treated as no change; use `clear_workspace_tools` to remove them all.
+   * Replaces the served agents and deployments. An omitted field leaves the list unchanged, and an explicit empty array removes them all.
    */
   workspaceTools?: Array<McpWorkspaceToolInput> | undefined;
   /**
-   * Set true to stop serving every agent and deployment; cannot be combined with `workspace_tools`.
-   */
-  clearWorkspaceTools?: boolean | undefined;
-  /**
-   * Replaces every tool override. An empty array is treated as no change; use `clear_tool_overrides` to remove them all. Unlinking a server removes the overrides of its tools.
+   * Replaces every tool override. An omitted field leaves the list unchanged, and an explicit empty array removes them all. Unlinking a server removes the overrides of its tools.
    */
   toolOverrides?: Array<McpToolOverride> | undefined;
-  /**
-   * Set true to restore the upstream values of every tool; cannot be combined with `tool_overrides`.
-   */
-  clearToolOverrides?: boolean | undefined;
 };
 
 /** @internal */
 export type UpdateMcpGatewayRequest$Outbound = {
-  key?: string | undefined;
   display_name?: string | undefined;
   description?: string | undefined;
   server_links?: Array<McpGatewayServerLink$Outbound> | undefined;
@@ -166,9 +142,7 @@ export type UpdateMcpGatewayRequest$Outbound = {
   guardrails?: Array<GuardrailRuleGuardrail$Outbound> | undefined;
   expected_updated?: string | undefined;
   workspace_tools?: Array<McpWorkspaceToolInput$Outbound> | undefined;
-  clear_workspace_tools?: boolean | undefined;
   tool_overrides?: Array<McpToolOverride$Outbound> | undefined;
-  clear_tool_overrides?: boolean | undefined;
 };
 
 /** @internal */
@@ -178,7 +152,6 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
   UpdateMcpGatewayRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    key: z.string().optional(),
     displayName: z.string().optional(),
     description: z.string().optional(),
     serverLinks: z.array(McpGatewayServerLink$outboundSchema).optional(),
@@ -196,9 +169,7 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
     guardrails: z.array(GuardrailRuleGuardrail$outboundSchema).optional(),
     expectedUpdated: z.string().optional(),
     workspaceTools: z.array(McpWorkspaceToolInput$outboundSchema).optional(),
-    clearWorkspaceTools: z.boolean().optional(),
     toolOverrides: z.array(McpToolOverride$outboundSchema).optional(),
-    clearToolOverrides: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
@@ -212,9 +183,7 @@ export const UpdateMcpGatewayRequest$outboundSchema: z.ZodType<
       websiteUrl: "website_url",
       expectedUpdated: "expected_updated",
       workspaceTools: "workspace_tools",
-      clearWorkspaceTools: "clear_workspace_tools",
       toolOverrides: "tool_overrides",
-      clearToolOverrides: "clear_tool_overrides",
     });
   })
 );

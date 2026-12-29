@@ -107,7 +107,7 @@ run();
 
 ## create
 
-Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects.
+Creates an experiment and its first run, a draft named Run 1. When dataset_id is set, the run gets one row per datapoint, up to 1000. project_id defaults to the caller's project and is required for API keys that span several projects. Returns 409 when another experiment in the workspace has the same display_name.
 
 ### Example Usage
 
@@ -329,7 +329,7 @@ run();
 
 ## update
 
-Updates experiment metadata. Omitted optional fields keep their current values.
+Updates experiment metadata. Omitted optional fields keep their current values. Returns 409 when another experiment in the workspace already has the new display_name.
 
 ### Example Usage
 

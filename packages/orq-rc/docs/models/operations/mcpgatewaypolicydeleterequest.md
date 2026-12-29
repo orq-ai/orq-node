@@ -13,7 +13,7 @@ let value: McpGatewayPolicyDeleteRequest = {
 
 ## Fields
 
-| Field                                 | Type                                  | Required                              | Description                           |
-| ------------------------------------- | ------------------------------------- | ------------------------------------- | ------------------------------------- |
-| `gatewayId`                           | *string*                              | :heavy_check_mark:                    | Unique identifier of the MCP gateway. |
-| `id`                                  | *string*                              | :heavy_check_mark:                    | Unique identifier of the policy.      |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `gatewayId`                                  | *string*                                     | :heavy_check_mark:                           | Unique identifier or key of the MCP gateway. |
+| `id`                                         | *string*                                     | :heavy_check_mark:                           | Unique identifier of the policy.             |

@@ -9,7 +9,6 @@ import { ClosedEnum } from "../../types/enums.js";
 export const SyncStatus = {
   SyncStatusSynced: "SYNC_STATUS_SYNCED",
   SyncStatusFailed: "SYNC_STATUS_FAILED",
-  SyncStatusPending: "SYNC_STATUS_PENDING",
 } as const;
 export type SyncStatus = ClosedEnum<typeof SyncStatus>;
 

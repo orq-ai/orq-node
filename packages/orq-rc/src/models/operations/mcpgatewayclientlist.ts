@@ -16,11 +16,11 @@ export type McpGatewayClientListRequest = {
    */
   limit?: number | undefined;
   /**
-   * Cursor for the page after the given client ID.
+   * Cursor for the page after the given client ID. Mutually exclusive with `ending_before`.
    */
   startingAfter?: string | undefined;
   /**
-   * Cursor for the page before the given client ID.
+   * Cursor for the page before the given client ID. Mutually exclusive with `starting_after`.
    */
   endingBefore?: string | undefined;
   /**

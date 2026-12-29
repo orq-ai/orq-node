@@ -12,7 +12,7 @@ let value: ListDeploymentVersionsData = {
   promptConfig: {
     model: "PT Cruiser",
     modelDbId: "<id>",
-    modelType: "image",
+    modelType: "video",
     modelParameters: {},
     provider: "openai",
     messages: [

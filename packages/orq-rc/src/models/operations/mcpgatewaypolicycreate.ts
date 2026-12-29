@@ -9,7 +9,7 @@ import * as components from "../components/index.js";
 
 export type McpGatewayPolicyCreateRequest = {
   /**
-   * Unique identifier of the MCP gateway.
+   * Unique identifier or key of the MCP gateway.
    */
   gatewayId: string;
   createMcpGatewayPolicyRequest: components.CreateMcpGatewayPolicyRequest;

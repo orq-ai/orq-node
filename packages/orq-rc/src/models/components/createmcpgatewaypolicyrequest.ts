@@ -10,46 +10,21 @@ import {
   McpGatewayPolicyAction$outboundSchema,
 } from "./mcpgatewaypolicyaction.js";
 
-/**
- * Policy builder state that produced `condition`.
- */
-export type CreateMcpGatewayPolicyRequestConditionConfig = {};
-
 export type CreateMcpGatewayPolicyRequest = {
+  /**
+   * Name of the policy.
+   */
   displayName: string;
+  /**
+   * Note about what the policy is for.
+   */
   description?: string | undefined;
   action: McpGatewayPolicyAction;
   /**
    * CEL expression that decides when the policy matches. It must compile and return a boolean.
    */
   condition: string;
-  /**
-   * Policy builder state that produced `condition`.
-   */
-  conditionConfig?: CreateMcpGatewayPolicyRequestConditionConfig | undefined;
 };
-
-/** @internal */
-export type CreateMcpGatewayPolicyRequestConditionConfig$Outbound = {};
-
-/** @internal */
-export const CreateMcpGatewayPolicyRequestConditionConfig$outboundSchema:
-  z.ZodType<
-    CreateMcpGatewayPolicyRequestConditionConfig$Outbound,
-    z.ZodTypeDef,
-    CreateMcpGatewayPolicyRequestConditionConfig
-  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function createMcpGatewayPolicyRequestConditionConfigToJSON(
-  createMcpGatewayPolicyRequestConditionConfig:
-    CreateMcpGatewayPolicyRequestConditionConfig,
-): string {
-  return JSON.stringify(
-    CreateMcpGatewayPolicyRequestConditionConfig$outboundSchema.parse(
-      createMcpGatewayPolicyRequestConditionConfig,
-    ),
-  );
-}
 
 /** @internal */
 export type CreateMcpGatewayPolicyRequest$Outbound = {
@@ -57,9 +32,6 @@ export type CreateMcpGatewayPolicyRequest$Outbound = {
   description?: string | undefined;
   action: string;
   condition: string;
-  condition_config?:
-    | CreateMcpGatewayPolicyRequestConditionConfig$Outbound
-    | undefined;
 };
 
 /** @internal */
@@ -73,13 +45,9 @@ export const CreateMcpGatewayPolicyRequest$outboundSchema: z.ZodType<
     description: z.string().optional(),
     action: McpGatewayPolicyAction$outboundSchema,
     condition: z.string(),
-    conditionConfig: z.lazy(() =>
-      CreateMcpGatewayPolicyRequestConditionConfig$outboundSchema
-    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       displayName: "display_name",
-      conditionConfig: "condition_config",
     });
   })
 );

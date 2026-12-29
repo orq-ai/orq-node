@@ -8,7 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type McpGatewayPolicyListRequest = {
   /**
-   * Unique identifier of the MCP gateway.
+   * Unique identifier or key of the MCP gateway.
    */
   gatewayId: string;
 };

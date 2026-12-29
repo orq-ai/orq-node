@@ -82,10 +82,10 @@ const value: operations.OrqAiTool = {
 };
 ```
 
-### `operations.MCPTool`
+### `operations.ToolsMCPTool`
 
 ```typescript
-const value: operations.MCPTool = {
+const value: operations.ToolsMCPTool = {
   type: "mcp",
 };
 ```

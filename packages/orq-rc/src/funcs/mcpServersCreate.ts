@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create an MCP server
  *
  * @remarks
- * Creates a new upstream MCP server connection in the workspace.
+ * Adds an MCP server to the workspace without connecting to it. Its tools are available after the first sync, or immediately for an OPENAPI server.
  */
 export function mcpServersCreate(
   client: OrqCore,
@@ -159,7 +159,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.CreateMcpServerResponse$inboundSchema),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.jsonErr([400, 401, 403, 409], errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

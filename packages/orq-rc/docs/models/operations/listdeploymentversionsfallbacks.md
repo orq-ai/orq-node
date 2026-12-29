@@ -8,7 +8,7 @@ import { ListDeploymentVersionsFallbacks } from "@orq-ai/node/models/operations"
 let value: ListDeploymentVersionsFallbacks = {
   model: "Wrangler",
   modelDbId: "<id>",
-  modelType: "embedding",
+  modelType: "image",
   modelParameters: {},
   provider: "aws",
 };

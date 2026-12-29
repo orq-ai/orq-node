@@ -57,7 +57,7 @@ export type McpGateway = {
    */
   description?: string | undefined;
   /**
-   * Upstream servers this gateway aggregates.
+   * MCP servers linked to this gateway.
    */
   serverLinks?: Array<McpGatewayServerLink> | undefined;
   toolNaming?: McpToolNaming | undefined;
@@ -78,7 +78,7 @@ export type McpGateway = {
    */
   updated?: string | undefined;
   /**
-   * Number of tools currently exposed across all enabled links.
+   * Number of tools exposed across all enabled links, capped at `runtime_limits.max_tools_per_gateway`.
    */
   exposedToolsCount?: number | undefined;
   mode?: McpGatewayMode | undefined;
@@ -107,7 +107,7 @@ export type McpGateway = {
    */
   guardrails?: Array<GuardrailRuleGuardrail> | undefined;
   /**
-   * Account that created the gateway.
+   * ID of the user or Management Key that created the gateway.
    */
   createdById?: string | undefined;
   /**
