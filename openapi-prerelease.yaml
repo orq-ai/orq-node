@@ -2594,7 +2594,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01mb3amwt0nwnb9h38wzpx6q2d"
+              default: "reasoning_01mb3yj6abg3bqm3qecnbfnqf4"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -14401,8 +14401,11 @@ components:
         provider:
           type: "string"
         refId:
-          description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+          description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
           type: "string"
+        refIdVerified:
+          description: "The workspace-qualified reference was verified against the model registration."
+          type: "boolean"
         sharing:
           $ref: "#/components/schemas/ModelSharingConfig"
         updated:
@@ -21266,6 +21269,9 @@ components:
         redact_tool_calls:
           type: "boolean"
           description: "pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false."
+        coding_auto_detect:
+          type: "boolean"
+          description: "Signals only. When true or unset, coding checks run only for requests from a recognized coding assistant. When false, enabled coding checks run on every request."
     RoutingRuleCacheConfig:
       required:
         - "ttl"
@@ -21380,7 +21386,7 @@ components:
           format: "int32"
         image_id:
           type: "string"
-          description: "Project image chosen at creation. Create a new sandbox to change the image."
+          description: "Current project-approved image. Stops and resumes preserve this selection."
         durable_workspace:
           type: "boolean"
           description: "Uses private storage for /workspace independent of compute checkpoints. Recovery requires the original volume."
@@ -21432,7 +21438,6 @@ components:
           type: "boolean"
     UpdateSandboxRequest:
       required:
-        - "idle_timeout_seconds"
         - "revision"
       type: "object"
       properties:
@@ -21444,6 +21449,9 @@ components:
         revision:
           type: "string"
           description: "Use the revision from the latest sandbox response."
+        image_id:
+          type: "string"
+          description: "Approved image with the same durable workspace class and disk size. Switching images discards changes outside /workspace."
     ListSandboxCommandsResponse:
       required:
         - "data"
@@ -21472,16 +21480,19 @@ components:
             type: "string"
           description: "Program and arguments, up to 8 KiB per argument and 32 KiB total. No implicit shell."
         timeout_seconds:
-          maximum: 600
+          maximum: 3600
           minimum: 1
           type: "integer"
-          description: "Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands."
+          description: "Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds."
           format: "int32"
         detached:
           type: "boolean"
         suspend_after:
           type: "boolean"
-          description: "Start suspension as soon as the command finishes."
+          description: "Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running."
+        stdin:
+          type: "boolean"
+          description: "Keep standard input open. Requires detached execution and an image with interactive_commands."
     SandboxCommand:
       required:
         - "id"
@@ -21531,6 +21542,32 @@ components:
           type: "string"
         peak_memory_bytes:
           type: "string"
+    WriteSandboxCommandInputRequest:
+      required:
+        - "sequence"
+      type: "object"
+      properties:
+        sequence:
+          maximum: 2147483646
+          type: "integer"
+          description: "Start at zero and use next_sequence after each accepted write."
+          format: "int32"
+        data:
+          type: "string"
+          description: "Base64 input, up to 16 KiB decoded. Required unless eof is true."
+          format: "byte"
+        eof:
+          type: "boolean"
+          description: "Close stdin after the final bytes."
+    WriteSandboxCommandInputResponse:
+      required:
+        - "next_sequence"
+      type: "object"
+      properties:
+        next_sequence:
+          type: "integer"
+          description: "Sequence for the next write. The sandbox queued the bytes. Read the script's output to confirm it processed them."
+          format: "int32"
     ReadSandboxFileResponse:
       required:
         - "data"
@@ -21630,13 +21667,21 @@ components:
           type: "string"
         cpu_millicores:
           type: "string"
-          description: "CPU limit while active. Multiply by reserved_milliseconds and divide by 1000000 to obtain reserved vCPU seconds."
+          description: "CPU limit of the current image."
         memory_bytes:
           type: "string"
-          description: "Memory limit while active."
+          description: "Memory limit of the current image."
         workspace_limit_bytes:
           type: "string"
           description: "Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised."
+        reserved_vcpu_seconds:
+          type: "number"
+          description: "Total reserved vCPU-seconds, using the CPU limit of each reservation."
+          format: "double"
+        reserved_memory_gib_seconds:
+          type: "number"
+          description: "Total reserved GiB-seconds, using the memory limit of each reservation."
+          format: "double"
     SandboxInventorySummary:
       required:
         - "bucket_hours"
@@ -21690,6 +21735,13 @@ components:
         workspace_limit_bytes:
           type: "string"
           description: "Hard /workspace limit shared by uploads and scripts, in bytes. Zero means this image advertises no hard limit."
+        max_concurrent_commands:
+          type: "integer"
+          description: "Maximum commands running at once in one sandbox. Defaults to one on older deployments."
+          format: "int32"
+        interactive_commands:
+          type: "boolean"
+          description: "Supports live output and writes to stdin."
     SandboxInventoryBucket:
       required:
         - "start"
@@ -42226,7 +42278,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MB3AMWS81F8EZZ0C88BAAHVY"
+                                default: "01MB3YJ69JKKEPW68H91D645HF"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -51770,7 +51822,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MB3AMWV3X2TEBW1ZXBYB4HEM"
+                                          default: "01MB3YJ6BEWR1HSWDFSCYW6TB0"
                                         name:
                                           type: "string"
                                         description:
@@ -53423,7 +53475,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MB3AMWVD3GCXR3Z7265TN96N"
+                                          default: "01MB3YJ6BSK7CCX3VMYP2FW01K"
                                         name:
                                           type: "string"
                                         description:
@@ -80701,8 +80753,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -80933,8 +80988,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -81210,8 +81268,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -81572,8 +81633,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -81792,8 +81856,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -82006,8 +82073,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -82218,8 +82288,11 @@ paths:
                   provider:
                     type: "string"
                   refId:
-                    description: "Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model."
+                    description: "Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found."
                     type: "string"
+                  refIdVerified:
+                    description: "The workspace-qualified reference was verified against the model registration."
+                    type: "boolean"
                   sharing:
                     $ref: "#/components/schemas/ModelSharingConfig"
                   updated:
@@ -88896,7 +88969,7 @@ paths:
       tags:
         - "Sandboxes"
       summary: "Delete sandbox"
-      description: "Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first."
+      description: "Delete the sandbox, its workspace and its checkpoints. Wait for all commands to finish or cancel them first."
       operationId: "DeleteSandbox"
       parameters:
         - name: "sandbox_id"
@@ -88925,7 +88998,7 @@ paths:
       tags:
         - "Sandboxes"
       summary: "Update sandbox"
-      description: "Change the idle timeout using the current sandbox revision."
+      description: "Send the current revision and at least one of idle_timeout_seconds or image_id. To change images, stop the sandbox first. Both images must support interactive commands and the same durable workspace. Changing images preserves /workspace and replaces the rest of the filesystem. Requires sandbox.update and, for image changes, sandbox.execute."
       operationId: "UpdateSandbox"
       parameters:
         - name: "sandbox_id"
@@ -88954,6 +89027,10 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "sandboxes"
       x-speakeasy-name-override: "update"
+      x-code-samples:
+        - lang: "curl"
+          label: "Switch a stopped sandbox to a compatible approved image"
+          source: "curl --request PATCH \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --json \"{\\\"revision\\\":\\\"$REVISION\\\",\\\"image_id\\\":\\\"$IMAGE_ID\\\"}\"\n"
       security:
         - ApiKey: []
   /v3/sandboxes/{sandbox_id}/commands:
@@ -88999,7 +89076,7 @@ paths:
       tags:
         - "Sandboxes"
       summary: "Run a command"
-      description: "Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key."
+      description: "Run one program in the shared workspace. A detached command continues after the request returns. At the image's max_concurrent_commands limit, additional commands receive a busy error. Retry with the same API key, idempotency key and settings to retrieve an accepted command for up to 24 hours while the sandbox exists."
       operationId: "RunSandboxCommand"
       parameters:
         - name: "sandbox_id"
@@ -89035,6 +89112,9 @@ paths:
         - lang: "curl"
           label: "Run an uploaded script in the background"
           source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --json '{\n    \"idempotency_key\": \"report-318-step-2\",\n    \"argv\": [\"python3\", \"report.py\"],\n    \"timeout_seconds\": 600,\n    \"detached\": true\n  }'\n"
+        - lang: "curl"
+          label: "Run an interactive command on a compatible image"
+          source: "curl --request POST \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --json '{\n    \"idempotency_key\": \"report-318-step-3\",\n    \"argv\": [\"python3\", \"-u\", \"-c\", \"print(input())\"],\n    \"timeout_seconds\": 1800,\n    \"detached\": true,\n    \"stdin\": true\n  }'\n"
       security:
         - ApiKey: []
   /v3/sandboxes/{sandbox_id}/commands/{command_id}:
@@ -89042,7 +89122,7 @@ paths:
       tags:
         - "Sandboxes"
       summary: "Get command status and output"
-      description: "Read the status and bounded final output of a command for 24 hours."
+      description: "Read status and bounded final output for 24 hours. On interactive images, request text/event-stream for live output. Each connection lasts up to 10 minutes. Reconnect with Last-Event-ID until the done event."
       operationId: "GetSandboxCommand"
       parameters:
         - name: "sandbox_id"
@@ -89055,6 +89135,13 @@ paths:
           required: true
           schema:
             type: "string"
+        - name: "Last-Event-ID"
+          in: "header"
+          description: "Last event received when reconnecting with Accept: text/event-stream."
+          schema:
+            type: "integer"
+            format: "int64"
+            minimum: 0
       responses:
         "200":
           description: "OK"
@@ -89062,6 +89149,11 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SandboxCommand"
+            text/event-stream:
+              schema:
+                type: "string"
+                description: "Live stdout and stderr events carry base64 data and an increasing ID. A gap reports skipped events. A done event carries the final command. Reconnect after disconnection with Last-Event-ID."
+              x-speakeasy-sse-sentinel: "[DONE]"
         "401":
           description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
           content:
@@ -89074,6 +89166,9 @@ paths:
         - lang: "curl"
           label: "Fetch the result of a detached command"
           source: "curl \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
+        - lang: "curl"
+          label: "Follow output as the command runs"
+          source: "curl --no-buffer \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --header 'Accept: text/event-stream'\n"
       security:
         - ApiKey: []
     delete:
@@ -89108,6 +89203,51 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
       x-speakeasy-group: "sandboxes"
       x-speakeasy-name-override: "cancelCommand"
+      security:
+        - ApiKey: []
+  /v3/sandboxes/{sandbox_id}/commands/{command_id}/stdin:
+    put:
+      tags:
+        - "Sandboxes"
+      summary: "Write command input"
+      description: "Queue up to 16 KiB for a running command started with stdin enabled. Start at sequence zero. Retry the last write with identical data and sequence while the command is running."
+      operationId: "WriteSandboxCommandInput"
+      parameters:
+        - name: "sandbox_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+        - name: "command_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WriteSandboxCommandInputRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WriteSandboxCommandInputResponse"
+        "401":
+          description: "Authentication required. See https://docs.orq.ai/reference/errors for the error codes."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-speakeasy-group: "sandboxes"
+      x-speakeasy-name-override: "writeCommandInput"
+      x-code-samples:
+        - lang: "curl"
+          label: "Send a line and close standard input"
+          source: "curl --request PUT \"$ORQ_BASE_URL/v3/sandboxes/$SANDBOX_ID/commands/$COMMAND_ID/stdin\" \\\n  --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n  --json '{\"sequence\":0,\"data\":\"aGVsbG8K\",\"eof\":true}'\n"
       security:
         - ApiKey: []
   /v3/sandboxes/{sandbox_id}/files:
