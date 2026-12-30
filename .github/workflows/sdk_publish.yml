@@ -41,16 +41,16 @@ jobs:
             # Manual trigger - use input
             case "${{ inputs.target }}" in
               stable)
-                echo "stable=true" >> $GITHUB_OUTPUT
-                echo "prerelease=false" >> $GITHUB_OUTPUT
+                echo "stable=true" >> "$GITHUB_OUTPUT"
+                echo "prerelease=false" >> "$GITHUB_OUTPUT"
                 ;;
               prerelease)
-                echo "stable=false" >> $GITHUB_OUTPUT
-                echo "prerelease=true" >> $GITHUB_OUTPUT
+                echo "stable=false" >> "$GITHUB_OUTPUT"
+                echo "prerelease=true" >> "$GITHUB_OUTPUT"
                 ;;
               both)
-                echo "stable=true" >> $GITHUB_OUTPUT
-                echo "prerelease=true" >> $GITHUB_OUTPUT
+                echo "stable=true" >> "$GITHUB_OUTPUT"
+                echo "prerelease=true" >> "$GITHUB_OUTPUT"
                 ;;
             esac
           else
@@ -58,15 +58,15 @@ jobs:
             CHANGED=$(git diff --name-only HEAD~1 HEAD)
 
             if echo "$CHANGED" | grep -q "^\.speakeasy/gen\.yaml$"; then
-              echo "stable=true" >> $GITHUB_OUTPUT
+              echo "stable=true" >> "$GITHUB_OUTPUT"
             else
-              echo "stable=false" >> $GITHUB_OUTPUT
+              echo "stable=false" >> "$GITHUB_OUTPUT"
             fi
 
             if echo "$CHANGED" | grep -q "^packages/orq-rc/\.speakeasy/gen\.yaml$"; then
-              echo "prerelease=true" >> $GITHUB_OUTPUT
+              echo "prerelease=true" >> "$GITHUB_OUTPUT"
             else
-              echo "prerelease=false" >> $GITHUB_OUTPUT
+              echo "prerelease=false" >> "$GITHUB_OUTPUT"
             fi
           fi
 
@@ -89,3 +89,22 @@ jobs:
     with:
       target: orq-ai-prerelease-node
       force: ${{ inputs.force || 'false' }}
+
+  bartolo-rc:
+    name: Generate Bartolo RC
+    needs: detect-changes
+    if: needs.detect-changes.outputs.prerelease == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/bartolo-rc.yml
+    with:
+      phase: generate
+
+  compare-rc:
+    name: Check RC parity
+    needs: [publish-prerelease, bartolo-rc]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/bartolo-rc.yml
+    with:
+      phase: compare

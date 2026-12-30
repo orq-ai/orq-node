@@ -1,0 +1,113 @@
+name: Bartolo RC parity
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/bartolo-rc.yml
+      - .github/workflows/sdk_publish.yml
+      - scripts/bartolo-rc/**
+      - openapi-prerelease.yaml
+      - packages/orq-rc/**
+      - src/langchain/**
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      phase:
+        description: Generate in parallel with Speakeasy or compare after publication
+        type: string
+        required: true
+
+# No publisher credentials. PRs and manual replays run both steps in one job.
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sdk
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: orq-ai/bartolo
+          ref: e2171b91979524ab2e1799f5fcceea4434917666
+          path: bartolo
+          persist-credentials: false
+      - name: Select a contract older than the RC under test
+        id: baseline
+        if: inputs.phase != 'compare'
+        run: |
+          # Replay RC 68 from RC 67. Use the reviewed RC 68 for the next release.
+          if grep -Fqx '  version: 4.20.0-rc.68' sdk/packages/orq-rc/.speakeasy/gen.yaml; then
+            echo "ref=d8606c964a9d88ef16d02d697bf3b5e9f5ab39de" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=3dd1c408e954ba45c2c8270753f0714163d60a36" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: inputs.phase != 'compare'
+        with:
+          ref: ${{ steps.baseline.outputs.ref }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: bartolo/go.mod
+          cache-dependency-path: bartolo/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Generate and package the Bartolo candidate
+        if: inputs.phase != 'compare'
+        run: bash sdk/scripts/bartolo-rc/run.sh generate bartolo candidate baseline
+      - uses: actions/upload-artifact@v7
+        if: inputs.phase != 'compare'
+        with:
+          name: bartolo-node-rc
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: true
+
+      # Replays exercise the same artifact handoff as prerelease runs.
+      - uses: actions/download-artifact@v8
+        if: inputs.phase != 'generate'
+        with:
+          name: bartolo-node-rc
+          path: restored
+      - name: Compare installed packages against the exact npm RC
+        id: compare
+        if: inputs.phase != 'generate'
+        shell: bash
+        run: |
+          set -o pipefail
+          bash sdk/scripts/bartolo-rc/run.sh compare bartolo restored 2>&1 | tee parity.log
+      - name: Summarize the comparison
+        if: always() && (steps.compare.outcome == 'success' || steps.compare.outcome == 'failure')
+        run: |
+          {
+            echo "### Bartolo vs npm · ${{ steps.compare.outcome }}"
+            jq -r '"RC " + .node + " · naming baseline " + .baseline.node + " · OpenAPI SHA-256 " + .schema_sha256' restored/candidate.json
+            echo
+            echo 'Review schema.diff in the candidate artifact before changing generators.'
+            if [[ -f parity.log ]]; then
+              echo
+              echo '```'
+              grep -E '^(Node · |TypeScript · |Python · |Python OK · |Pyright · |[0-9]+ passed|LangChain callbacks)' parity.log || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('parity.log') != ''
+        with:
+          name: bartolo-node-parity
+          path: parity.log
+          retention-days: 14
+          overwrite: true
