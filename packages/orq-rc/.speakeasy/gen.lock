@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: e953f19a-4543-490e-bba2-d73a1538b74b
 management:
-  docChecksum: 9e5f291dff812802a85795c9960cc160
+  docChecksum: b8dc0309643d9c11157092787e03ba9d
   docVersion: "2.0"
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 4.20.0-rc.89
-  configChecksum: 0c449c1bb232ecd2605032242abd86a7
+  releaseVersion: 4.20.0-rc.90
+  configChecksum: 5851d76bf93d24b30ec175b1730fa0fa
   repoURL: https://github.com/orq-ai/orq-node.git
   repoSubDirectory: packages/orq-rc
   installationURL: https://github.com/orq-ai/orq-node
   published: true
 persistentEdits:
-  generation_id: bb9834a7-e12c-4fe2-a06a-9e9994b7877a
-  pristine_commit_hash: 972330b94b63e98a20357ff7d48344b92386ab1c
-  pristine_tree_hash: 5dd8981ae6f758a02879eaa597720859aeef45c1
+  generation_id: 35c12cca-cf6b-497a-842d-56f66829eb97
+  pristine_commit_hash: 1e5666d00629150f4170540c7b947c26e618c69c
+  pristine_tree_hash: cf2bd476e9c55051a8a1beba2a823a5db624c0cb
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -21990,12 +21990,12 @@ trackedFiles:
     pristine_git_object: 4cf0d2ceb6acaa225a9f3afe05e2913f263c3462
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:114bc42d2881140539f93e541741ab7aca5da67b
-    pristine_git_object: 2fad28095d816858808b663ceb411338995e6a9d
+    last_write_checksum: sha1:428fc54c456650988c06b544b1c10703fd1b2562
+    pristine_git_object: 0e40ad735c5e1071fb17e5ce96bce3116901c682
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:df0db901d2a172e101ffc093576c5b13026ee12d
-    pristine_git_object: d6c79c5d8b658926ca76487a79b63963862a3050
+    last_write_checksum: sha1:d9609c3bc1b7cfab8ea0cb2fe4b629f8103eefc9
+    pristine_git_object: a18610a6c3890d1eff0e6e8cfef84c4a1494af7b
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:06cbcf678f38adf43f7fa3f7c1cfbb7a536903c9
@@ -23858,8 +23858,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:c54d6b646a10107b9e9a68a91b54fee575fecfbc
-    pristine_git_object: f2c2baffde5b8d247c3170713ac8d6b5f803f930
+    last_write_checksum: sha1:d6036c3ba800c4e01c6484e535a88e11858b7eaf
+    pristine_git_object: df0e0d8a6eeca24648cabf1d0cf498af63fc0d93
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -26910,8 +26910,8 @@ trackedFiles:
     pristine_git_object: dd752f8574d1879dbc3cce7c3f18caec75c142a4
   src/models/components/reasoningpart.ts:
     id: 60c791422ccb
-    last_write_checksum: sha1:dc689a0006ca22cb5759df636b87e7e29d14324b
-    pristine_git_object: e19a0acbc815252834be18c4fdec484992f6bc16
+    last_write_checksum: sha1:7b8ab0388b9856795a71c1f79b04cc0d4481e1c3
+    pristine_git_object: 9eaf92a6a1b638f75ca196d35513bf95c5a9b48e
   src/models/components/reasoningpartschema.ts:
     id: 51d31d0f4f79
     last_write_checksum: sha1:1d5c04ca0656f3cf299efbb124aa48a90a3bf8d2
@@ -29294,8 +29294,8 @@ trackedFiles:
     pristine_git_object: 887c8c2e3e0b2d80c09534f3fcd1cd6bf6a36132
   src/models/operations/listdeploymentversions.ts:
     id: 2bfb276c96ea
-    last_write_checksum: sha1:f7e8be594a36a61e33f7e98df08067152906de98
-    pristine_git_object: 9a3d6bd7cace4375122358bf361e35d3942c9b65
+    last_write_checksum: sha1:da6891c9d5894ccc822a53310ecea6ae19d8d3a2
+    pristine_git_object: 80debace096c82d24cdef76467b455efdca0522d
   src/models/operations/listevalversions.ts:
     id: 3fa6392bb676
     last_write_checksum: sha1:c96959f1eec482a9f9662c8c81e2c5d60221f0a9
@@ -29702,8 +29702,8 @@ trackedFiles:
     pristine_git_object: 7beb325a6f28a1b967b440b60d2fb895fd693027
   src/models/operations/runagent.ts:
     id: 58a38d9df148
-    last_write_checksum: sha1:0958f967f072f1893888843092a8f60ae9ae06ff
-    pristine_git_object: 7d3da4867fa809b9cc5f7b3d3c746af3ab0b2022
+    last_write_checksum: sha1:7ed83a403db55060530418d65951ff68e5f83269
+    pristine_git_object: 09929b59389b71697ccace4e6b9d4131a5f87ad0
   src/models/operations/runagentdeployment.ts:
     id: 747c664eab81
     last_write_checksum: sha1:9afd9e1f4b7b5072071fc47ca70cd8af16af4b7c
@@ -29802,8 +29802,8 @@ trackedFiles:
     pristine_git_object: b4972fac11cff2729a6bc2a948d97e1a1116b778
   src/models/operations/streamrunagent.ts:
     id: 575f8e1a1e6e
-    last_write_checksum: sha1:f6ecc0d0845133bdbe26718c84437aee55f1057c
-    pristine_git_object: 29d012f9eb190110d286cf4969b6d9d22653528e
+    last_write_checksum: sha1:ba81a27e6b61b7e75bf52a42972db40b569881f6
+    pristine_git_object: 9b95ef4b3a0c6f8211239eb81d648202bc76bc5a
   src/models/operations/telemetrydestinationsdeletedestination.ts:
     id: b8d6a6f74d8a
     last_write_checksum: sha1:ef9d39bd19bdfd64df2592fe95f40e2b4f2b6980
@@ -37679,7 +37679,6 @@ examples:
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `orq.mcpGateways.list()`: \n  *  `request.allAccessibleProjects` **Removed** (Breaking ⚠️)\n  *  `response.data[].serverLinks[].toolExposure.excludedToolIds` **Removed** (Breaking ⚠️)\n  *  `error.status[400]` **Added**\n* `orq.mcpGateways.create()`: \n  *  `request.serverLinks[].toolExposure.excludedToolIds` **Removed** (Breaking ⚠️)\n  *  `response.mcpGateway.serverLinks[].toolExposure.excludedToolIds` **Removed** (Breaking ⚠️)\n* `orq.deployments.listVersions()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `orq.deployments.getConfig()`:  `response.type.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.prompts.list()`:  `response.data[].promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.prompts.create()`:  `response.promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.prompts.retrieve()`:  `response.promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.prompts.update()`:  `response.promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.prompts.listVersions()`:  `response.data[].promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.prompts.getVersion()`:  `response.promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.mcpServers.sync()`:  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.update()`: \n  *  `request.updateMcpServerRequest` **Changed** (Breaking ⚠️)\n  *  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.retrieve()`:  `response.mcpServer` **Changed** (Breaking ⚠️)\n* `orq.mcpServers.create()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.mcpServer` **Changed** (Breaking ⚠️)\n  *  `error` **Changed**\n* `orq.mcpServers.list()`: \n  *  `request.allAccessibleProjects` **Removed** (Breaking ⚠️)\n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.status[400]` **Added**\n* `orq.mcpGateways.update()`: \n  *  `request.updateMcpGatewayRequest` **Changed** (Breaking ⚠️)\n  *  `response.mcpGateway.serverLinks[].toolExposure.excludedToolIds` **Removed** (Breaking ⚠️)\n* `orq.deployments.list()`:  `response.data[].promptConfig.modelType.enum(realtime)` **Added** (Breaking ⚠️)\n* `orq.mcpGateways.retrieve()`:  `response.mcpGateway.serverLinks[].toolExposure.excludedToolIds` **Removed** (Breaking ⚠️)\n* `orq.mcpGatewayClients.list()`:  `response.data[].projectUnavailable` **Removed** (Breaking ⚠️)\n* `orq.mcpGatewayClients.revoke()`:  `response.mcpGatewayClient.projectUnavailable` **Removed** (Breaking ⚠️)\n* `orq.mcpGatewayPolicies.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error` **Changed**\n* `orq.mcpGatewayPolicies.create()`: \n  *  `request.createMcpGatewayPolicyRequest.conditionConfig` **Removed** (Breaking ⚠️)\n  *  `response.policy` **Changed** (Breaking ⚠️)\n  *  `error` **Changed**\n* `orq.mcpGateways.listTools()`: \n  *  `response.data[].upstream` **Removed** (Breaking ⚠️)\n  *  `error.status[400]` **Added**\n* `orq.mcpGatewayPolicies.update()`: \n  *  `request.updateMcpGatewayPolicyRequest.conditionConfig` **Removed** (Breaking ⚠️)\n  *  `response.policy` **Changed** (Breaking ⚠️)\n  *  `error` **Changed**\n* `orq.mcpGatewayPolicies.test()`: **Added**\n* `orq.models.createVertex()`:  `response.metadata.primaryPricingModality` **Added**\n* `orq.mcpGatewayPolicies.delete()`:  `error` **Changed**\n* `orq.models.update()`: \n  *  `request.requestBody.metadata.primaryPricingModality` **Added**\n  *  `response.metadata.primaryPricingModality` **Added**\n* `orq.models.updateOpenaiLike()`:  `response.metadata.primaryPricingModality` **Added**\n* `orq.models.createOpenaiLike()`:  `response.metadata.primaryPricingModality` **Added**\n* `orq.models.importLitellm()`:  `response.[].metadata.primaryPricingModality` **Added**\n* `orq.models.updateAwsBedrock()`:  `response.metadata.primaryPricingModality` **Added**\n* `orq.models.createAwsBedrock()`:  `response.metadata.primaryPricingModality` **Added**\n* `orq.models.create()`: \n  *  `request.metadata.primaryPricingModality` **Added**\n  *  `response.metadata.primaryPricingModality` **Added**\n* `orq.responses.create()`:  `request` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore
