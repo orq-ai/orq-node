@@ -7,17 +7,22 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type UpdateSandboxRequest = {
-  idleTimeoutSeconds: number;
+  idleTimeoutSeconds?: number | undefined;
   /**
    * Use the revision from the latest sandbox response.
    */
   revision: string;
+  /**
+   * Approved image with the same durable workspace class and disk size. Switching images discards changes outside /workspace.
+   */
+  imageId?: string | undefined;
 };
 
 /** @internal */
 export type UpdateSandboxRequest$Outbound = {
-  idle_timeout_seconds: number;
+  idle_timeout_seconds?: number | undefined;
   revision: string;
+  image_id?: string | undefined;
 };
 
 /** @internal */
@@ -27,11 +32,13 @@ export const UpdateSandboxRequest$outboundSchema: z.ZodType<
   UpdateSandboxRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    idleTimeoutSeconds: z.number().int(),
+    idleTimeoutSeconds: z.number().int().optional(),
     revision: z.string(),
+    imageId: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       idleTimeoutSeconds: "idle_timeout_seconds",
+      imageId: "image_id",
     });
   })
 );

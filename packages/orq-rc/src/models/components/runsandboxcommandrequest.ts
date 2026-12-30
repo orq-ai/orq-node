@@ -13,14 +13,18 @@ export type RunSandboxCommandRequest = {
    */
   argv: Array<string>;
   /**
-   * Defaults to 30 seconds. Check max_command_seconds on the selected image. Use detached execution for long commands.
+   * Defaults to 30 seconds. Check max_command_seconds on the selected image. Set detached for commands over 600 seconds.
    */
   timeoutSeconds?: number | undefined;
   detached?: boolean | undefined;
   /**
-   * Start suspension as soon as the command finishes.
+   * Suspend as soon as no commands remain after this one finishes. Other commands can still start while work is running.
    */
   suspendAfter?: boolean | undefined;
+  /**
+   * Keep standard input open. Requires detached execution and an image with interactive_commands.
+   */
+  stdin?: boolean | undefined;
 };
 
 /** @internal */
@@ -30,6 +34,7 @@ export type RunSandboxCommandRequest$Outbound = {
   timeout_seconds?: number | undefined;
   detached?: boolean | undefined;
   suspend_after?: boolean | undefined;
+  stdin?: boolean | undefined;
 };
 
 /** @internal */
@@ -44,6 +49,7 @@ export const RunSandboxCommandRequest$outboundSchema: z.ZodType<
     timeoutSeconds: z.number().int().optional(),
     detached: z.boolean().optional(),
     suspendAfter: z.boolean().optional(),
+    stdin: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       idempotencyKey: "idempotency_key",

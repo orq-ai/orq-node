@@ -4,17 +4,27 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type GetSandboxCommandRequest = {
   sandboxId: string;
   commandId: string;
+  /**
+   * Last event received when reconnecting with Accept: text/event-stream.
+   */
+  lastEventID?: number | undefined;
 };
+
+export type GetSandboxCommandResponse = components.SandboxCommand | string;
 
 /** @internal */
 export type GetSandboxCommandRequest$Outbound = {
   sandbox_id: string;
   command_id: string;
+  "Last-Event-ID"?: number | undefined;
 };
 
 /** @internal */
@@ -26,10 +36,12 @@ export const GetSandboxCommandRequest$outboundSchema: z.ZodType<
   z.object({
     sandboxId: z.string(),
     commandId: z.string(),
+    lastEventID: z.number().int().optional(),
   }).transform((v) => {
     return remap$(v, {
       sandboxId: "sandbox_id",
       commandId: "command_id",
+      lastEventID: "Last-Event-ID",
     });
   })
 );
@@ -39,5 +51,24 @@ export function getSandboxCommandRequestToJSON(
 ): string {
   return JSON.stringify(
     GetSandboxCommandRequest$outboundSchema.parse(getSandboxCommandRequest),
+  );
+}
+
+/** @internal */
+export const GetSandboxCommandResponse$inboundSchema: z.ZodType<
+  GetSandboxCommandResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([components.SandboxCommand$inboundSchema, z.string()])
+);
+
+export function getSandboxCommandResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<GetSandboxCommandResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetSandboxCommandResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetSandboxCommandResponse' from JSON`,
   );
 }

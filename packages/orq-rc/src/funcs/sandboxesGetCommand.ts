@@ -10,7 +10,6 @@ import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -26,19 +25,24 @@ import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
+export enum GetCommandAcceptEnum {
+  applicationJson = "application/json",
+  textEventStream = "text/event-stream",
+}
+
 /**
  * Get command status and output
  *
  * @remarks
- * Read the status and bounded final output of a command for 24 hours.
+ * Read status and bounded final output for 24 hours. On interactive images, request text/event-stream for live output. Each connection lasts up to 10 minutes. Reconnect with Last-Event-ID until the done event.
  */
 export function sandboxesGetCommand(
   client: OrqCore,
   request: operations.GetSandboxCommandRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { acceptHeaderOverride?: GetCommandAcceptEnum },
 ): APIPromise<
   Result<
-    components.SandboxCommand,
+    operations.GetSandboxCommandResponse,
     | errors.ErrorResponse
     | OrqError
     | ResponseValidationError
@@ -60,11 +64,11 @@ export function sandboxesGetCommand(
 async function $do(
   client: OrqCore,
   request: operations.GetSandboxCommandRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { acceptHeaderOverride?: GetCommandAcceptEnum },
 ): Promise<
   [
     Result<
-      components.SandboxCommand,
+      operations.GetSandboxCommandResponse,
       | errors.ErrorResponse
       | OrqError
       | ResponseValidationError
@@ -109,7 +113,12 @@ async function $do(
   const path = pathResult.value;
 
   const headers = new Headers(compactMap({
-    Accept: "application/json",
+    Accept: options?.acceptHeaderOverride
+      || "application/json;q=1, text/event-stream;q=0",
+    "Last-Event-ID": encodeSimple("Last-Event-ID", payload["Last-Event-ID"], {
+      explode: false,
+      charEncoding: "none",
+    }),
   }));
 
   const secConfig = await extractSecurity(client._options.apiKey);
@@ -163,7 +172,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    components.SandboxCommand,
+    operations.GetSandboxCommandResponse,
     | errors.ErrorResponse
     | OrqError
     | ResponseValidationError
@@ -174,7 +183,10 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.SandboxCommand$inboundSchema),
+    M.json(200, operations.GetSandboxCommandResponse$inboundSchema),
+    M.text(200, operations.GetSandboxCommandResponse$inboundSchema, {
+      ctype: "text/event-stream",
+    }),
     M.jsonErr(401, errors.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

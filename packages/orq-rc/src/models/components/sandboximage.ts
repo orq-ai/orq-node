@@ -33,6 +33,14 @@ export type SandboxImage = {
    * Hard /workspace limit shared by uploads and scripts, in bytes. Zero means this image advertises no hard limit.
    */
   workspaceLimitBytes: string;
+  /**
+   * Maximum commands running at once in one sandbox. Defaults to one on older deployments.
+   */
+  maxConcurrentCommands?: number | undefined;
+  /**
+   * Supports live output and writes to stdin.
+   */
+  interactiveCommands?: boolean | undefined;
 };
 
 /** @internal */
@@ -51,6 +59,8 @@ export const SandboxImage$inboundSchema: z.ZodType<
     concurrent_file_access: z.boolean(),
     durable_workspace: z.boolean(),
     workspace_limit_bytes: z.string(),
+    max_concurrent_commands: z.number().int().optional(),
+    interactive_commands: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "is_default": "isDefault",
@@ -61,6 +71,8 @@ export const SandboxImage$inboundSchema: z.ZodType<
       "concurrent_file_access": "concurrentFileAccess",
       "durable_workspace": "durableWorkspace",
       "workspace_limit_bytes": "workspaceLimitBytes",
+      "max_concurrent_commands": "maxConcurrentCommands",
+      "interactive_commands": "interactiveCommands",
     });
   })
 );

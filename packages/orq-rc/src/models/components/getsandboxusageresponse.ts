@@ -27,17 +27,25 @@ export type GetSandboxUsageResponse = {
   bytesRead: string;
   bytesWritten: string;
   /**
-   * CPU limit while active. Multiply by reserved_milliseconds and divide by 1000000 to obtain reserved vCPU seconds.
+   * CPU limit of the current image.
    */
   cpuMillicores: string;
   /**
-   * Memory limit while active.
+   * Memory limit of the current image.
    */
   memoryBytes: string;
   /**
    * Hard /workspace limit in bytes for this sandbox. Zero means no hard limit is advertised.
    */
   workspaceLimitBytes: string;
+  /**
+   * Total reserved vCPU-seconds, using the CPU limit of each reservation.
+   */
+  reservedVcpuSeconds?: number | undefined;
+  /**
+   * Total reserved GiB-seconds, using the memory limit of each reservation.
+   */
+  reservedMemoryGibSeconds?: number | undefined;
 };
 
 /** @internal */
@@ -58,6 +66,8 @@ export const GetSandboxUsageResponse$inboundSchema: z.ZodType<
     cpu_millicores: z.string(),
     memory_bytes: z.string(),
     workspace_limit_bytes: z.string(),
+    reserved_vcpu_seconds: z.number().optional(),
+    reserved_memory_gib_seconds: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
       "reserved_milliseconds": "reservedMilliseconds",
@@ -69,6 +79,8 @@ export const GetSandboxUsageResponse$inboundSchema: z.ZodType<
       "cpu_millicores": "cpuMillicores",
       "memory_bytes": "memoryBytes",
       "workspace_limit_bytes": "workspaceLimitBytes",
+      "reserved_vcpu_seconds": "reservedVcpuSeconds",
+      "reserved_memory_gib_seconds": "reservedMemoryGibSeconds",
     });
   })
 );

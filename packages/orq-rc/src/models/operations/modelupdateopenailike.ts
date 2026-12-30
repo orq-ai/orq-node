@@ -100,9 +100,13 @@ export type ModelUpdateOpenAILikeResponseBody = {
   pricingUrl: string | null;
   provider: string;
   /**
-   * Reference the gateway accepts for this model in requests: provider/model_id for a catalog offering, or workspace@provider/model_id for a custom private model.
+   * Gateway reference for this model. Private model references use the registered workspace-qualified alias. An empty value means no usable reference was found.
    */
   refId: string;
+  /**
+   * The workspace-qualified reference was verified against the model registration.
+   */
+  refIdVerified?: boolean | undefined;
   sharing?: components.ModelSharingConfig | undefined;
   updated: string;
 };
@@ -276,6 +280,7 @@ export const ModelUpdateOpenAILikeResponseBody$inboundSchema: z.ZodType<
     pricing_url: z.nullable(z.string()),
     provider: z.string(),
     refId: z.string(),
+    refIdVerified: z.boolean().optional(),
     sharing: components.ModelSharingConfig$inboundSchema.optional(),
     updated: z.string(),
   }).transform((v) => {

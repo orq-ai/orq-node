@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Run a command
  *
  * @remarks
- * Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key.
+ * Run one program in the shared workspace. A detached command continues after the request returns. At the image's max_concurrent_commands limit, additional commands receive a busy error. Retry with the same API key, idempotency key and settings to retrieve an accepted command for up to 24 hours while the sandbox exists.
  */
 export function sandboxesRunCommand(
   client: OrqCore,

@@ -53,6 +53,10 @@ export type RoutingRulePlugin = {
    * pii_redaction only. When true, tools receive placeholders instead of the original values in tool-call arguments. Defaults to false.
    */
   redactToolCalls?: boolean | undefined;
+  /**
+   * Signals only. When true or unset, coding checks run only for requests from a recognized coding assistant. When false, enabled coding checks run on every request.
+   */
+  codingAutoDetect?: boolean | undefined;
 };
 
 /** @internal */
@@ -73,12 +77,14 @@ export const RoutingRulePlugin$inboundSchema: z.ZodType<
     models_config: RoutingRuleModelsConfig$inboundSchema.optional(),
     checks: z.record(SignalsCheck$inboundSchema).optional(),
     redact_tool_calls: z.boolean().optional(),
+    coding_auto_detect: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "on_failure": "onFailure",
       "entity_thresholds": "entityThresholds",
       "models_config": "modelsConfig",
       "redact_tool_calls": "redactToolCalls",
+      "coding_auto_detect": "codingAutoDetect",
     });
   })
 );
@@ -95,6 +101,7 @@ export type RoutingRulePlugin$Outbound = {
   models_config?: RoutingRuleModelsConfig$Outbound | undefined;
   checks?: { [k: string]: SignalsCheck$Outbound } | undefined;
   redact_tool_calls?: boolean | undefined;
+  coding_auto_detect?: boolean | undefined;
 };
 
 /** @internal */
@@ -115,12 +122,14 @@ export const RoutingRulePlugin$outboundSchema: z.ZodType<
     modelsConfig: RoutingRuleModelsConfig$outboundSchema.optional(),
     checks: z.record(SignalsCheck$outboundSchema).optional(),
     redactToolCalls: z.boolean().optional(),
+    codingAutoDetect: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       onFailure: "on_failure",
       entityThresholds: "entity_thresholds",
       modelsConfig: "models_config",
       redactToolCalls: "redact_tool_calls",
+      codingAutoDetect: "coding_auto_detect",
     });
   })
 );

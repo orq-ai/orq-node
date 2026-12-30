@@ -8,6 +8,11 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
+export enum GetCommandAcceptEnum {
+  applicationJson = "application/json",
+  textEventStream = "text/event-stream",
+}
+
 export enum ReadFileAcceptEnum {
   applicationJson = "application/json",
   applicationOctetStream = "application/octet-stream",
@@ -204,6 +209,26 @@ const sandboxesCancelCommand =
         throw error;
       })).then((module) => module.sandboxesCancelCommand(...args).$inspect()),
     )) as typeof import("../funcs/sandboxesCancelCommand.js").sandboxesCancelCommand;
+
+let sandboxesWriteCommandInput$module:
+  | Promise<typeof import("../funcs/sandboxesWriteCommandInput.js")>
+  | undefined;
+const sandboxesWriteCommandInput =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxesWriteCommandInput.js").sandboxesWriteCommandInput
+    >
+  ) =>
+    new APIPromise(
+      (sandboxesWriteCommandInput$module ??= import(
+        "../funcs/sandboxesWriteCommandInput.js"
+      ).catch((error: unknown) => {
+        sandboxesWriteCommandInput$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.sandboxesWriteCommandInput(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/sandboxesWriteCommandInput.js").sandboxesWriteCommandInput;
 
 let sandboxesReadFile$module:
   | Promise<typeof import("../funcs/sandboxesReadFile.js")>
@@ -471,7 +496,7 @@ export class Sandboxes extends ClientSDK {
    * Delete sandbox
    *
    * @remarks
-   * Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first.
+   * Delete the sandbox, its workspace and its checkpoints. Wait for all commands to finish or cancel them first.
    */
   async delete(
     request: operations.DeleteSandboxRequest,
@@ -488,7 +513,7 @@ export class Sandboxes extends ClientSDK {
    * Update sandbox
    *
    * @remarks
-   * Change the idle timeout using the current sandbox revision.
+   * Send the current revision and at least one of idle_timeout_seconds or image_id. To change images, stop the sandbox first. Both images must support interactive commands and the same durable workspace. Changing images preserves /workspace and replaces the rest of the filesystem. Requires sandbox.update and, for image changes, sandbox.execute.
    */
   async update(
     request: operations.UpdateSandboxRequest,
@@ -522,7 +547,7 @@ export class Sandboxes extends ClientSDK {
    * Run a command
    *
    * @remarks
-   * Run one program with arguments in the workspace. A detached command continues after the request returns. Reuse the same API key, idempotency key and arguments for up to 24 hours to retrieve the result while the sandbox exists. If capacity was refused before dispatch, retry with the same key.
+   * Run one program in the shared workspace. A detached command continues after the request returns. At the image's max_concurrent_commands limit, additional commands receive a busy error. Retry with the same API key, idempotency key and settings to retrieve an accepted command for up to 24 hours while the sandbox exists.
    */
   async runCommand(
     request: operations.RunSandboxCommandRequest,
@@ -539,12 +564,12 @@ export class Sandboxes extends ClientSDK {
    * Get command status and output
    *
    * @remarks
-   * Read the status and bounded final output of a command for 24 hours.
+   * Read status and bounded final output for 24 hours. On interactive images, request text/event-stream for live output. Each connection lasts up to 10 minutes. Reconnect with Last-Event-ID until the done event.
    */
   async getCommand(
     request: operations.GetSandboxCommandRequest,
-    options?: RequestOptions,
-  ): Promise<components.SandboxCommand> {
+    options?: RequestOptions & { acceptHeaderOverride?: GetCommandAcceptEnum },
+  ): Promise<operations.GetSandboxCommandResponse> {
     return unwrapAsync(sandboxesGetCommand(
       this,
       request,
@@ -563,6 +588,23 @@ export class Sandboxes extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.SandboxCommand> {
     return unwrapAsync(sandboxesCancelCommand(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Write command input
+   *
+   * @remarks
+   * Queue up to 16 KiB for a running command started with stdin enabled. Start at sequence zero. Retry the last write with identical data and sequence while the command is running.
+   */
+  async writeCommandInput(
+    request: operations.WriteSandboxCommandInputRequest,
+    options?: RequestOptions,
+  ): Promise<components.WriteSandboxCommandInputResponse> {
+    return unwrapAsync(sandboxesWriteCommandInput(
       this,
       request,
       options,

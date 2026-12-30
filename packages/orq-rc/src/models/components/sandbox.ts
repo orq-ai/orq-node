@@ -39,7 +39,7 @@ export type Sandbox = {
   expiresAt: Date;
   checkpointGeneration?: number | undefined;
   /**
-   * Project image chosen at creation. Create a new sandbox to change the image.
+   * Current project-approved image. Stops and resumes preserve this selection.
    */
   imageId: string;
   /**

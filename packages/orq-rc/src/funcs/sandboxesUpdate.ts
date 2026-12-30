@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Update sandbox
  *
  * @remarks
- * Change the idle timeout using the current sandbox revision.
+ * Send the current revision and at least one of idle_timeout_seconds or image_id. To change images, stop the sandbox first. Both images must support interactive commands and the same durable workspace. Changing images preserves /workspace and replaces the rest of the filesystem. Requires sandbox.update and, for image changes, sandbox.execute.
  */
 export function sandboxesUpdate(
   client: OrqCore,

@@ -395,5 +395,6 @@ export * from "./workspacesecuritylistdomains.js";
 export * from "./workspacesecurityupdateipallowlist.js";
 export * from "./workspacesecurityverifydomain.js";
 export * from "./workspaceupdate.js";
+export * from "./writesandboxcommandinput.js";
 export * from "./writesandboxfilejson.js";
 export * from "./writesandboxfileraw.js";

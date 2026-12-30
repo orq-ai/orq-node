@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Delete sandbox
  *
  * @remarks
- * Delete the sandbox and its checkpoints. A busy sandbox must finish or cancel its command first.
+ * Delete the sandbox, its workspace and its checkpoints. Wait for all commands to finish or cancel them first.
  */
 export function sandboxesDelete(
   client: OrqCore,

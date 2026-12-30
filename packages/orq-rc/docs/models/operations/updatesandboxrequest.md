@@ -8,7 +8,6 @@ import { UpdateSandboxRequest } from "@orq-ai/node/models/operations";
 let value: UpdateSandboxRequest = {
   sandboxId: "<id>",
   updateSandboxRequest: {
-    idleTimeoutSeconds: 703719,
     revision: "<value>",
   },
 };

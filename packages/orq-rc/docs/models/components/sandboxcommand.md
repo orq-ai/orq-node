@@ -8,8 +8,8 @@ import { SandboxCommand } from "@orq-ai/node/models/components";
 let value: SandboxCommand = {
   id: "<id>",
   sandboxId: "<id>",
-  state: "completed",
-  createdAt: new Date("2024-10-27T02:21:02.417Z"),
+  state: "interrupted",
+  createdAt: new Date("2024-02-02T12:03:26.139Z"),
 };
 ```
 

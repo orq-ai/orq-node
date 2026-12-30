@@ -1082,4 +1082,6 @@ export * from "./workspaceorganization.js";
 export * from "./workspacesettings.js";
 export * from "./workspacesettingsfields.js";
 export * from "./writememorystoretoolinput.js";
+export * from "./writesandboxcommandinputrequest.js";
+export * from "./writesandboxcommandinputresponse.js";
 export * from "./writesandboxfilerequest.js";
