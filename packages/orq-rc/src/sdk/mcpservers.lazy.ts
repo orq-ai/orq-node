@@ -171,7 +171,7 @@ export class McpServers extends ClientSDK {
    * Delete an MCP server
    *
    * @remarks
-   * Deletes an MCP server from the workspace. The response body is empty when the delete succeeds.
+   * Deletes an MCP server and its user connections from the workspace. The response body is empty when the delete succeeds.
    */
   async delete(
     request: operations.McpServerDeleteRequest,

@@ -238,6 +238,8 @@ export * from "./mcpgatewaypolicylist.js";
 export * from "./mcpgatewaypolicytest.js";
 export * from "./mcpgatewaypolicyupdate.js";
 export * from "./mcpgatewayupdate.js";
+export * from "./mcpserverconnectionlist.js";
+export * from "./mcpserverconnectionrevoke.js";
 export * from "./mcpserverdelete.js";
 export * from "./mcpserverget.js";
 export * from "./mcpserverlist.js";

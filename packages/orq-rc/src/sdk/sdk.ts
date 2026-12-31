@@ -33,6 +33,7 @@ import { ManagementKeys } from "./managementkeys.js";
 import { McpGatewayClients } from "./mcpgatewayclients.js";
 import { McpGatewayPolicies } from "./mcpgatewaypolicies.js";
 import { McpGateways } from "./mcpgateways.js";
+import { McpServerConnections } from "./mcpserverconnections.js";
 import { McpServers } from "./mcpservers.js";
 import { MemoryStores } from "./memorystores.js";
 import { ModelCatalog } from "./modelcatalog.js";
@@ -256,6 +257,13 @@ export class Orq extends ClientSDK {
   private _mcpGateways?: McpGateways;
   get mcpGateways(): McpGateways {
     return (this._mcpGateways ??= new McpGateways(this._options));
+  }
+
+  private _mcpServerConnections?: McpServerConnections;
+  get mcpServerConnections(): McpServerConnections {
+    return (this._mcpServerConnections ??= new McpServerConnections(
+      this._options,
+    ));
   }
 
   private _mcpServers?: McpServers;
