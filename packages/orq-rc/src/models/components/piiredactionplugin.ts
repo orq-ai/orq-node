@@ -20,6 +20,25 @@ export const Id = {
  */
 export type Id = ClosedEnum<typeof Id>;
 
+export type CustomEntities = {
+  /**
+   * Entity type reported for a match and used in placeholders (<NAME_1>). Upper snake case; must not be a built-in entity type.
+   */
+  name: string;
+  /**
+   * Regular expression in Python `regex` syntax, matched case-insensitively.
+   */
+  pattern: string;
+  /**
+   * Words that must appear near a match for it to count. Empty: the pattern matches on its own.
+   */
+  contextKeywords?: Array<string> | undefined;
+  /**
+   * Words either side of a match searched for the context keywords. Defaults to 5.
+   */
+  window?: number | undefined;
+};
+
 /**
  * Behaviour when detection fails.
  */
@@ -58,6 +77,10 @@ export type PIIRedactionPlugin = {
    */
   threshold?: number | undefined;
   /**
+   * Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds.
+   */
+  customEntities?: Array<CustomEntities> | undefined;
+  /**
    * Behaviour when detection fails.
    */
   onFailure?: OnFailure | undefined;
@@ -72,6 +95,62 @@ export const Id$inboundSchema: z.ZodNativeEnum<typeof Id> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Id));
 /** @internal */
 export const Id$outboundSchema: z.ZodNativeEnum<typeof Id> = Id$inboundSchema;
+
+/** @internal */
+export const CustomEntities$inboundSchema: z.ZodType<
+  CustomEntities,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    pattern: z.string(),
+    context_keywords: z.array(z.string()).optional(),
+    window: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "context_keywords": "contextKeywords",
+    });
+  })
+);
+/** @internal */
+export type CustomEntities$Outbound = {
+  name: string;
+  pattern: string;
+  context_keywords?: Array<string> | undefined;
+  window?: number | undefined;
+};
+
+/** @internal */
+export const CustomEntities$outboundSchema: z.ZodType<
+  CustomEntities$Outbound,
+  z.ZodTypeDef,
+  CustomEntities
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    pattern: z.string(),
+    contextKeywords: z.array(z.string()).optional(),
+    window: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contextKeywords: "context_keywords",
+    });
+  })
+);
+
+export function customEntitiesToJSON(customEntities: CustomEntities): string {
+  return JSON.stringify(CustomEntities$outboundSchema.parse(customEntities));
+}
+export function customEntitiesFromJSON(
+  jsonString: string,
+): SafeParseResult<CustomEntities, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CustomEntities$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CustomEntities' from JSON`,
+  );
+}
 
 /** @internal */
 export const OnFailure$inboundSchema: z.ZodNativeEnum<typeof OnFailure> =
@@ -93,11 +172,14 @@ export const PIIRedactionPlugin$inboundSchema: z.ZodType<
     entities: z.array(z.string()).optional(),
     entity_thresholds: z.record(z.number()).optional(),
     threshold: z.number().optional(),
+    custom_entities: z.array(z.lazy(() => CustomEntities$inboundSchema))
+      .optional(),
     on_failure: OnFailure$inboundSchema.optional(),
     redact_tool_calls: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "entity_thresholds": "entityThresholds",
+      "custom_entities": "customEntities",
       "on_failure": "onFailure",
       "redact_tool_calls": "redactToolCalls",
     });
@@ -111,6 +193,7 @@ export type PIIRedactionPlugin$Outbound = {
   entities?: Array<string> | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
   threshold?: number | undefined;
+  custom_entities?: Array<CustomEntities$Outbound> | undefined;
   on_failure?: string | undefined;
   redact_tool_calls?: boolean | undefined;
 };
@@ -128,11 +211,14 @@ export const PIIRedactionPlugin$outboundSchema: z.ZodType<
     entities: z.array(z.string()).optional(),
     entityThresholds: z.record(z.number()).optional(),
     threshold: z.number().optional(),
+    customEntities: z.array(z.lazy(() => CustomEntities$outboundSchema))
+      .optional(),
     onFailure: OnFailure$outboundSchema.optional(),
     redactToolCalls: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       entityThresholds: "entity_thresholds",
+      customEntities: "custom_entities",
       onFailure: "on_failure",
       redactToolCalls: "redact_tool_calls",
     });

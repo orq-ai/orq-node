@@ -5,6 +5,11 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import {
+  CustomEntity,
+  CustomEntity$Outbound,
+  CustomEntity$outboundSchema,
+} from "./customentity.js";
 
 export type RedactRequest = {
   text?: string | undefined;
@@ -66,6 +71,15 @@ export type RedactRequest = {
    *  is limited to 100,000 characters.
    */
   mappings?: { [k: string]: string } | undefined;
+  /**
+   * Entity types defined on this request only, each a regex plus optional
+   *
+   * @remarks
+   *  context keywords. Always detected when supplied; a custom name may also
+   *  appear in `entities`. Up to 10 per request; the detector rejects unsafe
+   *  patterns.
+   */
+  customEntities?: Array<CustomEntity> | undefined;
 };
 
 /** @internal */
@@ -77,6 +91,7 @@ export type RedactRequest$Outbound = {
   entities?: Array<string> | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
   mappings?: { [k: string]: string } | undefined;
+  custom_entities?: Array<CustomEntity$Outbound> | undefined;
 };
 
 /** @internal */
@@ -93,9 +108,11 @@ export const RedactRequest$outboundSchema: z.ZodType<
     entities: z.array(z.string()).optional(),
     entityThresholds: z.record(z.number()).optional(),
     mappings: z.record(z.string()).optional(),
+    customEntities: z.array(CustomEntity$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       entityThresholds: "entity_thresholds",
+      customEntities: "custom_entities",
     });
   })
 );

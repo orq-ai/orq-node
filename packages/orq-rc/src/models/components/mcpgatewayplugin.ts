@@ -7,6 +7,12 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  PiiCustomEntity,
+  PiiCustomEntity$inboundSchema,
+  PiiCustomEntity$Outbound,
+  PiiCustomEntity$outboundSchema,
+} from "./piicustomentity.js";
 
 export type McpGatewayPlugin = {
   /**
@@ -41,6 +47,10 @@ export type McpGatewayPlugin = {
    * Per-entity-type confidence cutoff. Every key must also appear in entities.
    */
   entityThresholds?: { [k: string]: number } | undefined;
+  /**
+   * pii_redaction only. Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are.
+   */
+  customEntities?: Array<PiiCustomEntity> | undefined;
 };
 
 /** @internal */
@@ -58,10 +68,12 @@ export const McpGatewayPlugin$inboundSchema: z.ZodType<
     mask: z.array(z.string()).optional(),
     regions: z.array(z.string()).optional(),
     entity_thresholds: z.record(z.number()).optional(),
+    custom_entities: z.array(PiiCustomEntity$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "on_failure": "onFailure",
       "entity_thresholds": "entityThresholds",
+      "custom_entities": "customEntities",
     });
   })
 );
@@ -75,6 +87,7 @@ export type McpGatewayPlugin$Outbound = {
   mask?: Array<string> | undefined;
   regions?: Array<string> | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
+  custom_entities?: Array<PiiCustomEntity$Outbound> | undefined;
 };
 
 /** @internal */
@@ -92,10 +105,12 @@ export const McpGatewayPlugin$outboundSchema: z.ZodType<
     mask: z.array(z.string()).optional(),
     regions: z.array(z.string()).optional(),
     entityThresholds: z.record(z.number()).optional(),
+    customEntities: z.array(PiiCustomEntity$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       onFailure: "on_failure",
       entityThresholds: "entity_thresholds",
+      customEntities: "custom_entities",
     });
   })
 );

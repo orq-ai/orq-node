@@ -5,6 +5,11 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import {
+  CustomEntity,
+  CustomEntity$Outbound,
+  CustomEntity$outboundSchema,
+} from "./customentity.js";
 
 /**
  * The workspace is resolved from the API key, never sent in the body.
@@ -67,6 +72,15 @@ export type DetectRequest = {
    *  Declarative [0,1] bound mirrors existing constraint on `threshold`.
    */
   entityThresholds?: { [k: string]: number } | undefined;
+  /**
+   * Entity types defined on this request only, each a regex plus optional
+   *
+   * @remarks
+   *  context keywords. Always detected when supplied; a custom name may also
+   *  appear in `entities`. Up to 10 per request; the detector rejects unsafe
+   *  patterns.
+   */
+  customEntities?: Array<CustomEntity> | undefined;
 };
 
 /** @internal */
@@ -78,6 +92,7 @@ export type DetectRequest$Outbound = {
   regions?: Array<string> | undefined;
   entities?: Array<string> | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
+  custom_entities?: Array<CustomEntity$Outbound> | undefined;
 };
 
 /** @internal */
@@ -94,10 +109,12 @@ export const DetectRequest$outboundSchema: z.ZodType<
     regions: z.array(z.string()).optional(),
     entities: z.array(z.string()).optional(),
     entityThresholds: z.record(z.number()).optional(),
+    customEntities: z.array(CustomEntity$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       includeEntities: "include_entities",
       entityThresholds: "entity_thresholds",
+      customEntities: "custom_entities",
     });
   })
 );

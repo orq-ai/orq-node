@@ -8,6 +8,12 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  PiiCustomEntity,
+  PiiCustomEntity$inboundSchema,
+  PiiCustomEntity$Outbound,
+  PiiCustomEntity$outboundSchema,
+} from "./piicustomentity.js";
+import {
   RoutingRuleModelsConfig,
   RoutingRuleModelsConfig$inboundSchema,
   RoutingRuleModelsConfig$Outbound,
@@ -57,6 +63,10 @@ export type RoutingRulePlugin = {
    * Signals only. When true or unset, coding checks run only for requests from a recognized coding assistant. When false, enabled coding checks run on every request.
    */
   codingAutoDetect?: boolean | undefined;
+  /**
+   * pii_redaction only. Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are.
+   */
+  customEntities?: Array<PiiCustomEntity> | undefined;
 };
 
 /** @internal */
@@ -78,6 +88,7 @@ export const RoutingRulePlugin$inboundSchema: z.ZodType<
     checks: z.record(SignalsCheck$inboundSchema).optional(),
     redact_tool_calls: z.boolean().optional(),
     coding_auto_detect: z.boolean().optional(),
+    custom_entities: z.array(PiiCustomEntity$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "on_failure": "onFailure",
@@ -85,6 +96,7 @@ export const RoutingRulePlugin$inboundSchema: z.ZodType<
       "models_config": "modelsConfig",
       "redact_tool_calls": "redactToolCalls",
       "coding_auto_detect": "codingAutoDetect",
+      "custom_entities": "customEntities",
     });
   })
 );
@@ -102,6 +114,7 @@ export type RoutingRulePlugin$Outbound = {
   checks?: { [k: string]: SignalsCheck$Outbound } | undefined;
   redact_tool_calls?: boolean | undefined;
   coding_auto_detect?: boolean | undefined;
+  custom_entities?: Array<PiiCustomEntity$Outbound> | undefined;
 };
 
 /** @internal */
@@ -123,6 +136,7 @@ export const RoutingRulePlugin$outboundSchema: z.ZodType<
     checks: z.record(SignalsCheck$outboundSchema).optional(),
     redactToolCalls: z.boolean().optional(),
     codingAutoDetect: z.boolean().optional(),
+    customEntities: z.array(PiiCustomEntity$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       onFailure: "on_failure",
@@ -130,6 +144,7 @@ export const RoutingRulePlugin$outboundSchema: z.ZodType<
       modelsConfig: "models_config",
       redactToolCalls: "redact_tool_calls",
       codingAutoDetect: "coding_auto_detect",
+      customEntities: "custom_entities",
     });
   })
 );

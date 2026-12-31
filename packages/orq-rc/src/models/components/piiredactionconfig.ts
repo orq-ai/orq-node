@@ -7,6 +7,12 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  PiiCustomEntity,
+  PiiCustomEntity$inboundSchema,
+  PiiCustomEntity$Outbound,
+  PiiCustomEntity$outboundSchema,
+} from "./piicustomentity.js";
 
 /**
  * PiiRedactionConfig mirrors the workspace-default PII redaction plugin
@@ -69,6 +75,10 @@ export type PiiRedactionConfig = {
    *  tool-call arguments. Defaults to false.
    */
   redactToolCalls?: boolean | undefined;
+  /**
+   * Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are.
+   */
+  customEntities?: Array<PiiCustomEntity> | undefined;
 };
 
 /** @internal */
@@ -85,11 +95,13 @@ export const PiiRedactionConfig$inboundSchema: z.ZodType<
     regions: z.array(z.string()).optional(),
     entity_thresholds: z.record(z.number()).optional(),
     redact_tool_calls: z.boolean().optional(),
+    custom_entities: z.array(PiiCustomEntity$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "on_failure": "onFailure",
       "entity_thresholds": "entityThresholds",
       "redact_tool_calls": "redactToolCalls",
+      "custom_entities": "customEntities",
     });
   })
 );
@@ -102,6 +114,7 @@ export type PiiRedactionConfig$Outbound = {
   regions?: Array<string> | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
   redact_tool_calls?: boolean | undefined;
+  custom_entities?: Array<PiiCustomEntity$Outbound> | undefined;
 };
 
 /** @internal */
@@ -118,11 +131,13 @@ export const PiiRedactionConfig$outboundSchema: z.ZodType<
     regions: z.array(z.string()).optional(),
     entityThresholds: z.record(z.number()).optional(),
     redactToolCalls: z.boolean().optional(),
+    customEntities: z.array(PiiCustomEntity$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       onFailure: "on_failure",
       entityThresholds: "entity_thresholds",
       redactToolCalls: "redact_tool_calls",
+      customEntities: "custom_entities",
     });
   })
 );

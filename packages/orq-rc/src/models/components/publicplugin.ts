@@ -6,6 +6,11 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
+import {
+  PIICustomEntity1,
+  PIICustomEntity1$Outbound,
+  PIICustomEntity1$outboundSchema,
+} from "./piicustomentity1.js";
 
 /**
  * Plugin discriminator. pii_redaction redacts PII, response_healing repairs malformed JSON, and trace_scrubbing removes selected sensitive fields from exported traces.
@@ -43,6 +48,10 @@ export const PublicPluginOnFailure = {
 export type PublicPluginOnFailure = ClosedEnum<typeof PublicPluginOnFailure>;
 
 export type PublicPlugin = {
+  /**
+   * pii_redaction only. Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds.
+   */
+  customEntities?: Array<PIICustomEntity1> | null | undefined;
   /**
    * pii_redaction only. Entity types to redact (e.g. EMAIL_ADDRESS, BSN). On its own this is a strict allowlist; alongside regions it adds to the region coverage. Omit to redact every type detected for the language and regions. See GET /v2/pii/capabilities for valid types.
    */
@@ -98,6 +107,7 @@ export const PublicPluginOnFailure$outboundSchema: z.ZodNativeEnum<
 
 /** @internal */
 export type PublicPlugin$Outbound = {
+  custom_entities?: Array<PIICustomEntity1$Outbound> | null | undefined;
   entities?: Array<string> | null | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
   id: string;
@@ -116,6 +126,8 @@ export const PublicPlugin$outboundSchema: z.ZodType<
   PublicPlugin
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    customEntities: z.nullable(z.array(PIICustomEntity1$outboundSchema))
+      .optional(),
     entities: z.nullable(z.array(z.string())).optional(),
     entityThresholds: z.record(z.number()).optional(),
     id: PublicPluginId$outboundSchema,
@@ -127,6 +139,7 @@ export const PublicPlugin$outboundSchema: z.ZodType<
     threshold: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
+      customEntities: "custom_entities",
       entityThresholds: "entity_thresholds",
       onFailure: "on_failure",
       redactToolCalls: "redact_tool_calls",

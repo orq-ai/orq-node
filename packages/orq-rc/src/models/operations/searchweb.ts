@@ -7,6 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
@@ -34,6 +35,10 @@ export type SearchWebId = ClosedEnum<typeof SearchWebId>;
  * Redact detected personal information from the search query and result fields.
  */
 export type SearchWebPlugins = {
+  /**
+   * Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds.
+   */
+  customEntities?: Array<components.PIICustomEntity1> | null | undefined;
   /**
    * Entity types to redact, using names supported by the PII detector. Used alone, this is an allowlist; combined with regions, both sets of detectors apply.
    */
@@ -212,6 +217,10 @@ export const SearchWebId$outboundSchema: z.ZodNativeEnum<typeof SearchWebId> =
 
 /** @internal */
 export type SearchWebPlugins$Outbound = {
+  custom_entities?:
+    | Array<components.PIICustomEntity1$Outbound>
+    | null
+    | undefined;
   entities?: Array<string> | null | undefined;
   entity_thresholds?: { [k: string]: number } | undefined;
   id: string;
@@ -228,6 +237,9 @@ export const SearchWebPlugins$outboundSchema: z.ZodType<
   SearchWebPlugins
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    customEntities: z.nullable(
+      z.array(components.PIICustomEntity1$outboundSchema),
+    ).optional(),
     entities: z.nullable(z.array(z.string())).optional(),
     entityThresholds: z.record(z.number()).optional(),
     id: SearchWebId$outboundSchema,
@@ -237,6 +249,7 @@ export const SearchWebPlugins$outboundSchema: z.ZodType<
     threshold: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
+      customEntities: "custom_entities",
       entityThresholds: "entity_thresholds",
       onFailure: "on_failure",
     });
