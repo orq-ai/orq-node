@@ -1296,6 +1296,39 @@ components:
           minimum: 0
           maximum: 1
           description: "Baseline confidence cutoff applied to every entity type without a per-entity override."
+        custom_entities:
+          type: "array"
+          items:
+            type: "object"
+            properties:
+              name:
+                type: "string"
+                pattern: "^[A-Z][A-Z0-9_]{0,63}$"
+                description: "Entity type reported for a match and used in placeholders (<NAME_1>). Upper snake case; must not be a built-in entity type."
+              pattern:
+                type: "string"
+                minLength: 1
+                maxLength: 512
+                description: "Regular expression in Python `regex` syntax, matched case-insensitively."
+              context_keywords:
+                type: "array"
+                items:
+                  type: "string"
+                  maxLength: 64
+                  pattern: "\\S"
+                maxItems: 32
+                description: "Words that must appear near a match for it to count. Empty: the pattern matches on its own."
+              window:
+                type: "integer"
+                minimum: 1
+                maximum: 50
+                description: "Words either side of a match searched for the context keywords. Defaults to 5."
+            required:
+              - "name"
+              - "pattern"
+            additionalProperties: false
+          maxItems: 10
+          description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
         on_failure:
           type: "string"
           enum:
@@ -2594,7 +2627,7 @@ components:
           properties:
             _id:
               type: "string"
-              default: "reasoning_01mb63gdzr08zc8cjvb0vd4tjp"
+              default: "reasoning_01mb6cnrr7192pcv6q4a0x1cxa"
               description: "Unique identifier for the part. Format: reasoning_{ulid} (e.g., reasoning_01hxyz...)"
               example: "reasoning_01hxyz123abc"
             kind:
@@ -8933,6 +8966,11 @@ components:
             type: "number"
             format: "double"
           description: "Per-entity confidence cutoff overrides. An override REPLACES the global\n `threshold` for that type and may sit above or below it: the gateway\n lowers the first-pass floor it sends the detector to the smallest value\n in the map, and every selected type carries its own cutoff, so a\n sub-global override detects MORE of that type without widening the rest.\n\n This only tunes confidence; it never changes which types are covered.\n Coverage is decided by `entities` alone, so every key here must also\n appear in `entities` — a key that does not is rejected, as is any key at\n all when `entities` is empty.\n\n Declarative [0,1] bound mirrors existing constraint on `threshold`."
+        custom_entities:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/CustomEntity"
+          description: "Entity types defined on this request only, each a regex plus optional\n context keywords. Always detected when supplied; a custom name may also\n appear in `entities`. Up to 10 per request; the detector rejects unsafe\n patterns."
       description: "The workspace is resolved from the API key, never sent in the body."
     DetectResponse:
       type: "object"
@@ -8976,6 +9014,11 @@ components:
           additionalProperties:
             type: "string"
           description: "The `mappings` returned by the earlier Redact calls of the same\n conversation. A value already in it keeps its placeholder, and new values\n are numbered after the highest existing index of their type, so\n `<PERSON_1>` refers to the same person on every call. The response returns\n these mappings merged with the new ones, ready for the next call.\n\n Every value in it of at least 3 characters is replaced wherever it\n appears in `text`, whatever `entities` and `threshold` select. At most\n 1000 entries, each value at most 512 characters. With `mappings`, `text`\n is limited to 100,000 characters."
+        custom_entities:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/CustomEntity"
+          description: "Entity types defined on this request only, each a regex plus optional\n context keywords. Always detected when supplied; a custom name may also\n appear in `entities`. Up to 10 per request; the detector rejects unsafe\n patterns."
     RedactResponse:
       type: "object"
       properties:
@@ -9009,6 +9052,25 @@ components:
           items:
             type: "string"
       description: "EntityList wraps a repeated string because proto3 maps cannot hold\n repeated values directly."
+    CustomEntity:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+          description: "Entity type reported for a match and used in placeholders (`<NAME_1>`).\n Upper snake case; must not be a built-in entity type."
+        pattern:
+          type: "string"
+          description: "Regular expression in Python `regex` syntax, matched case-insensitively."
+        context_keywords:
+          type: "array"
+          items:
+            type: "string"
+          description: "Words that must appear near a match for it to count. Empty: the pattern\n matches on its own."
+        window:
+          type: "integer"
+          description: "Words either side of a match searched for the context keywords. Defaults\n to 5."
+          format: "int32"
+      description: "A tenant-defined entity type: a regex, optionally gated on context keywords."
     AllProjectsScope:
       additionalProperties: false
       type: "object"
@@ -17760,6 +17822,29 @@ components:
             type: "number"
             format: "double"
           description: "Per-entity-type confidence cutoff. Every key must also appear in entities."
+        custom_entities:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/PiiCustomEntity"
+          description: "pii_redaction only. Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are."
+    PiiCustomEntity:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+          description: "Entity type reported for a match and used in placeholders (`<NAME_1>`). Upper snake case; must not be a built-in entity type."
+        pattern:
+          type: "string"
+          description: "Regular expression in Python `regex` syntax, matched case-insensitively. Checked by the PII detector when saved."
+        context_keywords:
+          type: "array"
+          items:
+            type: "string"
+          description: "Words that must appear near a match for it to count. Empty: the pattern matches on its own."
+        window:
+          type: "integer"
+          description: "Words either side of a match searched for the context keywords. Defaults to 5."
+          format: "int32"
     SearchHubItemsResponse:
       required:
         - "hits"
@@ -18927,6 +19012,11 @@ components:
             type: "number"
             format: "double"
           description: "Per-entity-type confidence cutoff. Every key must also appear in entities."
+        custom_entities:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/PiiCustomEntity"
+          description: "pii_redaction only. Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are."
     McpIcon:
       type: "object"
       properties:
@@ -21314,6 +21404,11 @@ components:
         coding_auto_detect:
           type: "boolean"
           description: "Signals only. When true or unset, coding checks run only for requests from a recognized coding assistant. When false, enabled coding checks run on every request."
+        custom_entities:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/PiiCustomEntity"
+          description: "pii_redaction only. Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are."
     RoutingRuleCacheConfig:
       required:
         - "ttl"
@@ -23518,6 +23613,11 @@ components:
         redact_tool_calls:
           type: "boolean"
           description: "When true, tools receive placeholders instead of the original values in\n tool-call arguments. Defaults to false."
+        custom_entities:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/PiiCustomEntity"
+          description: "Entity types you define as a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are."
       description: "PiiRedactionConfig mirrors the workspace-default PII redaction plugin\n configuration. Every field is optional; the gateway applies its own\n defaults for unset fields.\n\n The stored value is validated on write using the same rules the gateway\n applies to live requests. Without that, an invalid workspace default\n would 400 every gateway call for the workspace, since the default plugin\n is injected into each request and validated there."
     APIError:
       additionalProperties: false
@@ -24547,6 +24647,30 @@ components:
           type: "integer"
       required:
         - "reasoning_tokens"
+      type: "object"
+    PIICustomEntity:
+      additionalProperties: false
+      properties:
+        context_keywords:
+          description: "Words that must appear near a match for it to count. Empty: the pattern matches on its own."
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        name:
+          description: "Entity type reported for a match and used in placeholders (<NAME_1>). Upper snake case; must not be a built-in entity type."
+          type: "string"
+        pattern:
+          description: "Regular expression in Python regex syntax, matched case-insensitively."
+          type: "string"
+        window:
+          description: "Words either side of a match searched for the context keywords. Defaults to 5."
+          format: "int64"
+          type: "integer"
+      required:
+        - "name"
+        - "pattern"
       type: "object"
     PromptCacheDiagnostics:
       additionalProperties: false
@@ -28405,6 +28529,14 @@ components:
     PublicChatCompletionPIIRedactionPlugin:
       additionalProperties: false
       properties:
+        custom_entities:
+          description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+          items:
+            $ref: "#/components/schemas/PIICustomEntity"
+          maxItems: 10
+          type:
+            - "array"
+            - "null"
         entities:
           description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
           items:
@@ -29845,6 +29977,14 @@ components:
     PublicCompletionsPIIRedactionPlugin:
       additionalProperties: false
       properties:
+        custom_entities:
+          description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+          items:
+            $ref: "#/components/schemas/PIICustomEntity"
+          maxItems: 10
+          type:
+            - "array"
+            - "null"
         entities:
           description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
           items:
@@ -32850,6 +32990,12 @@ components:
           items:
             additionalProperties: false
             properties:
+              custom_entities:
+                description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+                items:
+                  $ref: "#/components/schemas/PIICustomEntity"
+                maxItems: 10
+                type: "array"
               entities:
                 description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
                 items:
@@ -33164,6 +33310,14 @@ components:
     PublicImageGenerationPIIRedactionPlugin:
       additionalProperties: false
       properties:
+        custom_entities:
+          description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+          items:
+            $ref: "#/components/schemas/PIICustomEntity"
+          maxItems: 10
+          type:
+            - "array"
+            - "null"
         entities:
           description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
           items:
@@ -34492,6 +34646,14 @@ components:
     PublicPlugin:
       additionalProperties: false
       properties:
+        custom_entities:
+          description: "pii_redaction only. Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+          items:
+            $ref: "#/components/schemas/PIICustomEntity"
+          maxItems: 10
+          type:
+            - "array"
+            - "null"
         entities:
           description: "pii_redaction only. Entity types to redact (e.g. EMAIL_ADDRESS, BSN). On its own this is a strict allowlist; alongside regions it adds to the region coverage. Omit to redact every type detected for the language and regions. See GET /v2/pii/capabilities for valid types."
           items:
@@ -34829,6 +34991,12 @@ components:
           items:
             additionalProperties: false
             properties:
+              custom_entities:
+                description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+                items:
+                  $ref: "#/components/schemas/PIICustomEntity"
+                maxItems: 10
+                type: "array"
               entities:
                 description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
                 items:
@@ -35096,6 +35264,14 @@ components:
     PublicRerankPIIRedactionPlugin:
       additionalProperties: false
       properties:
+        custom_entities:
+          description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+          items:
+            $ref: "#/components/schemas/PIICustomEntity"
+          maxItems: 10
+          type:
+            - "array"
+            - "null"
         entities:
           description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
           items:
@@ -39113,6 +39289,13 @@ components:
       additionalProperties: false
       description: "Redact detected personal information from the search query and result fields."
       properties:
+        custom_entities:
+          description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+          items:
+            $ref: "#/components/schemas/PIICustomEntity"
+          type:
+            - "array"
+            - "null"
         entities:
           description: "Entity types to redact, using names supported by the PII detector. Used alone, this is an allowlist; combined with regions, both sets of detectors apply."
           items:
@@ -42320,7 +42503,7 @@ paths:
                                 type: "string"
                                 format: "ulid"
                                 pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
-                                default: "01MB63GDYT972NPSH20HZ57XSB"
+                                default: "01MB6CNRQB6TVV79ER3KXP9R8P"
                                 readOnly: true
                                 description: "The unique identifier of the playground knowledge base"
                               knowledge_id:
@@ -51864,7 +52047,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MB63GE166M7A91R4F29ZMJ6T"
+                                          default: "01MB6CNRSAX05AEJWP7EQS6YM9"
                                         name:
                                           type: "string"
                                         description:
@@ -53517,7 +53700,7 @@ paths:
                                       properties:
                                         id:
                                           type: "string"
-                                          default: "01MB63GE1KRV5DPJNJPNM51GD4"
+                                          default: "01MB6CNRSPY12S9W8DQ4DQ1QXR"
                                         name:
                                           type: "string"
                                         description:
@@ -103764,6 +103947,12 @@ paths:
                   items:
                     additionalProperties: false
                     properties:
+                      custom_entities:
+                        description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+                        items:
+                          $ref: "#/components/schemas/PIICustomEntity"
+                        maxItems: 10
+                        type: "array"
                       entities:
                         description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
                         items:
@@ -105346,6 +105535,12 @@ paths:
                   items:
                     additionalProperties: false
                     properties:
+                      custom_entities:
+                        description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+                        items:
+                          $ref: "#/components/schemas/PIICustomEntity"
+                        maxItems: 10
+                        type: "array"
                       entities:
                         description: "The entity types to redact. A named type is redacted even when it belongs to a region, so a region's types can be selected individually without naming the region. On its own this is a strict allowlist; alongside regions it adds to the region coverage. See GET /v2/pii/capabilities for valid types."
                         items:
@@ -107617,6 +107812,13 @@ paths:
                     additionalProperties: false
                     description: "Redact detected personal information from the search query and result fields."
                     properties:
+                      custom_entities:
+                        description: "Entity types you define, each a regex plus optional context keywords. With entities set, only the custom types named there are detected; otherwise all of them are. Custom types take no entity_thresholds."
+                        items:
+                          $ref: "#/components/schemas/PIICustomEntity"
+                        type:
+                          - "array"
+                          - "null"
                       entities:
                         description: "Entity types to redact, using names supported by the PII detector. Used alone, this is an allowlist; combined with regions, both sets of detectors apply."
                         items:
