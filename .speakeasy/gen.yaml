@@ -31,7 +31,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 typescript:
-  version: 4.19.20
+  version: 4.19.21
   acceptHeaderEnum: true
   additionalDependencies:
     dependencies: {}
