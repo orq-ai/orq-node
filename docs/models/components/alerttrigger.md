@@ -10,7 +10,7 @@ let value: AlertTrigger = {
   alertId: "<id>",
   projectId: "<id>",
   status: "resolved",
-  openedAt: new Date("2025-05-04T14:04:39.259Z"),
+  openedAt: new Date("2026-05-05T03:21:24.114Z"),
   peakValue: 7400.02,
   lastValue: 3190.78,
   eventCount: 125029,

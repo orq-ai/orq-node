@@ -6,8 +6,8 @@
 import { QueryTracesRequest } from "@orq-ai/node/models/components";
 
 let value: QueryTracesRequest = {
-  from: new Date("2024-01-04T11:34:56.515Z"),
-  to: new Date("2025-06-26T21:08:13.973Z"),
+  from: new Date("2025-01-04T11:30:21.974Z"),
+  to: new Date("2026-06-27T09:14:57.536Z"),
   oql: "<value>",
 };
 ```

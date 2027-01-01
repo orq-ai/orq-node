@@ -6,8 +6,8 @@
 import { FindLogPatternsRequest } from "@orq-ai/node/models/components";
 
 let value: FindLogPatternsRequest = {
-  from: new Date("2024-01-11T18:55:06.539Z"),
-  to: new Date("2026-03-13T13:33:40.728Z"),
+  from: new Date("2025-01-11T18:40:56.077Z"),
+  to: new Date("2027-03-13T19:59:12.826Z"),
 };
 ```
 

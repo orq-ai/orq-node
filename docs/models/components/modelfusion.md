@@ -19,8 +19,8 @@ let value: ModelFusion = {
   maxToolCalls: 135744,
   feedRawToSynth: false,
   enabled: false,
-  createdAt: new Date("2026-08-20T14:20:35.387Z"),
-  updatedAt: new Date("2025-05-16T13:03:33.829Z"),
+  createdAt: new Date("2027-08-20T17:15:51.778Z"),
+  updatedAt: new Date("2026-05-17T02:04:36.042Z"),
 };
 ```
 

@@ -10,8 +10,8 @@ let value: AuditLogDestination = {
   displayName: "Maxine_Jerde89",
   url: "https://mixed-adaptation.net/",
   status: "AUDIT_LOG_DESTINATION_STATUS_PAUSED",
-  createdAt: new Date("2024-08-20T04:17:53.135Z"),
-  updatedAt: new Date("2025-01-15T12:42:09.929Z"),
+  createdAt: new Date("2025-08-20T23:12:49.967Z"),
+  updatedAt: new Date("2026-01-16T04:22:12.000Z"),
 };
 ```
 

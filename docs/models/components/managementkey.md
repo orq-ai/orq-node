@@ -17,8 +17,8 @@ let value: ManagementKey = {
   permissionMode: "MANAGEMENT_PERMISSION_MODE_RESTRICTED",
   tokenPrefix: "<value>",
   status: "MANAGEMENT_KEY_STATUS_DISABLED",
-  createdAt: new Date("2025-10-12T13:53:28.872Z"),
-  updatedAt: new Date("2025-07-30T01:55:31.108Z"),
+  createdAt: new Date("2026-10-12T23:38:42.368Z"),
+  updatedAt: new Date("2026-07-30T13:18:37.485Z"),
 };
 ```
 

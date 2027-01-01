@@ -12,8 +12,8 @@ let value: SlackWebhookNotifier = {
   incomingWebhookUrl: "https://fussy-precedent.net/",
   id: "<id>",
   displayName: "Ludie.VonRueden6",
-  createdAt: new Date("2025-03-09T09:31:19.799Z"),
-  updatedAt: new Date("2024-05-31T15:23:14.236Z"),
+  createdAt: new Date("2026-03-10T00:01:54.215Z"),
+  updatedAt: new Date("2025-06-01T12:04:00.044Z"),
 };
 ```
 

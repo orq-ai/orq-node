@@ -7,8 +7,8 @@ import { RoutingRule } from "@orq-ai/node/models/components";
 
 let value: RoutingRule = {
   id: "<id>",
-  createdAt: new Date("2025-08-11T13:53:30.664Z"),
-  updatedAt: new Date("2025-03-05T21:32:43.196Z"),
+  createdAt: new Date("2026-08-12T01:00:11.750Z"),
+  updatedAt: new Date("2026-03-06T12:07:53.449Z"),
   createdById: "<id>",
   updatedById: "<id>",
   projectId: "<id>",

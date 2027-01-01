@@ -10,8 +10,8 @@ let value: LogPattern = {
   template: "<value>",
   count: "<value>",
   percentage: 3832.82,
-  firstSeen: new Date("2026-10-10T09:51:03.040Z"),
-  lastSeen: new Date("2026-02-12T06:21:07.118Z"),
+  firstSeen: new Date("2027-10-10T11:39:33.749Z"),
+  lastSeen: new Date("2027-02-12T13:25:09.028Z"),
   sampleLogIds: [
     "<value 1>",
     "<value 2>",

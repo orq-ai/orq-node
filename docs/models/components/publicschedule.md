@@ -8,7 +8,7 @@ import { PublicSchedule } from "@orq-ai/node/models/components";
 let value: PublicSchedule = {
   id: "<id>",
   agentKey: "<value>",
-  created: new Date("2025-12-12T11:08:58.100Z"),
+  created: new Date("2026-12-12T19:34:11.843Z"),
   createdById: "<id>",
   expression: "<value>",
   generation: 391378,
@@ -16,7 +16,7 @@ let value: PublicSchedule = {
   payload: {},
   triggerCount: 225839,
   type: "cron",
-  updated: new Date("2025-02-27T08:25:58.755Z"),
+  updated: new Date("2026-02-27T23:09:45.070Z"),
 };
 ```
 

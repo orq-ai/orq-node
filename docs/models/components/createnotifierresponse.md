@@ -11,8 +11,8 @@ let value: CreateNotifierResponse = {
     incomingWebhookUrl: "https://extroverted-roadway.net/",
     id: "<id>",
     displayName: "Jay_Von-Shanahan",
-    createdAt: new Date("2025-01-19T05:11:29.747Z"),
-    updatedAt: new Date("2024-06-06T05:43:40.337Z"),
+    createdAt: new Date("2026-01-19T20:46:41.161Z"),
+    updatedAt: new Date("2025-06-07T02:17:04.880Z"),
   },
 };
 ```

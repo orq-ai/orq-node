@@ -15,8 +15,8 @@ let value: UpdateProjectResponse = {
     teams: [
       "<value 1>",
     ],
-    createdAt: new Date("2026-04-16T10:17:07.807Z"),
-    updatedAt: new Date("2025-12-05T14:50:55.493Z"),
+    createdAt: new Date("2027-04-16T15:58:10.373Z"),
+    updatedAt: new Date("2026-12-05T23:25:08.909Z"),
   },
 };
 ```

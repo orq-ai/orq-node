@@ -7,8 +7,8 @@ import { QueryLogsRequest } from "@orq-ai/node/models/components";
 
 let value: QueryLogsRequest = {
   oql: "<value>",
-  from: new Date("2025-11-17T01:48:31.355Z"),
-  to: new Date("2024-07-31T10:50:53.407Z"),
+  from: new Date("2026-11-17T10:47:06.582Z"),
+  to: new Date("2025-08-01T06:11:45.366Z"),
 };
 ```
 

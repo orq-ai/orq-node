@@ -15,8 +15,8 @@ let value: UpdateSmartRouterResponse = {
     ],
     profile: "SMART_ROUTER_PROFILE_BALANCED",
     enabled: false,
-    createdAt: new Date("2024-10-24T13:44:08.921Z"),
-    updatedAt: new Date("2026-12-05T01:56:08.916Z"),
+    createdAt: new Date("2025-10-25T07:13:10.665Z"),
+    updatedAt: new Date("2027-12-05T02:31:31.024Z"),
   },
 };
 ```

@@ -10,9 +10,9 @@ let value: Environment = {
   slug: "<value>",
   displayName: "Lucio_Feil28",
   description: "times brightly eek with though busily than",
-  createdAt: new Date("2025-05-22T18:05:23.237Z"),
+  createdAt: new Date("2026-05-23T06:58:15.934Z"),
   createdById: "<id>",
-  updatedAt: new Date("2024-09-21T08:41:58.649Z"),
+  updatedAt: new Date("2025-09-22T02:54:38.395Z"),
   updatedById: "<id>",
 };
 ```

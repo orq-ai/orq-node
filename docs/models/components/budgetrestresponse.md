@@ -10,8 +10,8 @@ import { BudgetRestResponse } from "@orq-ai/node/models/components";
 let value: BudgetRestResponse = {
   budgetId: "<id>",
   limits: {},
-  createdAt: new Date("2025-10-20T12:31:43.184Z"),
-  updatedAt: new Date("2024-07-17T04:00:24.651Z"),
+  createdAt: new Date("2026-10-20T22:06:30.499Z"),
+  updatedAt: new Date("2025-07-17T23:40:02.730Z"),
 };
 ```
 

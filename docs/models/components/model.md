@@ -7,7 +7,7 @@ import { Model } from "@orq-ai/node/models/components";
 
 let value: Model = {
   id: "<id>",
-  created: new Date("2025-08-06T06:44:05.505Z"),
+  created: new Date("2026-08-06T17:57:44.259Z"),
   name: "<value>",
   description: "um wherever terribly harp incidentally",
   provider: {

@@ -9,7 +9,7 @@ import { DeploymentInvokeResponseBody } from "@orq-ai/node/models/operations";
 
 let value: DeploymentInvokeResponseBody = {
   id: "<id>",
-  created: new Date("2026-06-29T20:07:01.844Z"),
+  created: new Date("2027-06-30T00:10:18.540Z"),
   object: "chat",
   model: "Model Y",
   provider: "berget",

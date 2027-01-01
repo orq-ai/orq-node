@@ -12,8 +12,8 @@ let value: SmartRouter = {
   models: [],
   profile: "SMART_ROUTER_PROFILE_QUALITY",
   enabled: true,
-  createdAt: new Date("2025-05-21T03:19:23.758Z"),
-  updatedAt: new Date("2024-11-21T02:46:58.049Z"),
+  createdAt: new Date("2026-05-21T16:14:23.791Z"),
+  updatedAt: new Date("2025-11-21T19:39:48.470Z"),
 };
 ```
 

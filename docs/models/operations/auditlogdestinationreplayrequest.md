@@ -8,8 +8,8 @@ import { AuditLogDestinationReplayRequest } from "@orq-ai/node/models/operations
 let value: AuditLogDestinationReplayRequest = {
   destinationId: "<id>",
   replayAuditLogDeliveriesRequest: {
-    from: new Date("2025-07-31T01:40:18.373Z"),
-    to: new Date("2024-11-20T23:23:07.991Z"),
+    from: new Date("2026-07-31T13:02:06.750Z"),
+    to: new Date("2025-11-21T16:16:09.571Z"),
   },
 };
 ```

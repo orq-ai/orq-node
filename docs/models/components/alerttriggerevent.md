@@ -9,7 +9,7 @@ let value: AlertTriggerEvent = {
   eventId: "<id>",
   triggerId: "<id>",
   alertId: "<id>",
-  at: new Date("2024-09-18T20:51:37.613Z"),
+  at: new Date("2025-09-19T15:07:33.910Z"),
   value: 3275.45,
 };
 ```

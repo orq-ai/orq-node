@@ -7,8 +7,8 @@ import { FindLogPatternsMeta } from "@orq-ai/node/models/components";
 
 let value: FindLogPatternsMeta = {
   requestId: "<id>",
-  from: new Date("2026-10-14T18:33:18.447Z"),
-  to: new Date("2026-02-20T06:49:53.077Z"),
+  from: new Date("2027-10-14T20:16:05.237Z"),
+  to: new Date("2027-02-20T13:43:22.755Z"),
   totalCount: "<value>",
   sampledCount: "<value>",
   truncated: true,

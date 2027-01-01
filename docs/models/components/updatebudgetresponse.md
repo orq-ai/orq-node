@@ -9,8 +9,8 @@ let value: UpdateBudgetResponse = {
   budget: {
     budgetId: "<id>",
     limits: {},
-    createdAt: new Date("2026-08-26T12:01:35.343Z"),
-    updatedAt: new Date("2025-02-23T04:23:01.258Z"),
+    createdAt: new Date("2027-08-26T14:49:06.351Z"),
+    updatedAt: new Date("2026-02-23T19:12:16.202Z"),
   },
 };
 ```

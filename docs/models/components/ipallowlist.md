@@ -13,7 +13,7 @@ let value: IPAllowlist = {
       cidr: "<value>",
       description:
         "golden anti weakly embody optimistically separately soulful",
-      createdAt: new Date("2024-05-05T21:28:06.484Z"),
+      createdAt: new Date("2025-05-06T18:42:41.952Z"),
     },
   ],
 };

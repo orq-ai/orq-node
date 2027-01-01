@@ -18,8 +18,8 @@ let value: Webhook = {
   secret: "<value>",
   createdById: "<id>",
   updatedById: "<id>",
-  created: new Date("2025-06-10T17:44:49.987Z"),
-  updated: new Date("2026-10-09T23:01:39.726Z"),
+  created: new Date("2026-06-11T06:12:45.999Z"),
+  updated: new Date("2027-10-10T00:50:45.986Z"),
 };
 ```
 

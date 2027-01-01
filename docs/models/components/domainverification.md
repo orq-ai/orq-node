@@ -11,7 +11,7 @@ let value: DomainVerification = {
   status: "DOMAIN_VERIFICATION_STATUS_VERIFIED",
   txtName: "<value>",
   txtValue: "<value>",
-  createdAt: new Date("2024-05-23T12:25:14.621Z"),
+  createdAt: new Date("2025-05-24T09:16:40.830Z"),
 };
 ```
 

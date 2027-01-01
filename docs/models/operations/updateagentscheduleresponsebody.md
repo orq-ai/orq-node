@@ -10,7 +10,7 @@ import { UpdateAgentScheduleResponseBody } from "@orq-ai/node/models/operations"
 let value: UpdateAgentScheduleResponseBody = {
   id: "<id>",
   agentKey: "<value>",
-  created: new Date("2025-04-17T10:16:21.199Z"),
+  created: new Date("2026-04-17T23:55:38.698Z"),
   createdById: "<id>",
   expression: "<value>",
   generation: 856739,
@@ -18,7 +18,7 @@ let value: UpdateAgentScheduleResponseBody = {
   payload: {},
   triggerCount: 459208,
   type: "cron",
-  updated: new Date("2025-10-03T08:57:39.329Z"),
+  updated: new Date("2026-10-03T18:54:58.509Z"),
 };
 ```
 

@@ -6,7 +6,7 @@
 import { AlertRun } from "@orq-ai/node/models/components";
 
 let value: AlertRun = {
-  at: new Date("2024-07-27T16:55:20.731Z"),
+  at: new Date("2025-07-28T12:21:08.066Z"),
   value: 952.28,
   breached: false,
   hasData: true,

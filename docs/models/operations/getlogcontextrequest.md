@@ -8,8 +8,8 @@ import { GetLogContextRequest } from "@orq-ai/node/models/operations";
 let value: GetLogContextRequest = {
   id: "<id>",
   getLogContextRequest: {
-    from: new Date("2025-06-06T17:58:03.771Z"),
-    to: new Date("2026-10-18T10:18:54.852Z"),
+    from: new Date("2026-06-07T06:31:14.388Z"),
+    to: new Date("2027-10-18T11:56:53.378Z"),
   },
 };
 ```

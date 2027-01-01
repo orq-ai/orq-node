@@ -8,8 +8,8 @@ import { UpdateGuardrailRuleResponse } from "@orq-ai/node/models/components";
 let value: UpdateGuardrailRuleResponse = {
   guardrailRule: {
     id: "<id>",
-    createdAt: new Date("2024-03-11T12:47:09.507Z"),
-    updatedAt: new Date("2025-03-09T12:53:07.405Z"),
+    createdAt: new Date("2025-03-12T11:14:29.261Z"),
+    updatedAt: new Date("2026-03-10T03:23:30.774Z"),
     createdById: "<id>",
     updatedById: "<id>",
     projectId: "<id>",

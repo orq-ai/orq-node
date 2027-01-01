@@ -20,8 +20,8 @@ let value: SetModelFusionEnabledResponse = {
     maxToolCalls: 895151,
     feedRawToSynth: true,
     enabled: false,
-    createdAt: new Date("2025-03-31T20:26:59.363Z"),
-    updatedAt: new Date("2025-12-18T09:58:39.144Z"),
+    createdAt: new Date("2026-04-01T10:28:03.579Z"),
+    updatedAt: new Date("2026-12-18T18:16:03.744Z"),
   },
 };
 ```

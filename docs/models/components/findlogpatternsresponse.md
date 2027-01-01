@@ -10,8 +10,8 @@ let value: FindLogPatternsResponse = {
   data: [],
   meta: {
     requestId: "<id>",
-    from: new Date("2026-04-02T18:32:34.435Z"),
-    to: new Date("2024-07-11T16:29:58.717Z"),
+    from: new Date("2027-04-03T00:31:33.527Z"),
+    to: new Date("2025-07-12T12:16:48.755Z"),
     totalCount: "<value>",
     sampledCount: "<value>",
     truncated: true,

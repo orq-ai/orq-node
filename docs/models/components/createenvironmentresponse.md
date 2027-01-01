@@ -11,9 +11,9 @@ let value: CreateEnvironmentResponse = {
     slug: "<value>",
     displayName: "Ralph_Ondricka",
     description: "as narrow decide",
-    createdAt: new Date("2026-07-17T06:43:57.931Z"),
+    createdAt: new Date("2027-07-17T10:24:19.612Z"),
     createdById: "<id>",
-    updatedAt: new Date("2025-06-18T01:12:31.382Z"),
+    updatedAt: new Date("2026-06-18T13:30:51.062Z"),
     updatedById: "<id>",
   },
 };

@@ -7,8 +7,8 @@ import { QueryReportRequest } from "@orq-ai/node/models/components";
 
 let value: QueryReportRequest = {
   metric: "genai.requests",
-  from: new Date("2025-11-11T22:49:09.835Z"),
-  to: new Date("2026-04-20T04:11:29.399Z"),
+  from: new Date("2026-11-12T07:54:29.041Z"),
+  to: new Date("2027-04-20T09:47:36.653Z"),
 };
 ```
 

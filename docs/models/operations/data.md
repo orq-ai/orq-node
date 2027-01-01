@@ -7,7 +7,7 @@ import { Data } from "@orq-ai/node/models/operations";
 
 let value: Data = {
   id: "<id>",
-  created: new Date("2025-09-30T23:27:03.384Z"),
+  created: new Date("2026-10-01T09:27:31.464Z"),
   object: "completion",
   model: "Model X",
   provider: "groq",

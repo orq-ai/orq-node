@@ -15,8 +15,8 @@ let value: EmailNotifier = {
   ],
   id: "<id>",
   displayName: "Rhiannon.Huels",
-  createdAt: new Date("2024-10-31T01:17:10.561Z"),
-  updatedAt: new Date("2026-05-22T09:40:20.879Z"),
+  createdAt: new Date("2025-10-31T18:37:41.373Z"),
+  updatedAt: new Date("2027-05-22T14:34:07.503Z"),
 };
 ```
 

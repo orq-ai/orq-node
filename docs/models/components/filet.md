@@ -10,7 +10,7 @@ let value: FileT = {
   purpose: "FILE_PURPOSE_CODE_INTERPRETER",
   fileName: "example.file",
   bytes: "<value>",
-  createdAt: new Date("2026-12-01T08:48:25.391Z"),
+  createdAt: new Date("2027-12-01T09:28:40.258Z"),
   projectId: "<id>",
 };
 ```

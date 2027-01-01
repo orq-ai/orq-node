@@ -12,8 +12,8 @@ let value: GenericWebhookNotifier = {
   webhookUrl: "https://stable-heartache.org",
   id: "<id>",
   displayName: "Maxine_Ritchie",
-  createdAt: new Date("2026-06-28T03:39:13.726Z"),
-  updatedAt: new Date("2025-08-29T23:51:48.411Z"),
+  createdAt: new Date("2027-06-28T07:44:43.330Z"),
+  updatedAt: new Date("2026-08-30T10:34:17.765Z"),
 };
 ```
 

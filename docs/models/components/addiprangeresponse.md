@@ -10,7 +10,7 @@ let value: AddIPRangeResponse = {
     id: "<id>",
     cidr: "<value>",
     description: "colour loose astride",
-    createdAt: new Date("2024-10-14T15:53:07.978Z"),
+    createdAt: new Date("2025-10-15T09:35:10.982Z"),
   },
 };
 ```

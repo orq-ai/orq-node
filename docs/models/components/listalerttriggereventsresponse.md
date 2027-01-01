@@ -12,7 +12,7 @@ let value: ListAlertTriggerEventsResponse = {
       eventId: "<id>",
       triggerId: "<id>",
       alertId: "<id>",
-      at: new Date("2024-01-28T14:38:47.401Z"),
+      at: new Date("2025-01-28T14:02:30.825Z"),
       value: 3652.25,
     },
   ],

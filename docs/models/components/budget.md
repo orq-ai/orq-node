@@ -14,8 +14,8 @@ import { Budget } from "@orq-ai/node/models/components";
 let value: Budget = {
   budgetId: "<id>",
   limits: {},
-  createdAt: new Date("2024-01-30T10:00:10.879Z"),
-  updatedAt: new Date("2026-08-16T09:52:31.998Z"),
+  createdAt: new Date("2025-01-30T09:21:31.891Z"),
+  updatedAt: new Date("2027-08-16T12:53:18.392Z"),
 };
 ```
 

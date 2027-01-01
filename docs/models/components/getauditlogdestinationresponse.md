@@ -11,8 +11,8 @@ let value: GetAuditLogDestinationResponse = {
     displayName: "Kailey_Becker-Parisian76",
     url: "https://putrid-parade.name",
     status: "AUDIT_LOG_DESTINATION_STATUS_ACTIVE",
-    createdAt: new Date("2026-02-06T07:00:11.584Z"),
-    updatedAt: new Date("2026-11-06T09:13:07.564Z"),
+    createdAt: new Date("2027-02-06T14:12:04.347Z"),
+    updatedAt: new Date("2027-11-06T10:26:11.882Z"),
   },
 };
 ```
